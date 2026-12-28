@@ -14,6 +14,13 @@ const SIMULATORS = [
     description: "Watch a token hop between states of a Markov chain, and see how visit fractions settle to the stationary distribution.",
     thumb: "markov-chain"
   },
+  {
+    title: "Schrödinger Equation Simulation",
+    href: "schrodinger/",
+    tag: "Quantum Mechanics",
+    description: "Watch quantum wave packets move, spread, tunnel through barriers and slosh between states, by solving the Schrödinger equation numerically.",
+    thumb: "schrodinger"
+  },
   // Example of a future entry:
   // { title: "Pendulum", href: "pendulum/", tag: "Mechanics", description: "...", thumb: "pendulum" },
   { title: "More simulators coming soon", soon: true, tag: "Coming soon",
@@ -50,6 +57,23 @@ function thumbSVG(kind) {
       arrow('M62 112 Q80 170 160 150 Q200 140 236 116', 2.5) + arrow('M262 110 Q300 160 250 150', 2) +
       arrow('M160 36 a16 16 0 1 1 -1 0', 4) +
       node(60, 80, '#4fd1c5', 'Sunny') + node(258, 80, '#f6c453', 'Cloudy') + node(160, 140, '#f87171', 'Rainy') +
+      '</svg>';
+  }
+  if (kind === "schrodinger") {
+    const X = (x) => 160 + x * 3.6, Y = (y) => 160 - y * 120;
+    let d = '';
+    for (let i = 0; i <= 160; i++) {
+      const x = -40 + 80 * i / 160;
+      const p = Math.exp(-((x + 21) ** 2) / (2 * 5.5 ** 2)) + 0.32 * Math.exp(-((x - 21) ** 2) / (2 * 4.5 ** 2));
+      d += (i ? ' L' : 'M') + X(x).toFixed(1) + ' ' + Y(p).toFixed(1);
+    }
+    const barrier = 'M' + X(-0.6).toFixed(1) + ' 160 L' + X(-0.6).toFixed(1) + ' 50 L' + X(0.6).toFixed(1) + ' 50 L' + X(0.6).toFixed(1) + ' 160 Z';
+    return '<svg class="thumb" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wave packet tunneling through a barrier">' +
+      '<rect width="320" height="180" fill="#111a30"/>' +
+      '<path d="' + barrier + '" fill="#a78bfa" fill-opacity="0.35" stroke="#a78bfa"/>' +
+      '<path d="' + d + ' L' + X(40).toFixed(1) + ' 160 L' + X(-40).toFixed(1) + ' 160 Z" fill="#4fd1c5" fill-opacity="0.35"/>' +
+      '<path d="' + d + '" fill="none" stroke="#4fd1c5" stroke-width="2.5"/>' +
+      '<line x1="16" y1="160" x2="304" y2="160" stroke="#3a4c78" stroke-width="1.5"/>' +
       '</svg>';
   }
   return '<svg class="thumb" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="320" height="180" fill="#111a30"/>' +

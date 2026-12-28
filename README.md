@@ -12,6 +12,7 @@ The site is plain HTML, CSS and JavaScript. There is no build step. It is design
 |---|---|---|
 | Monte Carlo Simulation | [`monte-carlo/`](monte-carlo/) | Estimate π by dropping random points into a unit square with an inscribed quarter circle. Includes a second mode for hit-or-miss Monte Carlo integration of a chosen function. |
 | Markov Chain Simulation | [`markov-chain/`](markov-chain/) | Animated state diagram with a token hopping between states, presets (weather, two-state chain, gambler's ruin, PageRank-style web), an editable transition matrix, and charts comparing simulated visit fractions (or absorption probabilities) with the exact stationary distribution. |
+| Schrödinger Equation Simulation | [schrodinger/](schrodinger/) | One-dimensional time-dependent Schrödinger equation solved with Crank-Nicolson: wave packets in six potentials (free particle, infinite well, harmonic oscillator, barrier/tunneling, step, double well), eigenstates and superpositions, phase-coloured probability density. |
 
 Each simulator page is organized in the same order:
 
@@ -41,6 +42,19 @@ Each simulator page is organized in the same order:
 - Readouts: step count, current state (or walker counts per state), total-variation distance between visit fractions and π, and total-variation distance between μₙ and π.
 - The stationary distribution is computed by iteration, and absorption probabilities by solving the linear system (I − Q)B = R.
 
+Each simulator page is organized as Description, Theory, then Solutions and/or What it does, and finally the interactive simulation.
+
+### Schrödinger equation page features
+
+- Sections: 1) Description, 2) Theory, 3) Solutions (infinite well, harmonic oscillator, free Gaussian wave packet, step and barrier tunneling), 4) What it does, 5) Interactive simulation.
+- Solves the 1D time-dependent Schrödinger equation in natural units (ħ = m = 1) with the Crank-Nicolson method and a complex tridiagonal (Thomas) solver, on grids of 600 to 800 points.
+- Potentials: free particle, infinite square well, harmonic oscillator, rectangular barrier (adjustable height and width), potential step (adjustable height), and double well.
+- Initial state: Gaussian wave packet with sliders for position x0, width sigma and momentum k0. For the well and the oscillator, also an energy eigenstate n or a superposition of two eigenstates.
+- Display: potential V(x) shaded, |psi|^2 filled and coloured by the phase of psi, with toggles for Re psi and Im psi.
+- Controls: Play/Pause, Reset, speed slider. The simulation pauses automatically when the wave reaches the edge of the box (except in the infinite well).
+- Readouts: time, norm (total probability), <x>, <E>, and transmitted and reflected probabilities for the barrier and step.
+- Energy-level diagram for the well and oscillator, with <E> marked.
+
 ## File layout
 
 ```
@@ -52,6 +66,9 @@ monte-carlo/monte-carlo.js  Monte Carlo simulation logic
 markov-chain/index.html     Markov chain page
 markov-chain/markov-chain.js  Markov chain simulation logic
 markov-chain/markov-chain.css  Styles specific to the Markov chain page
+schrodinger/index.html      Schrödinger equation page
+schrodinger/schrodinger.js  Schrödinger solver and animation
+schrodinger/schrodinger.css  Styles specific to the Schrödinger page
 .nojekyll               Tells GitHub Pages to serve the files as they are
 ```
 

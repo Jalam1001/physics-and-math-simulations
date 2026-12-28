@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schrödinger Equation Simulation · Physics and Math Simulations</title>
+<meta name="description" content="Interactive simulation of the one-dimensional time-dependent Schrödinger equation: wave packets, infinite well, harmonic oscillator, tunneling through a barrier, steps and double wells.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234fd1c5'/><text x='32' y='46' font-size='40' text-anchor='middle' font-family='serif' fill='%2306101f'>ψ</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="schrodinger.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><span class="logo">π</span> Physics and Math Simulations</a>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">← All simulators</a></p>
+  <div class="hero">
+    <h1>Schrödinger Equation Simulation</h1>
+    <p class="muted">Quantum wave packets moving in one dimension, solved numerically in real time.</p>
+  </div>
+  <ul class="toc">
+    <li><a href="#description">1 · Description</a></li>
+    <li><a href="#theory">2 · Theory</a></li>
+    <li><a href="#solutions">3 · Solutions</a></li>
+    <li><a href="#what">4 · What it does</a></li>
+    <li><a href="#simulation">5 · Simulation</a></li>
+  </ul>
+
+  <!-- 1 -->
+  <section class="block" id="description">
+    <h2><span class="num">1</span>Description</h2>
+    <p>In quantum mechanics a particle is described by a <strong>wave function</strong> \(\psi(x,t)\), a complex-valued function of position and time. The <strong>Schrödinger equation</strong>, published by Erwin Schrödinger in 1926, plays the role that Newton’s laws play in classical mechanics: it tells us how the wave function changes with time.</p>
+    <p>The wave function itself is not directly observable. What can be predicted are probabilities. According to Max Born, the quantity \(|\psi(x,t)|^2\) is the probability density for finding the particle at position \(x\) at time \(t\). A localized wave packet moves, spreads, reflects from obstacles and, remarkably, can pass through barriers that a classical particle could never cross. This last effect, <strong>quantum tunneling</strong>, explains alpha decay, scanning tunneling microscopes and the nuclear fusion in the Sun.</p>
+    <p>When a particle is confined, for example in a box or by a spring-like force, the Schrödinger equation allows only certain discrete energies. This is the origin of the <em>energy levels</em> seen in atoms and molecules. This page presents the theory, the classic analytic solutions, and an interactive simulation that solves the equation numerically so you can watch all of these effects happen.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="block" id="theory">
+    <h2><span class="num">2</span>Theory</h2>
+
+    <h3>The time-dependent Schrödinger equation</h3>
+    <p>For a particle of mass \(m\) moving in one dimension in a potential \(V(x)\), the wave function satisfies</p>
+    <div class="math-scroll">\[ i\hbar\,\frac{\partial \psi}{\partial t} = -\frac{\hbar^2}{2m}\,\frac{\partial^2 \psi}{\partial x^2} + V(x)\,\psi , \]</div>
+    <p>where \(\hbar = h/2\pi\) is the reduced Planck constant and \(i = \sqrt{-1}\). The right-hand side can be written as \(\hat{H}\psi\), where \(\hat{H} = -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2} + V(x)\) is the <strong>Hamiltonian</strong> operator, the quantum counterpart of the total energy.</p>
+
+    <h3>Born interpretation and normalization</h3>
+    <p>The probability of finding the particle between \(a\) and \(b\) at time \(t\) is</p>
+    <div class="math-scroll">\[ P(a \le x \le b,\, t) = \int_a^b |\psi(x,t)|^2 \, dx . \]</div>
+    <p>Since the particle must be somewhere, the wave function must be <strong>normalized</strong>:</p>
+    <div class="math-scroll">\[ \int_{-\infty}^{\infty} |\psi(x,t)|^2 \, dx = 1 . \]</div>
+    <p>The Schrödinger equation preserves this norm for all time. Average values of observables follow from the probability density, for example the mean position</p>
+    <div class="math-scroll">\[ \langle x \rangle = \int_{-\infty}^{\infty} x\,|\psi(x,t)|^2 \, dx . \]</div>
+
+    <h3>Separation of variables and stationary states</h3>
+    <p>If the potential does not depend on time, we can look for solutions that are products of a function of \(x\) and a function of \(t\): \(\psi(x,t) = \varphi(x)\,T(t)\). Substituting into the Schrödinger equation and dividing by \(\varphi T\) gives one side that depends only on \(t\) and one that depends only on \(x\), so both must equal a constant \(E\). This yields \(T(t) = e^{-iEt/\hbar}\) and the <strong>time-independent Schrödinger equation</strong></p>
+    <div class="math-scroll">\[ \hat{H}\varphi = -\frac{\hbar^2}{2m}\,\frac{d^2\varphi}{dx^2} + V(x)\,\varphi = E\,\varphi . \]</div>
+    <p>The allowed values of \(E\) are the energies of the system. Each solution</p>
+    <div class="math-scroll">\[ \psi_n(x,t) = \varphi_n(x)\, e^{-iE_n t/\hbar} \]</div>
+    <p>is called a <strong>stationary state</strong>, because its probability density \(|\psi_n(x,t)|^2 = |\varphi_n(x)|^2\) does not change with time; only the complex phase rotates.</p>
+
+    <h3>Superposition</h3>
+    <p>The Schrödinger equation is linear, so any sum of solutions is again a solution:</p>
+    <div class="math-scroll">\[ \psi(x,t) = \sum_n c_n\, \varphi_n(x)\, e^{-iE_n t/\hbar}, \qquad \sum_n |c_n|^2 = 1 . \]</div>
+    <p>A superposition of two stationary states with energies \(E_m\) and \(E_n\) is not stationary. Its probability density oscillates at the beat frequency \(|E_m - E_n|/\hbar\):</p>
+    <div class="math-scroll">\[ |\psi|^2 = |c_m|^2|\varphi_m|^2 + |c_n|^2|\varphi_n|^2 + 2\,\mathrm{Re}\!\left[c_m^{*} c_n\, \varphi_m^{*} \varphi_n\, e^{-i(E_n - E_m)t/\hbar}\right]. \]</div>
+    <p>In the infinite well and the harmonic oscillator this appears as a probability cloud that sloshes back and forth.</p>
+
+    <h3>Numerical method used in the simulation</h3>
+    <p>The simulation uses natural units \(\hbar = m = 1\) and advances the wave function with the <strong>Crank–Nicolson</strong> scheme, which is stable and preserves the norm exactly:</p>
+    <div class="math-scroll">\[ \left(1 + \frac{i\,\Delta t}{2}\hat{H}\right)\psi(t+\Delta t) = \left(1 - \frac{i\,\Delta t}{2}\hat{H}\right)\psi(t). \]</div>
+    <p>With the second derivative replaced by finite differences, each step requires solving a tridiagonal system of complex equations, which is done efficiently with the Thomas algorithm.</p>
+  </section>
+
+  <!-- 3 -->
+  <section class="block" id="solutions">
+    <h2><span class="num">3</span>Solutions</h2>
+
+    <h3>Infinite square well</h3>
+    <p>A particle confined to \(0 \le x \le L\) by infinitely high walls has \(V = 0\) inside and \(\varphi(0) = \varphi(L) = 0\). The normalized solutions and energies are</p>
+    <div class="math-scroll">\[ \varphi_n(x) = \sqrt{\frac{2}{L}}\sin\!\left(\frac{n\pi x}{L}\right), \qquad E_n = \frac{n^2\pi^2\hbar^2}{2mL^2}, \qquad n = 1, 2, 3, \dots \]</div>
+    <p>The energies grow as \(n^2\), and the lowest energy \(E_1\) is greater than zero: a confined particle can never be at rest.</p>
+
+    <h3>Quantum harmonic oscillator</h3>
+    <p>For the potential \(V(x) = \tfrac12 m\omega^2 x^2\) of a particle on a spring, the energies are equally spaced,</p>
+    <div class="math-scroll">\[ E_n = \left(n + \tfrac12\right)\hbar\omega, \qquad n = 0, 1, 2, \dots , \]</div>
+    <p>and the wave functions involve the Hermite polynomials \(H_n\):</p>
+    <div class="math-scroll">\[ \varphi_n(x) = \frac{1}{\sqrt{2^n n!}}\left(\frac{m\omega}{\pi\hbar}\right)^{1/4} H_n(\xi)\, e^{-\xi^2/2}, \qquad \xi = \sqrt{\frac{m\omega}{\hbar}}\,x , \]</div>
+    <p>with \(H_0 = 1\), \(H_1 = 2\xi\), \(H_2 = 4\xi^2 - 2\), and so on. The ground state is a Gaussian. A Gaussian displaced from the centre, with the ground-state width, moves back and forth without changing shape, like a classical oscillator.</p>
+
+    <h3>Free Gaussian wave packet</h3>
+    <p>With \(V = 0\), a Gaussian wave packet with mean momentum \(\hbar k_0\) moves at the group velocity \(\hbar k_0/m\) and spreads out. If \(\sigma_0\) is the initial standard deviation of \(|\psi|^2\), then</p>
+    <div class="math-scroll">\[ \sigma(t) = \sigma_0\sqrt{1 + \left(\frac{\hbar t}{2m\sigma_0^2}\right)^{2}} . \]</div>
+    <p>Narrow packets spread faster. (Conventions differ: if the width is defined through \(e^{-x^2/4\sigma^2}\), the same \(\sigma\) is the standard deviation of \(|\psi|^2\), which is the convention used here.)</p>
+
+    <h3>Step and barrier: tunneling</h3>
+    <p>For a rectangular barrier of height \(V_0\) and width \(a\), a particle with energy \(E &lt; V_0\) is reflected classically, but quantum mechanically part of the wave passes through. For \(E &lt; V_0\) the transmission coefficient is</p>
+    <div class="math-scroll">\[ T = \left[1 + \frac{V_0^2 \sinh^2(\kappa a)}{4E\,(V_0 - E)}\right]^{-1}, \qquad \kappa = \frac{\sqrt{2m(V_0 - E)}}{\hbar}, \]</div>
+    <p>and for \(E &gt; V_0\)</p>
+    <div class="math-scroll">\[ T = \left[1 + \frac{V_0^2 \sin^2(k' a)}{4E\,(E - V_0)}\right]^{-1}, \qquad k' = \frac{\sqrt{2m(E - V_0)}}{\hbar}. \]</div>
+    <p>For a step of height \(V_0\) with \(E &gt; V_0\), part of the wave is reflected even though a classical particle would always continue:</p>
+    <div class="math-scroll">\[ T = \frac{4k_1 k_2}{(k_1 + k_2)^2}, \qquad k_1 = \frac{\sqrt{2mE}}{\hbar}, \quad k_2 = \frac{\sqrt{2m(E - V_0)}}{\hbar}. \]</div>
+    <p>These formulas are for waves of definite energy. A wave packet contains a range of energies, so the simulation’s transmitted probability is an average over that range, but it shows the same behaviour.</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="block" id="what">
+    <h2><span class="num">4</span>What it does</h2>
+    <p>The simulation solves the time-dependent Schrödinger equation in one dimension, in natural units \(\hbar = m = 1\), and animates the result:</p>
+    <ul class="clean">
+      <li><strong>Potentials</strong>: free particle, infinite square well, harmonic oscillator, rectangular barrier (tunneling), potential step, and double well. For the barrier and step you can change the height and, for the barrier, the width.</li>
+      <li><strong>Initial state</strong>: a Gaussian wave packet whose starting position \(x_0\), width \(\sigma\) and momentum \(k_0\) you set with sliders. In the well and the oscillator you can instead start from an energy eigenstate \(n\), or from a superposition of two eigenstates, and watch the probability density stay still or slosh back and forth.</li>
+      <li><strong>Display</strong>: the potential \(V(x)\) is drawn as a shaded area, and the probability density \(|\psi|^2\) as a filled curve. You can also show the real part, the imaginary part, or colour the density by the phase of \(\psi\).</li>
+      <li><strong>Controls</strong>: Play/Pause, Reset, and a speed slider.</li>
+      <li><strong>Readouts</strong>: time \(t\), the total probability (norm), which stays at 1, the mean position \(\langle x \rangle\), the mean energy \(\langle E \rangle\), and, for the barrier and step, the transmitted and reflected probabilities.</li>
+      <li><strong>Energy levels</strong>: for the well and the oscillator, a small diagram shows the energy levels and marks \(\langle E \rangle\).</li>
+    </ul>
+    <p class="muted">Things to try: send a packet at a barrier that is higher than its energy and watch part of it tunnel through. Start the oscillator in its ground state displaced to one side and see it swing without spreading. Put the well in the superposition of \(n = 1\) and \(n = 2\) and watch the sloshing.</p>
+  </section>
+
+  <!-- 5 -->
+  <section class="block" id="simulation">
+    <h2><span class="num">5</span>Interactive simulation</h2>
+
+    <div class="opts" style="margin-bottom:12px">
+      <div class="opt">
+        <label for="sq-mode">Potential</label>
+        <select id="sq-mode">
+          <option value="free">Free particle</option>
+          <option value="well">Infinite square well</option>
+          <option value="ho">Harmonic oscillator</option>
+          <option value="barrier" selected>Potential barrier (tunneling)</option>
+          <option value="step">Potential step</option>
+          <option value="double">Double well</option>
+        </select>
+      </div>
+      <div class="opt">
+        <label for="sq-init">Initial state</label>
+        <select id="sq-init">
+          <option value="gauss">Gaussian wave packet</option>
+          <option value="eigen">Energy eigenstate n</option>
+          <option value="super">Superposition of two eigenstates</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="sq-layout">
+      <div class="canvas-box">
+        <div class="cap"><span id="sq-plot-title">Wave function and potential</span>
+          <span class="legend" id="sq-legend"></span></div>
+        <canvas id="sq-canvas" width="640" height="380" aria-label="Plot of the probability density and the potential"></canvas>
+        <div class="sq-toggles" role="group" aria-label="Display options">
+          <label><input type="checkbox" id="sq-show-re"> Re ψ</label>
+          <label><input type="checkbox" id="sq-show-im"> Im ψ</label>
+          <label><input type="checkbox" id="sq-show-phase" checked> Phase colours</label>
+        </div>
+      </div>
+      <div class="canvas-box" id="sq-levels-box" hidden>
+        <div class="cap"><span>Energy levels</span><span class="legend"><span><i class="ln" style="background:#f6c453"></i>⟨E⟩</span></span></div>
+        <canvas id="sq-levels" width="220" height="380" aria-label="Energy level diagram"></canvas>
+      </div>
+    </div>
+
+    <div class="readouts sq-readouts" aria-live="off">
+      <div class="readout"><div class="k">Time t</div><div class="v" id="sq-time">0.00</div></div>
+      <div class="readout"><div class="k">Norm</div><div class="v" id="sq-norm">1.0000</div></div>
+      <div class="readout"><div class="k">⟨x⟩</div><div class="v" id="sq-x">–</div></div>
+      <div class="readout"><div class="k">⟨E⟩</div><div class="v" id="sq-e">–</div></div>
+      <div class="readout" id="sq-tr-box" hidden><div class="k">Transmitted</div><div class="v" id="sq-trans">–</div></div>
+      <div class="readout" id="sq-rf-box" hidden><div class="k">Reflected</div><div class="v" id="sq-refl">–</div></div>
+    </div>
+    <div class="ci" id="sq-extra"></div>
+
+    <div class="controls">
+      <div class="btnrow sq-btnrow">
+        <button class="btn primary" id="sq-play">▶ Play</button>
+        <button class="btn" id="sq-reset">↺ Reset</button>
+      </div>
+      <div class="opts">
+        <div class="opt">
+          <label for="sq-speed">Speed <output id="sq-speed-out">1×</output></label>
+          <input type="range" id="sq-speed" min="0" max="100" value="50">
+        </div>
+        <div class="opt">
+          <label>Status</label>
+          <div class="status" id="sq-status">Press Play to start.</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Initial wave packet</h3>
+    <div class="opts" id="sq-gauss-opts">
+      <div class="opt"><label for="sq-x0">Position x₀ <output id="sq-x0-out"></output></label><input type="range" id="sq-x0" min="0" max="100" value="30"></div>
+      <div class="opt"><label for="sq-sigma">Width σ <output id="sq-sigma-out"></output></label><input type="range" id="sq-sigma" min="0" max="100" value="40"></div>
+      <div class="opt"><label for="sq-k0">Momentum k₀ <output id="sq-k0-out"></output></label><input type="range" id="sq-k0" min="-100" max="100" value="40"></div>
+    </div>
+    <div class="opts" id="sq-eigen-opts" hidden>
+      <div class="opt"><label for="sq-n1">Eigenstate n <output id="sq-n1-out"></output></label><input type="range" id="sq-n1" min="0" max="6" value="1"></div>
+      <div class="opt" id="sq-n2-box" hidden><label for="sq-n2">Second eigenstate m <output id="sq-n2-out"></output></label><input type="range" id="sq-n2" min="0" max="6" value="2"></div>
+    </div>
+
+    <h3 id="sq-pot-title">Potential parameters</h3>
+    <div class="opts" id="sq-pot-opts">
+      <div class="opt" id="sq-v0-box"><label for="sq-v0">Height V₀ <output id="sq-v0-out"></output></label><input type="range" id="sq-v0" min="0" max="100" value="50"></div>
+      <div class="opt" id="sq-bw-box"><label for="sq-bw">Barrier width a <output id="sq-bw-out"></output></label><input type="range" id="sq-bw" min="0" max="100" value="35"></div>
+      <div class="opt" id="sq-nopot"><span class="muted">This potential has no adjustable parameters.</span></div>
+    </div>
+    <p class="muted" style="font-size:.92rem">Natural units ħ = m = 1. The simulation grid has 600–800 points. Changing any setting rebuilds the initial state.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap"><nav>
+  <a href="../">← All simulators</a>
+  <a href="https://github.com/Jalam1001">GitHub: Jalam1001</a>
+  <a href="https://jalam1001.github.io/bio">About Javed Alam</a>
+</nav></div></footer>
+
+<script src="schrodinger.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</body>
+</html>

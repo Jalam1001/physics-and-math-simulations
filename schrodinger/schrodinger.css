@@ -1,0 +1,13 @@
+/* Schrödinger page additions */
+.sq-layout{display:grid;grid-template-columns:1fr;gap:16px}
+.sq-layout.with-levels{grid-template-columns:1fr}
+@media(min-width:860px){.sq-layout.with-levels{grid-template-columns:minmax(0,1fr) 230px}}
+.sq-toggles{display:flex;flex-wrap:wrap;gap:8px;padding:8px 4px 2px}
+.sq-toggles label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:.95rem}
+.sq-toggles input{width:20px;height:20px;accent-color:var(--accent)}
+.readouts.sq-readouts{grid-template-columns:repeat(2,1fr)}
+@media(min-width:560px){.readouts.sq-readouts{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:860px){.readouts.sq-readouts{grid-template-columns:repeat(6,1fr)}}
+.sq-btnrow{grid-template-columns:repeat(2,1fr);max-width:520px}
+
+[hidden]{display:none !important}
