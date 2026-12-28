@@ -56,6 +56,13 @@ const SIMULATORS = [
     description: "Two-dimensional Ising model simulated with Metropolis Monte Carlo: watch the order–disorder transition near Tc ≈ 2.269, with temperature and field sliders and live magnetization and energy plots.",
     thumb: "ising-model"
   },
+  {
+    title: "Orbits and the N-Body Problem",
+    href: "orbits-n-body/",
+    topic: "Astronomy",
+    description: "Gravitational N-body motion with velocity Verlet: Kepler ellipses with equal-area sectors, the figure-eight three-body orbit, Sun–Earth–Moon, and a gravity slingshot.",
+    thumb: "orbits-n-body"
+  },
   // Example of a future entry:
   // { title: "Pendulum", href: "pendulum/", tag: "Mechanics", description: "...", thumb: "pendulum" },
   { title: "More simulators coming soon", soon: true, tag: "Coming soon",

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbits and the N-Body Problem · Physics and Math Simulations</title>
+<meta name="description" content="Interactive gravitational N-body simulation with velocity Verlet integration: Kepler orbits and equal areas, the figure-eight three-body orbit, Sun–Earth–Moon, and a gravity slingshot.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234fd1c5'/><text x='32' y='45' font-size='40' text-anchor='middle' font-family='serif' fill='%2306101f'>π</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/sim.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><span class="logo">π</span> Physics and Math Simulations</a>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">← All simulators</a></p>
+  <div class="hero">
+    <h1>Orbits and the N-Body Problem</h1>
+    <p class="muted">Gravity, Kepler's laws, and the motion of several bodies.</p>
+  </div>
+  <ul class="toc">
+    <li><a href="#description">1 · Description</a></li>
+    <li><a href="#theory">2 · Theory</a></li>
+    <li><a href="#solutions">3 · Solutions</a></li>
+    <li><a href="#what">4 · What it does</a></li>
+    <li><a href="#simulation">5 · Interactive simulation</a></li>
+  </ul>
+
+  <section class="block" id="description">
+    <h2><span class="num">1</span>Description</h2>
+    <p>Newton's law of gravitation says that every pair of bodies attracts each other with a force proportional to the product of their masses and inversely proportional to the square of the distance between them. For two bodies the motion can be solved exactly: the orbits are conic sections, as Kepler had found from observations of the planets. For three or more bodies there is in general no closed-form solution, and the motion can be chaotic. Numerical integration is then the practical way to follow the orbits, and it is how spacecraft trajectories are planned.</p>
+    <p>This simulation integrates the gravitational <strong>N-body problem</strong> with the velocity Verlet method. You can watch a planet sweep equal areas in equal times, follow the remarkable figure-eight orbit of three equal masses, see the Moon circle the Earth while both orbit the Sun, try a gravity assist, and tap the canvas to add bodies of your own.</p>
+  </section>
+
+  <section class="block" id="theory">
+    <h2><span class="num">2</span>Theory</h2>
+    <h3>Newton's law of gravitation</h3>
+    <p>The force on body \(i\) due to body \(j\) is</p>
+    <div class="math-scroll">\[ \mathbf{F}_{ij} = G\,\frac{m_i m_j}{r_{ij}^2}\,\hat{\mathbf{r}}_{ji}, \qquad \mathbf{r}_{ji} = \mathbf{r}_j - \mathbf{r}_i . \]</div>
+    <p>Newton's second law then gives the acceleration of each body:</p>
+    <div class="math-scroll">\[ \ddot{\mathbf{r}}_i = G \sum_{j \ne i} m_j \frac{\mathbf{r}_j - \mathbf{r}_i}{\left(|\mathbf{r}_j - \mathbf{r}_i|^2 + \varepsilon^2\right)^{3/2}} . \]</div>
+    <p>A tiny softening length \(\varepsilon\) is included only to keep the force finite if two bodies pass extremely close; it is negligible for the orbits shown.</p>
+
+    <h3>Kepler's laws</h3>
+    <ul class="clean">
+      <li><strong>First law:</strong> each planet moves on an ellipse with the Sun at one focus.</li>
+      <li><strong>Second law:</strong> the line from the Sun to the planet sweeps out equal areas in equal times. This follows from conservation of angular momentum.</li>
+      <li><strong>Third law:</strong> the square of the orbital period is proportional to the cube of the semi-major axis, \(T^2 = \dfrac{4\pi^2}{G(M+m)}\,a^3\).</li>
+    </ul>
+
+    <h3>Conserved quantities</h3>
+    <p>The total energy and the total angular momentum are conserved:</p>
+    <div class="math-scroll">\[ E = \sum_i \tfrac12 m_i |\mathbf{v}_i|^2 - \sum_{i<j} \frac{G m_i m_j}{|\mathbf{r}_j - \mathbf{r}_i|}, \qquad \mathbf{L} = \sum_i m_i\, \mathbf{r}_i \times \mathbf{v}_i . \]</div>
+
+    <h3>Velocity Verlet integration</h3>
+    <p>With time step \(\Delta t\), the velocity Verlet (leapfrog) method updates positions and velocities as</p>
+    <div class="math-scroll">\[ \mathbf{r}(t+\Delta t) = \mathbf{r}(t) + \mathbf{v}(t)\,\Delta t + \tfrac12 \mathbf{a}(t)\,\Delta t^2, \qquad \mathbf{v}(t+\Delta t) = \mathbf{v}(t) + \tfrac12\left[\mathbf{a}(t) + \mathbf{a}(t+\Delta t)\right]\Delta t . \]</div>
+    <p>It is second-order accurate, time-reversible and symplectic, so the energy error stays bounded instead of drifting steadily. That makes it the standard choice for orbital mechanics.</p>
+  </section>
+
+  <section class="block" id="solutions">
+    <h2><span class="num">3</span>Solutions</h2>
+    <h3>The two-body problem</h3>
+    <p>For two bodies, the relative orbit is a conic section. In polar coordinates measured from the focus,</p>
+    <div class="math-scroll">\[ r(\theta) = \frac{a(1-e^2)}{1 + e\cos\theta}, \]</div>
+    <p>where \(a\) is the semi-major axis and \(e\) the eccentricity. The orbit is an ellipse for \(0 \le e < 1\), a parabola for \(e = 1\), and a hyperbola for \(e > 1\).</p>
+    <h3>Circular orbit speed and escape speed</h3>
+    <div class="math-scroll">\[ v_{\text{circ}} = \sqrt{\frac{GM}{r}}, \qquad v_{\text{esc}} = \sqrt{\frac{2GM}{r}} . \]</div>
+    <h3>Vis-viva equation</h3>
+    <p>The speed at distance \(r\) on an orbit of semi-major axis \(a\) is</p>
+    <div class="math-scroll">\[ v^2 = GM\left(\frac{2}{r} - \frac{1}{a}\right). \]</div>
+    <h3>The figure-eight orbit</h3>
+    <p>In 2000 Chenciner and Montgomery proved that three equal masses can chase one another along a single figure-eight curve. The initial conditions used here are the standard numerical values of this periodic solution.</p>
+  </section>
+
+  <section class="block" id="what">
+    <h2><span class="num">4</span>What it does</h2>
+    <ul class="clean">
+      <li><strong>Integrates</strong> the gravitational N-body problem with velocity Verlet and draws each body with a fading trail.</li>
+      <li><strong>Presets</strong>: a two-body ellipse (with the equal-area sectors of Kepler's second law shaded), the figure-eight three-body orbit, the Sun–Earth–Moon system, and a gravity slingshot of a small probe passing a planet.</li>
+      <li><strong>Tap to add a body</strong>: a tap places a new body; the direction and length of a drag set its initial velocity.</li>
+      <li><strong>Controls</strong>: Play/Pause, Reset, speed, and a trail length slider, plus a toggle for the equal-area shading.</li>
+      <li><strong>Readouts</strong>: time, number of bodies, total energy, the relative energy drift, and total angular momentum.</li>
+    </ul>
+  </section>
+
+  <section class="block" id="simulation">
+    <h2><span class="num">5</span>Interactive simulation</h2>
+    <div class="opts" style="margin-bottom:12px">
+      <div class="opt"><label for="ob-preset">Preset</label>
+        <select id="ob-preset"><option value="ellipse">Two-body ellipse</option><option value="eight">Figure-eight three-body</option><option value="sem">Sun–Earth–Moon</option><option value="sling">Gravity slingshot</option></select></div>
+    </div>
+    <div class="canvas-box">
+      <div class="cap"><span>Orbits</span><span class="legend"><span><i style="background:#fbbf24"></i>star / heavy</span><span><i style="background:#60a5fa"></i>planet</span><span><i style="background:#a78bfa"></i>equal areas</span></span></div>
+      <canvas id="ob-canvas" class="touch-none" width="420" height="420" aria-label="Gravitational orbits; tap to add a body, drag to set its velocity"></canvas>
+      <p class="hint">Tap to add a body, or drag from the tap point to set its launch velocity.</p>
+    </div>
+    <div class="readouts r6">
+      <div class="readout"><div class="k">Time</div><div class="v" id="ob-time">0.00</div></div>
+      <div class="readout"><div class="k">Bodies</div><div class="v" id="ob-n">2</div></div>
+      <div class="readout"><div class="k">Total energy</div><div class="v" id="ob-energy">–</div></div>
+      <div class="readout"><div class="k">Energy drift</div><div class="v" id="ob-drift">–</div></div>
+      <div class="readout"><div class="k">Angular momentum</div><div class="v" id="ob-L">–</div></div>
+      <div class="readout"><div class="k">L drift</div><div class="v" id="ob-Ldrift">–</div></div>
+    </div>
+    <div class="controls">
+      <div class="btnrow two">
+        <button class="btn primary" id="ob-play">❚❚ Pause</button>
+        <button class="btn" id="ob-reset">↺ Reset</button>
+      </div>
+      <div class="toggles">
+        <label class="toggle"><input type="checkbox" id="ob-areas" checked> Equal-area sectors</label>
+        <label class="toggle"><input type="checkbox" id="ob-trails" checked> Trails</label>
+      </div>
+      <div class="opts">
+        <div class="opt"><label for="ob-speed">Speed <output id="ob-speed-out">1.0×</output></label><input type="range" id="ob-speed" min="0" max="100" value="50"></div>
+        <div class="opt"><label for="ob-trail">Trail length <output id="ob-trail-out"></output></label><input type="range" id="ob-trail" min="20" max="600" value="300"></div>
+        <div class="opt"><label>Status</label><div class="status" id="ob-status">Running…</div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site"><div class="wrap"><nav>
+  <a href="../">← All simulators</a>
+  <a href="https://github.com/Jalam1001">GitHub: Jalam1001</a>
+  <a href="https://jalam1001.github.io/bio">About Javed Alam</a>
+</nav></div></footer>
+
+<script src="../assets/sim.js"></script>
+<script src="orbits-n-body.js"></script>
+</body>
+</html>

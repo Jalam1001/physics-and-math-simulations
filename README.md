@@ -20,6 +20,7 @@ The hub page groups the cards by topic.
 | Wave Interference | [wave-interference/](wave-interference/) | Waves | A 2D ripple tank with two draggable sources, plus double-slit and single-slit diffraction with the screen intensity compared with theory. |
 | Heat Diffusion | [heat-diffusion/](heat-diffusion/) | Thermal | Solve the 2D heat equation on a plate: paint hot and cold regions, choose insulated or fixed-temperature edges, and try hot-spot, two-plate and cooling-fin presets. |
 | Ising Model | [ising-model/](ising-model/) | Statistical | Two-dimensional Ising model simulated with Metropolis Monte Carlo: watch the order–disorder transition near Tc ≈ 2.269, with temperature and field sliders and live magnetization and energy plots. |
+| Orbits and the N-Body Problem | [orbits-n-body/](orbits-n-body/) | Astronomy | Gravitational N-body motion with velocity Verlet: Kepler ellipses with equal-area sectors, the figure-eight three-body orbit, Sun–Earth–Moon, and a gravity slingshot. |
 
 ## Conventions (keep the repo consistent)
 
@@ -91,6 +92,7 @@ The hub page groups the cards by topic.
     wave-interference/      Wave Interference page
     heat-diffusion/         Heat Diffusion page
     ising-model/            Ising Model page
+    orbits-n-body/          Orbits and the N-Body Problem page
     .nojekyll               Tells GitHub Pages to serve the files as they are
 
 ## Running locally
