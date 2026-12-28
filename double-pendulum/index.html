@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double Pendulum · Physics and Math Simulations</title>
+<meta name="description" content="Interactive double pendulum simulation showing deterministic chaos: two nearly identical pendulums diverge, with energy conservation check and phase-space plot.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234fd1c5'/><text x='32' y='45' font-size='40' text-anchor='middle' font-family='serif' fill='%2306101f'>π</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/sim.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><span class="logo">π</span> Physics and Math Simulations</a>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">← All simulators</a></p>
+  <div class="hero">
+    <h1>Double Pendulum</h1>
+    <p class="muted">A simple machine with famously unpredictable motion.</p>
+  </div>
+  <ul class="toc">
+    <li><a href="#description">1 · Description</a></li>
+    <li><a href="#theory">2 · Theory</a></li>
+    <li><a href="#what">3 · What it does</a></li>
+    <li><a href="#simulation">4 · Interactive simulation</a></li>
+  </ul>
+
+  <section class="block" id="description">
+    <h2><span class="num">1</span>Description</h2>
+    <p>A <strong>double pendulum</strong> is a pendulum with another pendulum attached to its end. Each part is a simple object, yet together they produce motion that looks irregular and never quite repeats. It is one of the classic examples of <strong>deterministic chaos</strong>: the motion is completely determined by the laws of mechanics, but it is so sensitive to the starting conditions that long-term prediction is practically impossible.</p>
+    <p>The simulation shows several pendulums that start almost identically, with the second angle differing by a tiny amount such as 0.001°. At first they swing together. After some time their paths separate completely. This is the “butterfly effect”: small differences grow exponentially.</p>
+  </section>
+
+  <section class="block" id="theory">
+    <h2><span class="num">2</span>Theory</h2>
+    <h3>Coordinates and Lagrangian</h3>
+    <p>Let the two rods have lengths \(\ell_1, \ell_2\) and the bobs masses \(m_1, m_2\). The angles \(\theta_1\) and \(\theta_2\) are measured from the downward vertical. With the pivot as the origin and \(y\) pointing down, the positions are</p>
+    <div class="math-scroll">\[ x_1 = \ell_1\sin\theta_1,\quad y_1 = \ell_1\cos\theta_1, \qquad x_2 = x_1 + \ell_2\sin\theta_2,\quad y_2 = y_1 + \ell_2\cos\theta_2 . \]</div>
+    <p>The Lagrangian \(L = T - V\) (kinetic minus potential energy) is</p>
+    <div class="math-scroll">\[ L = \tfrac12 (m_1+m_2)\ell_1^2\dot\theta_1^2 + \tfrac12 m_2\ell_2^2\dot\theta_2^2 + m_2\ell_1\ell_2\dot\theta_1\dot\theta_2\cos(\theta_1-\theta_2) + (m_1+m_2)g\ell_1\cos\theta_1 + m_2 g\ell_2\cos\theta_2 . \]</div>
+
+    <h3>Equations of motion</h3>
+    <p>The Euler–Lagrange equations \(\frac{d}{dt}\frac{\partial L}{\partial \dot\theta_i} = \frac{\partial L}{\partial \theta_i}\) give two coupled second-order equations. Solving them for the angular accelerations:</p>
+    <div class="math-scroll">\[ \ddot\theta_1 = \frac{-g(2m_1+m_2)\sin\theta_1 - m_2 g\sin(\theta_1-2\theta_2) - 2\sin(\theta_1-\theta_2)\,m_2\left[\dot\theta_2^2\ell_2 + \dot\theta_1^2\ell_1\cos(\theta_1-\theta_2)\right]}{\ell_1\left[2m_1+m_2-m_2\cos 2(\theta_1-\theta_2)\right]} \]</div>
+    <div class="math-scroll">\[ \ddot\theta_2 = \frac{2\sin(\theta_1-\theta_2)\left[\dot\theta_1^2\ell_1(m_1+m_2) + g(m_1+m_2)\cos\theta_1 + \dot\theta_2^2\ell_2 m_2\cos(\theta_1-\theta_2)\right]}{\ell_2\left[2m_1+m_2-m_2\cos 2(\theta_1-\theta_2)\right]} \]</div>
+    <p>These equations are nonlinear, which is the source of the chaos. The simulation integrates them with the classical <strong>fourth-order Runge–Kutta method (RK4)</strong> using small time steps.</p>
+
+    <h3>Energy</h3>
+    <p>There is no friction, so the total energy is conserved:</p>
+    <div class="math-scroll">\[ E = \tfrac12 (m_1+m_2)\ell_1^2\dot\theta_1^2 + \tfrac12 m_2\ell_2^2\dot\theta_2^2 + m_2\ell_1\ell_2\dot\theta_1\dot\theta_2\cos(\theta_1-\theta_2) - (m_1+m_2)g\ell_1\cos\theta_1 - m_2 g\ell_2\cos\theta_2 . \]</div>
+    <p>The readout shows the relative change of \(E\) since the start, which checks the accuracy of the integration.</p>
+
+    <h3>Sensitivity and chaos</h3>
+    <p>In a chaotic regime, the separation \(\delta(t)\) between two nearby trajectories grows on average exponentially,</p>
+    <div class="math-scroll">\[ \delta(t) \approx \delta(0)\, e^{\lambda t}, \]</div>
+    <p>where \(\lambda &gt; 0\) is the largest Lyapunov exponent. For small swings the double pendulum behaves regularly and is approximately a pair of coupled harmonic oscillators.</p>
+  </section>
+
+  <section class="block" id="what">
+    <h2><span class="num">3</span>What it does</h2>
+    <ul class="clean">
+      <li><strong>Animates</strong> one to five double pendulums that start with almost the same angles, each drawn in its own colour with a fading trail of the lower bob.</li>
+      <li><strong>Lets you change</strong> the masses, lengths, starting angles, gravity, the number of pendulums and the tiny angle difference between them.</li>
+      <li><strong>Checks energy conservation</strong> with a readout of the relative energy drift.</li>
+      <li><strong>Shows divergence</strong>: the angle separation between the first and second pendulum, which grows dramatically in the chaotic regime.</li>
+      <li><strong>Optional phase-space plot</strong> of \(\theta_2\) against \(\dot\theta_2\) for the first pendulum.</li>
+      <li><strong>Controls</strong>: Play/Pause, Reset, and a speed slider. You can also drag the bobs to set the starting angles.</li>
+    </ul>
+    <p class="muted">Things to try: start both angles near 120° and watch the copies separate. Then start near 10° and see them stay together.</p>
+  </section>
+
+  <section class="block" id="simulation">
+    <h2><span class="num">4</span>Interactive simulation</h2>
+    <div class="sim-grid2">
+      <div class="canvas-box">
+        <div class="cap"><span>Double pendulums</span><span class="legend" id="dp-legend"></span></div>
+        <canvas id="dp-canvas" class="touch-none" width="420" height="420" aria-label="Double pendulum animation"></canvas>
+        <p class="hint">Drag a bob to set the starting angles (while paused or at the start).</p>
+      </div>
+      <div class="canvas-box" id="dp-phase-box">
+        <div class="cap"><span>Phase space: θ₂ vs ω₂ (first pendulum)</span></div>
+        <canvas id="dp-phase" width="420" height="300" aria-label="Phase space plot"></canvas>
+      </div>
+    </div>
+
+    <div class="readouts r6" aria-live="off">
+      <div class="readout"><div class="k">Time t (s)</div><div class="v" id="dp-time">0.00</div></div>
+      <div class="readout"><div class="k">θ₁</div><div class="v" id="dp-th1">–</div></div>
+      <div class="readout"><div class="k">θ₂</div><div class="v" id="dp-th2">–</div></div>
+      <div class="readout hl"><div class="k">Energy E</div><div class="v" id="dp-e">–</div></div>
+      <div class="readout"><div class="k">Energy drift</div><div class="v" id="dp-drift">–</div></div>
+      <div class="readout"><div class="k">Separation Δθ₂</div><div class="v" id="dp-sep">–</div></div>
+    </div>
+
+    <div class="controls">
+      <div class="btnrow three">
+        <button class="btn primary" id="dp-play">▶ Play</button>
+        <button class="btn" id="dp-reset">↺ Reset</button>
+        <button class="btn" id="dp-flip">Flip angle difference</button>
+      </div>
+      <div class="opts">
+        <div class="opt"><label for="dp-speed">Speed <output id="dp-speed-out">1.0×</output></label><input type="range" id="dp-speed" min="0" max="100" value="54"></div>
+        <div class="opt"><label for="dp-preset">Preset</label>
+          <select id="dp-preset">
+            <option value="chaos">Chaotic: large angles</option>
+            <option value="small">Regular: small angles</option>
+            <option value="flip">One bob starts on top</option>
+          </select></div>
+        <div class="opt"><label for="dp-m1">Mass m₁ <output id="dp-m1-out"></output></label><input type="range" id="dp-m1" min="1" max="50" value="10"></div>
+        <div class="opt"><label for="dp-m2">Mass m₂ <output id="dp-m2-out"></output></label><input type="range" id="dp-m2" min="1" max="50" value="10"></div>
+        <div class="opt"><label for="dp-l1">Length ℓ₁ <output id="dp-l1-out"></output></label><input type="range" id="dp-l1" min="3" max="20" value="10"></div>
+        <div class="opt"><label for="dp-l2">Length ℓ₂ <output id="dp-l2-out"></output></label><input type="range" id="dp-l2" min="3" max="20" value="10"></div>
+        <div class="opt"><label for="dp-a1">Start angle θ₁ <output id="dp-a1-out"></output></label><input type="range" id="dp-a1" min="-180" max="180" value="120"></div>
+        <div class="opt"><label for="dp-a2">Start angle θ₂ <output id="dp-a2-out"></output></label><input type="range" id="dp-a2" min="-180" max="180" value="120"></div>
+        <div class="opt"><label for="dp-g">Gravity g <output id="dp-g-out"></output></label><input type="range" id="dp-g" min="1" max="250" value="98"></div>
+        <div class="opt"><label for="dp-count">Number of pendulums <output id="dp-count-out"></output></label><input type="range" id="dp-count" min="1" max="5" value="3"></div>
+        <div class="opt"><label for="dp-delta">Angle difference Δθ₂ <output id="dp-delta-out"></output></label>
+          <select id="dp-delta"><option value="0.0001">0.0001°</option><option value="0.001" selected>0.001°</option><option value="0.01">0.01°</option><option value="0.1">0.1°</option><option value="1">1°</option></select></div>
+        <div class="opt"><label>Status</label><div class="status" id="dp-status">Press Play to start.</div></div>
+      </div>
+      <div class="toggles"><label><input type="checkbox" id="dp-show-phase" checked> Show phase-space plot</label><label><input type="checkbox" id="dp-trails" checked> Show trails</label></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site"><div class="wrap"><nav>
+  <a href="../">← All simulators</a>
+  <a href="https://github.com/Jalam1001">GitHub: Jalam1001</a>
+  <a href="https://jalam1001.github.io/bio">About Javed Alam</a>
+</nav></div></footer>
+
+<script src="../assets/sim.js"></script>
+<script src="double-pendulum.js"></script>
+</body>
+</html>

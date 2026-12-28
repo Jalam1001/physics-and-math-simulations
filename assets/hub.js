@@ -21,6 +21,13 @@ const SIMULATORS = [
     description: "Watch quantum wave packets move, spread, tunnel through barriers and slosh between states, by solving the Schrödinger equation numerically.",
     thumb: "schrodinger"
   },
+  {
+    title: "Double Pendulum",
+    href: "double-pendulum/",
+    topic: "Mechanics",
+    description: "Two linked pendulums that start almost identically, then diverge: deterministic chaos, with an energy check and a phase-space plot.",
+    thumb: "double-pendulum"
+  },
   // Example of a future entry:
   // { title: "Pendulum", href: "pendulum/", tag: "Mechanics", description: "...", thumb: "pendulum" },
   { title: "More simulators coming soon", soon: true, tag: "Coming soon",

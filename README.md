@@ -15,6 +15,7 @@ The hub page groups the cards by topic.
 | Monte Carlo Simulation | [monte-carlo/](monte-carlo/) | Probability & Statistics | Estimate π by dropping random points into a unit square with an inscribed quarter circle. Includes a second mode for hit-or-miss Monte Carlo integration of a chosen function. |
 | Markov Chain Simulation | [markov-chain/](markov-chain/) | Probability & Statistics | Animated state diagram with a token hopping between states, presets (weather, two-state chain, gambler's ruin, PageRank-style web), an editable transition matrix, and charts comparing simulated visit fractions (or absorption probabilities) with the exact stationary distribution. |
 | Schrödinger Equation Simulation | [schrodinger/](schrodinger/) | Quantum | One-dimensional time-dependent Schrödinger equation solved with Crank–Nicolson: wave packets in six potentials (free particle, infinite well, harmonic oscillator, barrier/tunneling, step, double well), eigenstates and superpositions, phase-coloured probability density. |
+| Double Pendulum | [double-pendulum/](double-pendulum/) | Mechanics | Two linked pendulums that start almost identically, then diverge: deterministic chaos, with an energy check and a phase-space plot. |
 
 ## Conventions (keep the repo consistent)
 
@@ -81,6 +82,7 @@ The hub page groups the cards by topic.
     monte-carlo/            Monte Carlo page
     markov-chain/           Markov chain page
     schrodinger/            Schrödinger equation page
+    double-pendulum/        Double Pendulum page
     .nojekyll               Tells GitHub Pages to serve the files as they are
 
 ## Running locally
