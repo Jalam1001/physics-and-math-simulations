@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monte Carlo Simulation · Physics and Math Simulations</title>
+<meta name="description" content="Interactive Monte Carlo simulation: estimate pi by random sampling, with theory, live animation and a convergence plot.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234fd1c5'/><text x='32' y='45' font-size='40' text-anchor='middle' font-family='serif' fill='%2306101f'>π</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<style>
+  .formula-fallback{font-family:var(--mono)}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><span class="logo">π</span> Physics and Math Simulations</a>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">← All simulators</a></p>
+  <div class="hero">
+    <h1>Monte Carlo Simulation</h1>
+    <p class="muted">Estimating π, and integrals, by random sampling.</p>
+  </div>
+  <ul class="toc">
+    <li><a href="#description">1 · Description</a></li>
+    <li><a href="#theory">2 · Theory</a></li>
+    <li><a href="#what">3 · What it does</a></li>
+    <li><a href="#simulation">4 · Simulation</a></li>
+  </ul>
+
+  <!-- 1 -->
+  <section class="block" id="description">
+    <h2><span class="num">1</span>Description</h2>
+    <p>Monte Carlo methods solve mathematical problems by <strong>repeated random sampling</strong>. Instead of computing a quantity exactly, we run a random experiment many times and use the average outcome as an estimate. The name comes from the Monte Carlo casino in Monaco and was coined in the 1940s by scientists at Los Alamos, including Stanislaw Ulam and John von Neumann, who used random sampling to study neutron diffusion.</p>
+    <p>The classic illustration is estimating the number <strong>π</strong>. Imagine a square dartboard with a quarter circle drawn inside it. If darts land uniformly at random, the fraction that land inside the quarter circle equals the ratio of the two areas, which is π/4. Counting hits and misses therefore gives an estimate of π, and the more darts we throw, the better the estimate becomes.</p>
+    <p>The same idea extends directly to <strong>numerical integration</strong>: the area under a curve is estimated from the fraction of random points that fall below it. Monte Carlo methods are widely used in physics, engineering, finance, and statistics, especially when a problem has many dimensions and ordinary numerical methods become impractical.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="block" id="theory">
+    <h2><span class="num">2</span>Theory</h2>
+
+    <h3>Geometry of the π experiment</h3>
+    <p>Consider the unit square \([0,1]\times[0,1]\), which has area 1, and the quarter circle of radius 1 centered at the origin, which has area \(\pi/4\). A point \((X,Y)\) chosen uniformly at random in the square lies inside the quarter circle when</p>
+    <div class="math-scroll">\[ X^2 + Y^2 \le 1. \]</div>
+    <p>The probability of this event equals the ratio of the areas:</p>
+    <div class="math-scroll">\[ p = P\!\left(X^2+Y^2 \le 1\right) = \frac{\pi/4}{1} = \frac{\pi}{4}. \]</div>
+
+    <h3>The estimator</h3>
+    <p>Throw \(N\) independent points and let \(I_k = 1\) if point \(k\) falls inside the quarter circle and \(I_k = 0\) otherwise. Each \(I_k\) is a Bernoulli random variable with success probability \(p = \pi/4\). Let \(H = \sum_{k=1}^{N} I_k\) be the number of hits. The estimator of π is</p>
+    <div class="math-scroll">\[ \hat{p} = \frac{H}{N}, \qquad \hat{\pi}_N = 4\,\hat{p} = \frac{4H}{N}. \]</div>
+    <p>It is unbiased, because \(\mathbb{E}[\hat{\pi}_N] = 4p = \pi\).</p>
+
+    <h3>Law of large numbers</h3>
+    <p>The (strong) law of large numbers says that the average of independent, identically distributed random variables converges to their expected value:</p>
+    <div class="math-scroll">\[ \hat{p} = \frac{1}{N}\sum_{k=1}^{N} I_k \;\xrightarrow[N\to\infty]{}\; \mathbb{E}[I_k] = p \qquad\text{almost surely.} \]</div>
+    <p>Therefore \(\hat{\pi}_N \to \pi\) as \(N\) grows. This is why the estimate settles down, even though every individual point is random.</p>
+
+    <h3>How fast? The error shrinks like \(1/\sqrt{N}\)</h3>
+    <p>Since \(H\) is binomial, \(\operatorname{Var}(H) = Np(1-p)\), so the variance and standard deviation of the estimator are</p>
+    <div class="math-scroll">\[ \operatorname{Var}(\hat{\pi}_N) = \frac{16\,p(1-p)}{N}, \qquad \sigma(\hat{\pi}_N) = 4\sqrt{\frac{p(1-p)}{N}} \;\propto\; \frac{1}{\sqrt{N}}. \]</div>
+    <p>The typical error therefore decreases only as the square root of \(N\): to gain one more correct decimal digit (an error 10 times smaller) you need about <strong>100 times</strong> as many points. With \(p = \pi/4 \approx 0.7854\), the standard deviation is about \(1.64/\sqrt{N}\): roughly 0.016 at \(N = 10{,}000\) and 0.0016 at \(N = 1{,}000{,}000\).</p>
+
+    <h3>Standard error and confidence interval</h3>
+    <p>Because \(p\) is unknown, we replace it by \(\hat{p}\) to obtain the <em>standard error</em>:</p>
+    <div class="math-scroll">\[ \operatorname{SE}(\hat{\pi}_N) = 4\sqrt{\frac{\hat{p}\,(1-\hat{p})}{N}}. \]</div>
+    <p>By the central limit theorem, \(\hat{\pi}_N\) is approximately normally distributed for large \(N\), so an approximate 95% confidence interval is</p>
+    <div class="math-scroll">\[ \hat{\pi}_N \;\pm\; 1.96\,\operatorname{SE}(\hat{\pi}_N), \]</div>
+    <p>and the true value of π lies within about \(\pm 2\,\operatorname{SE}\) of the estimate roughly 95% of the time. The convergence plot in the simulation draws this \(\pm 2\sigma\) band around π.</p>
+
+    <h3>Monte Carlo integration</h3>
+    <p>To estimate \(I = \int_a^b f(x)\,dx\) for a function with \(0 \le f(x) \le M\), sample points uniformly in the rectangle \([a,b]\times[0,M]\) of area \(A = (b-a)M\). If a fraction \(\hat{p}\) of the \(N\) points falls under the curve, then</p>
+    <div class="math-scroll">\[ \hat{I} = A\,\hat{p} = (b-a)\,M\,\frac{H}{N}, \qquad \operatorname{SE}(\hat{I}) = A\sqrt{\frac{\hat{p}(1-\hat{p})}{N}}. \]</div>
+    <p>This “hit-or-miss” method is exactly the π experiment in disguise: taking \(f(x) = \sqrt{1-x^2}\) on \([0,1]\) with \(M=1\) gives \(\hat{I} = H/N\), and multiplying by 4 gives \(\hat{\pi}_N\).</p>
+  </section>
+
+  <!-- 3 -->
+  <section class="block" id="what">
+    <h2><span class="num">3</span>What it does</h2>
+    <p>The simulation below runs the random experiment live, in your browser:</p>
+    <ul class="clean">
+      <li><strong>Drops random points</strong> one after another into the unit square. Points inside the quarter circle are drawn <span style="color:var(--in)">green</span>, points outside <span style="color:var(--out)">red</span>.</li>
+      <li><strong>Counts</strong> the total number of points \(N\) and the hits \(H\), and computes the estimate \(\hat{\pi}_N = 4H/N\).</li>
+      <li><strong>Reports the accuracy</strong>: the absolute error \(|\hat{\pi}_N - \pi|\), the standard error, and an approximate 95% confidence interval.</li>
+      <li><strong>Plots convergence</strong>: a second graph shows the estimate against \(N\) on a logarithmic axis, together with the true value of π and the \(\pm 2\sigma\) band, which narrows like \(1/\sqrt{N}\).</li>
+      <li><strong>Lets you interact</strong>: start or pause the animation, add 1 or 100 points at a time, reset, change the speed (points per animation frame), and choose the maximum number of points. An optional random seed makes a run exactly repeatable.</li>
+      <li><strong>Second mode, integration</strong>: choose a function such as \(\sin x\), \(x^2\) or \(e^{-x^2}\), set the interval \([a,b]\), and watch hit-or-miss Monte Carlo integration estimate the area, compared with the exact value.</li>
+    </ul>
+    <p class="muted">Things to try: run to \(N = 1{,}000\) and note the error, then continue to \(N = 100{,}000\). Does the error shrink by about a factor of 10? Reset with the same seed and check that you get exactly the same sequence.</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="block" id="simulation">
+    <h2><span class="num">4</span>Interactive animated simulation</h2>
+
+    <div class="tabs" role="tablist" aria-label="Simulation mode">
+      <button class="tab" role="tab" id="tab-pi" aria-selected="true" aria-controls="panel-pi">Estimate π</button>
+      <button class="tab" role="tab" id="tab-int" aria-selected="false" aria-controls="panel-int">Integrate a function</button>
+    </div>
+
+    <!-- PI MODE -->
+    <div id="panel-pi" role="tabpanel" aria-labelledby="tab-pi">
+      <div class="sim-layout">
+        <div class="canvas-box">
+          <div class="cap"><span>Unit square with quarter circle</span>
+            <span class="legend"><span><i style="background:var(--in)"></i>inside</span><span><i style="background:var(--out)"></i>outside</span></span></div>
+          <canvas id="pi-canvas" width="360" height="360" aria-label="Random points in the unit square"></canvas>
+        </div>
+        <div class="canvas-box">
+          <div class="cap"><span>Convergence of the estimate vs N</span>
+            <span class="legend"><span><i class="ln" style="background:#4fd1c5"></i>estimate</span><span><i class="ln" style="background:#f6c453"></i>π</span><span><i style="background:rgba(246,196,83,.35);border-radius:2px"></i>±2σ band</span></span></div>
+          <canvas id="pi-plot" width="420" height="360" aria-label="Convergence plot"></canvas>
+        </div>
+      </div>
+
+      <div class="readouts" aria-live="off">
+        <div class="readout"><div class="k">Points N</div><div class="v" id="pi-n">0</div></div>
+        <div class="readout"><div class="k">Hits H</div><div class="v" id="pi-h">0</div></div>
+        <div class="readout hl"><div class="k">π estimate</div><div class="v" id="pi-est">–</div></div>
+        <div class="readout"><div class="k">Abs. error</div><div class="v" id="pi-err">–</div></div>
+        <div class="readout"><div class="k">Std. error</div><div class="v" id="pi-se">–</div></div>
+      </div>
+      <div class="ci" id="pi-ci">95% confidence interval: –</div>
+
+      <div class="controls">
+        <div class="btnrow">
+          <button class="btn primary" id="pi-start">▶ Start</button>
+          <button class="btn" id="pi-step1">Step +1</button>
+          <button class="btn" id="pi-step100">Step +100</button>
+          <button class="btn" id="pi-reset">↺ Reset</button>
+        </div>
+        <div class="opts">
+          <div class="opt">
+            <label for="pi-speed">Speed <output id="pi-speed-out">20 points/frame</output></label>
+            <input type="range" id="pi-speed" min="0" max="100" value="43">
+          </div>
+          <div class="opt">
+            <label for="pi-cap">Maximum N</label>
+            <select id="pi-cap">
+              <option value="1000">1,000</option>
+              <option value="10000">10,000</option>
+              <option value="100000" selected>100,000</option>
+              <option value="1000000">1,000,000</option>
+            </select>
+          </div>
+          <div class="opt">
+            <label for="pi-seed">Random seed (optional, blank = random)</label>
+            <div class="row2">
+              <input type="text" id="pi-seed" inputmode="numeric" placeholder="e.g. 42" autocomplete="off">
+              <button class="btn" id="pi-apply-seed" style="min-height:46px">Apply seed</button>
+            </div>
+          </div>
+          <div class="opt">
+            <label>Status</label>
+            <div class="status" id="pi-status">Press Start to begin.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTEGRATION MODE -->
+    <div id="panel-int" role="tabpanel" aria-labelledby="tab-int" hidden>
+      <div class="opts" style="margin-bottom:12px">
+        <div class="opt">
+          <label for="int-fn">Function f(x)</label>
+          <select id="int-fn">
+            <option value="sin">sin(x)</option>
+            <option value="sq">x²</option>
+            <option value="gauss">e^(−x²)</option>
+            <option value="sqrt">√x</option>
+            <option value="atan">4 / (1 + x²)</option>
+            <option value="cos2">cos²(x)</option>
+          </select>
+        </div>
+        <div class="opt">
+          <label>Interval [a, b]</label>
+          <div class="row2">
+            <input type="number" id="int-a" value="0" step="any" aria-label="a">
+            <input type="number" id="int-b" value="3.141592653589793" step="any" aria-label="b">
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-layout">
+        <div class="canvas-box">
+          <div class="cap"><span id="int-cap-title">Hit-or-miss sampling</span>
+            <span class="legend"><span><i style="background:var(--in)"></i>under curve (hit)</span><span><i style="background:var(--out)"></i>above curve (miss)</span></span></div>
+          <canvas id="int-canvas" width="420" height="320" aria-label="Random points under and above the curve"></canvas>
+        </div>
+        <div class="canvas-box">
+          <div class="cap"><span>Convergence of the integral estimate vs N</span>
+            <span class="legend"><span><i class="ln" style="background:#4fd1c5"></i>estimate</span><span><i class="ln" style="background:#f6c453"></i>exact</span><span><i style="background:rgba(246,196,83,.35);border-radius:2px"></i>±2σ band</span></span></div>
+          <canvas id="int-plot" width="420" height="320" aria-label="Convergence plot"></canvas>
+        </div>
+      </div>
+
+      <div class="readouts">
+        <div class="readout"><div class="k">Points N</div><div class="v" id="int-n">0</div></div>
+        <div class="readout"><div class="k">Hits H</div><div class="v" id="int-h">0</div></div>
+        <div class="readout hl"><div class="k">Integral estimate</div><div class="v" id="int-est">–</div></div>
+        <div class="readout"><div class="k">Exact value</div><div class="v" id="int-exact">–</div></div>
+        <div class="readout"><div class="k">Abs. error</div><div class="v" id="int-err">–</div></div>
+        <div class="readout"><div class="k">Std. error</div><div class="v" id="int-se">–</div></div>
+      </div>
+      <div class="ci" id="int-ci">95% confidence interval: –</div>
+
+      <div class="controls">
+        <div class="btnrow">
+          <button class="btn primary" id="int-start">▶ Start</button>
+          <button class="btn" id="int-step1">Step +1</button>
+          <button class="btn" id="int-step100">Step +100</button>
+          <button class="btn" id="int-reset">↺ Reset</button>
+        </div>
+        <div class="opts">
+          <div class="opt">
+            <label for="int-speed">Speed <output id="int-speed-out">20 points/frame</output></label>
+            <input type="range" id="int-speed" min="0" max="100" value="43">
+          </div>
+          <div class="opt">
+            <label for="int-cap">Maximum N</label>
+            <select id="int-cap">
+              <option value="1000">1,000</option>
+              <option value="10000">10,000</option>
+              <option value="100000" selected>100,000</option>
+              <option value="1000000">1,000,000</option>
+            </select>
+          </div>
+          <div class="opt">
+            <label for="int-seed">Random seed (optional)</label>
+            <div class="row2">
+              <input type="text" id="int-seed" inputmode="numeric" placeholder="e.g. 42" autocomplete="off">
+              <button class="btn" id="int-apply-seed" style="min-height:46px">Apply seed</button>
+            </div>
+          </div>
+          <div class="opt">
+            <label>Status</label>
+            <div class="status" id="int-status">Press Start to begin.</div>
+          </div>
+        </div>
+      </div>
+      <p class="muted" style="font-size:.92rem">Hit-or-miss sampling needs a non-negative function. If the chosen interval includes values where f(x) is negative, the interval is not accepted and the previous one is kept.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap"><nav>
+  <a href="../">← All simulators</a>
+  <a href="https://github.com/Jalam1001">GitHub: Jalam1001</a>
+  <a href="https://jalam1001.github.io/bio">About Javed Alam</a>
+</nav></div></footer>
+
+<script src="monte-carlo.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</body>
+</html>
