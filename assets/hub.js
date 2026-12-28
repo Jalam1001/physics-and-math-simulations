@@ -42,6 +42,13 @@ const SIMULATORS = [
     description: "A 2D ripple tank with two draggable sources, plus double-slit and single-slit diffraction with the screen intensity compared with theory.",
     thumb: "wave-interference"
   },
+  {
+    title: "Heat Diffusion",
+    href: "heat-diffusion/",
+    topic: "Thermal",
+    description: "Solve the 2D heat equation on a plate: paint hot and cold regions, choose insulated or fixed-temperature edges, and try hot-spot, two-plate and cooling-fin presets.",
+    thumb: "heat-diffusion"
+  },
   // Example of a future entry:
   // { title: "Pendulum", href: "pendulum/", tag: "Mechanics", description: "...", thumb: "pendulum" },
   { title: "More simulators coming soon", soon: true, tag: "Coming soon",
