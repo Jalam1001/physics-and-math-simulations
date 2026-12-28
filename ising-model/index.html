@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ising Model · Physics and Math Simulations</title>
+<meta name="description" content="Interactive 2D Ising model simulated with Metropolis Monte Carlo: temperature and magnetic field sliders, phase transition near Tc, live magnetization and energy plots.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234fd1c5'/><text x='32' y='45' font-size='40' text-anchor='middle' font-family='serif' fill='%2306101f'>π</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/sim.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><span class="logo">π</span> Physics and Math Simulations</a>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">← All simulators</a></p>
+  <div class="hero">
+    <h1>Ising Model</h1>
+    <p class="muted">A lattice of tiny magnets and the phase transition between order and disorder.</p>
+  </div>
+  <ul class="toc">
+    <li><a href="#description">1 · Description</a></li>
+    <li><a href="#theory">2 · Theory</a></li>
+    <li><a href="#solutions">3 · Solutions</a></li>
+    <li><a href="#what">4 · What it does</a></li>
+    <li><a href="#simulation">5 · Interactive simulation</a></li>
+  </ul>
+
+  <section class="block" id="description">
+    <h2><span class="num">1</span>Description</h2>
+    <p>The <strong>Ising model</strong> is the simplest model of a magnet. Each site of a lattice carries a spin that points either up (+1) or down (−1), and neighbouring spins prefer to point the same way. At low temperature the spins line up and the material is magnetized; at high temperature thermal agitation randomizes them and the magnetization disappears. In two dimensions this change is a sharp <em>phase transition</em> at a critical temperature.</p>
+    <p>Ernst Ising solved the one-dimensional model in 1925 and found no transition. Lars Onsager solved the two-dimensional model exactly in 1944 and found the critical temperature used here. Because the model can be simulated easily with the <a href="../monte-carlo/">Monte Carlo method</a>, it is a classic example of computational statistical mechanics, and it is also used as a model of alloys, gases and even social behaviour.</p>
+  </section>
+
+  <section class="block" id="theory">
+    <h2><span class="num">2</span>Theory</h2>
+    <h3>Energy</h3>
+    <p>For spins \(s_i = \pm 1\) on a square lattice with periodic boundaries, coupling \(J\) and external field \(h\), the energy is</p>
+    <div class="math-scroll">\[ E = -J \sum_{\langle i,j\rangle} s_i s_j - h \sum_i s_i , \]</div>
+    <p>where the first sum runs over nearest-neighbour pairs. With \(J > 0\), aligned neighbours lower the energy.</p>
+
+    <h3>Boltzmann distribution</h3>
+    <p>In thermal equilibrium at temperature \(T\) (in units where \(k_B = 1\)), a configuration \(C\) has probability</p>
+    <div class="math-scroll">\[ P(C) = \frac{1}{Z}\, e^{-E(C)/T}, \qquad Z = \sum_C e^{-E(C)/T}. \]</div>
+
+    <h3>Metropolis algorithm</h3>
+    <p>The simulation proposes to flip a randomly chosen spin. If the flip changes the energy by \(\Delta E\), it is accepted with probability</p>
+    <div class="math-scroll">\[ p = \min\!\left(1,\; e^{-\Delta E / T}\right). \]</div>
+    <p>Repeating this many times produces configurations distributed according to the Boltzmann distribution. One <em>sweep</em> is \(L^2\) attempted flips on an \(L \times L\) lattice. For a flip of spin \(s_i\), \(\Delta E = 2 s_i \left(J \sum_{j\,\text{nbr}} s_j + h\right)\), so only five possible energy changes occur and the acceptance probabilities can be tabulated.</p>
+
+    <h3>Magnetization and the critical temperature</h3>
+    <p>The magnetization per spin and the energy per spin are</p>
+    <div class="math-scroll">\[ m = \frac{1}{N}\sum_i s_i, \qquad e = \frac{E}{N}, \qquad N = L^2 . \]</div>
+    <p>For the square lattice with \(h = 0\) and \(J = 1\), Onsager's exact result gives the critical temperature</p>
+    <div class="math-scroll">\[ T_c = \frac{2}{\ln(1+\sqrt{2})} \approx 2.269 . \]</div>
+    <p>Below \(T_c\) the spontaneous magnetization is \(|m| = \left[1 - \sinh^{-4}(2/T)\right]^{1/8}\) for \(T < T_c\), and zero above \(T_c\). Near \(T_c\) the fluctuations become large and clusters of all sizes appear.</p>
+  </section>
+
+  <section class="block" id="solutions">
+    <h2><span class="num">3</span>Solutions</h2>
+    <h3>Exact results for the square lattice</h3>
+    <p>Onsager's solution gives, for \(h = 0\), the critical temperature \(T_c = 2/\ln(1+\sqrt 2) \approx 2.269185\). The spontaneous magnetization (Yang, 1952) is</p>
+    <div class="math-scroll">\[ m_0(T) = \left[1 - \sinh^{-4}\!\left(\frac{2J}{T}\right)\right]^{1/8}, \quad T < T_c . \]</div>
+    <p>The energy per spin at the critical point is \(e(T_c) = -\sqrt{2}\,J \approx -1.414\,J\), and the specific heat diverges logarithmically as \(T \to T_c\).</p>
+    <h3>Limits</h3>
+    <p>At very low temperature all spins align, so \(m \to \pm 1\) and \(e \to -2J\) (each spin has four neighbours, and each bond is shared by two spins). At very high temperature the spins are random, so \(m \to 0\) and \(e \to 0\).</p>
+  </section>
+
+  <section class="block" id="what">
+    <h2><span class="num">4</span>What it does</h2>
+    <ul class="clean">
+      <li><strong>Simulates</strong> an \(L \times L\) lattice of spins with the Metropolis algorithm, drawing up spins in one colour and down spins in another.</li>
+      <li><strong>Temperature slider</strong> from 0.1 to 5, with the critical temperature \(T_c \approx 2.269\) marked, and a <strong>field slider</strong> \(h\).</li>
+      <li><strong>Lattice size</strong> options: 32, 64 or 96.</li>
+      <li><strong>Start</strong> from all spins up, all down, or random, and tap the lattice to flip a small patch.</li>
+      <li><strong>Live plots</strong> of the magnetization and the energy per spin against the number of sweeps, with the exact spontaneous magnetization shown for comparison below \(T_c\).</li>
+      <li><strong>Readouts</strong>: sweeps, temperature, magnetization, energy per spin, and the exact \(m_0\).</li>
+    </ul>
+  </section>
+
+  <section class="block" id="simulation">
+    <h2><span class="num">5</span>Interactive simulation</h2>
+    <div class="opts" style="margin-bottom:12px">
+      <div class="opt"><label for="is-size">Lattice size</label>
+        <select id="is-size"><option value="32">32 × 32</option><option value="64" selected>64 × 64</option><option value="96">96 × 96</option></select></div>
+      <div class="opt"><label for="is-init">Initial state</label>
+        <select id="is-init"><option value="up">All spins up</option><option value="random">Random</option><option value="down">All spins down</option></select></div>
+    </div>
+    <div class="canvas-box">
+      <div class="cap"><span>Spin lattice</span><span class="legend"><span><i style="background:#f59e0b"></i>up</span><span><i style="background:#1e3a8a"></i>down</span></span></div>
+      <canvas id="is-canvas" class="touch-none" width="420" height="420" aria-label="Ising spin lattice; tap to flip a patch"></canvas>
+      <p class="hint">Tap the lattice to flip a small patch of spins.</p>
+    </div>
+    <div class="readouts r6">
+      <div class="readout"><div class="k">Sweeps</div><div class="v" id="is-sweeps">0</div></div>
+      <div class="readout"><div class="k">Temperature T</div><div class="v" id="is-temp">2.27</div></div>
+      <div class="readout"><div class="k">Magnetization m</div><div class="v" id="is-mag">–</div></div>
+      <div class="readout"><div class="k">Energy / spin</div><div class="v" id="is-energy">–</div></div>
+      <div class="readout"><div class="k">Exact |m₀|</div><div class="v" id="is-exact">–</div></div>
+      <div class="readout"><div class="k">Field h</div><div class="v" id="is-field">0.00</div></div>
+    </div>
+    <div class="sim-grid2">
+      <div class="canvas-box">
+        <div class="cap"><span>Magnetization vs sweeps</span><span class="legend"><span><i style="background:#f59e0b"></i>m</span><span><i style="background:#34d399"></i>exact ±m₀</span></span></div>
+        <canvas id="is-magplot" width="420" height="200" aria-label="Magnetization versus sweeps"></canvas>
+      </div>
+      <div class="canvas-box">
+        <div class="cap"><span>Energy per spin vs sweeps</span><span class="legend"><span><i style="background:#60a5fa"></i>e</span></span></div>
+        <canvas id="is-enplot" width="420" height="200" aria-label="Energy per spin versus sweeps"></canvas>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="btnrow two">
+        <button class="btn primary" id="is-play">❚❚ Pause</button>
+        <button class="btn" id="is-reset">↺ Reset</button>
+      </div>
+      <div class="opts">
+        <div class="opt"><label for="is-T">Temperature T <output id="is-T-out">2.27</output></label><input type="range" id="is-T" min="10" max="500" value="227"><div class="hint">T<sub>c</sub> ≈ 2.269</div></div>
+        <div class="opt"><label for="is-h">Field h <output id="is-h-out">0.00</output></label><input type="range" id="is-h" min="-100" max="100" value="0"></div>
+        <div class="opt"><label for="is-speed">Speed <output id="is-speed-out">1.0×</output></label><input type="range" id="is-speed" min="0" max="100" value="50"></div>
+        <div class="opt"><label>Status</label><div class="status" id="is-status">Running…</div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site"><div class="wrap"><nav>
+  <a href="../">← All simulators</a>
+  <a href="https://github.com/Jalam1001">GitHub: Jalam1001</a>
+  <a href="https://jalam1001.github.io/bio">About Javed Alam</a>
+</nav></div></footer>
+
+<script src="../assets/sim.js"></script>
+<script src="ising-model.js"></script>
+</body>
+</html>

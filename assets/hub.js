@@ -49,6 +49,13 @@ const SIMULATORS = [
     description: "Solve the 2D heat equation on a plate: paint hot and cold regions, choose insulated or fixed-temperature edges, and try hot-spot, two-plate and cooling-fin presets.",
     thumb: "heat-diffusion"
   },
+  {
+    title: "Ising Model",
+    href: "ising-model/",
+    topic: "Statistical",
+    description: "Two-dimensional Ising model simulated with Metropolis Monte Carlo: watch the order–disorder transition near Tc ≈ 2.269, with temperature and field sliders and live magnetization and energy plots.",
+    thumb: "ising-model"
+  },
   // Example of a future entry:
   // { title: "Pendulum", href: "pendulum/", tag: "Mechanics", description: "...", thumb: "pendulum" },
   { title: "More simulators coming soon", soon: true, tag: "Coming soon",

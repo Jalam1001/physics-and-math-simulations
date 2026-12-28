@@ -19,6 +19,7 @@ The hub page groups the cards by topic.
 | Vibrating String and Beam | [vibrating-string-beam/](vibrating-string-beam/) | Waves | Standing waves and normal modes of a string and of simply supported and cantilever beams, with forced vibration, resonance curves and damping. |
 | Wave Interference | [wave-interference/](wave-interference/) | Waves | A 2D ripple tank with two draggable sources, plus double-slit and single-slit diffraction with the screen intensity compared with theory. |
 | Heat Diffusion | [heat-diffusion/](heat-diffusion/) | Thermal | Solve the 2D heat equation on a plate: paint hot and cold regions, choose insulated or fixed-temperature edges, and try hot-spot, two-plate and cooling-fin presets. |
+| Ising Model | [ising-model/](ising-model/) | Statistical | Two-dimensional Ising model simulated with Metropolis Monte Carlo: watch the order–disorder transition near Tc ≈ 2.269, with temperature and field sliders and live magnetization and energy plots. |
 
 ## Conventions (keep the repo consistent)
 
@@ -89,6 +90,7 @@ The hub page groups the cards by topic.
     vibrating-string-beam/  Vibrating String and Beam page
     wave-interference/      Wave Interference page
     heat-diffusion/         Heat Diffusion page
+    ising-model/            Ising Model page
     .nojekyll               Tells GitHub Pages to serve the files as they are
 
 ## Running locally
