@@ -16,6 +16,7 @@ The hub page groups the cards by topic.
 | Markov Chain Simulation | [markov-chain/](markov-chain/) | Probability & Statistics | Animated state diagram with a token hopping between states, presets (weather, two-state chain, gambler's ruin, PageRank-style web), an editable transition matrix, and charts comparing simulated visit fractions (or absorption probabilities) with the exact stationary distribution. |
 | Schrödinger Equation Simulation | [schrodinger/](schrodinger/) | Quantum | One-dimensional time-dependent Schrödinger equation solved with Crank–Nicolson: wave packets in six potentials (free particle, infinite well, harmonic oscillator, barrier/tunneling, step, double well), eigenstates and superpositions, phase-coloured probability density. |
 | Double Pendulum | [double-pendulum/](double-pendulum/) | Mechanics | Two linked pendulums that start almost identically, then diverge: deterministic chaos, with an energy check and a phase-space plot. |
+| Vibrating String and Beam | [vibrating-string-beam/](vibrating-string-beam/) | Waves | Standing waves and normal modes of a string and of simply supported and cantilever beams, with forced vibration, resonance curves and damping. |
 
 ## Conventions (keep the repo consistent)
 
@@ -83,6 +84,7 @@ The hub page groups the cards by topic.
     markov-chain/           Markov chain page
     schrodinger/            Schrödinger equation page
     double-pendulum/        Double Pendulum page
+    vibrating-string-beam/  Vibrating String and Beam page
     .nojekyll               Tells GitHub Pages to serve the files as they are
 
 ## Running locally

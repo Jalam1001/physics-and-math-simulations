@@ -28,6 +28,13 @@ const SIMULATORS = [
     description: "Two linked pendulums that start almost identically, then diverge: deterministic chaos, with an energy check and a phase-space plot.",
     thumb: "double-pendulum"
   },
+  {
+    title: "Vibrating String and Beam",
+    href: "vibrating-string-beam/",
+    topic: "Waves",
+    description: "Standing waves and normal modes of a string and of simply supported and cantilever beams, with forced vibration, resonance curves and damping.",
+    thumb: "vibrating-string-beam"
+  },
   // Example of a future entry:
   // { title: "Pendulum", href: "pendulum/", tag: "Mechanics", description: "...", thumb: "pendulum" },
   { title: "More simulators coming soon", soon: true, tag: "Coming soon",

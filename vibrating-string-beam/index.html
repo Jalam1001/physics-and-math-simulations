@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibrating String and Beam · Physics and Math Simulations</title>
+<meta name="description" content="Interactive standing waves on a string and Euler–Bernoulli beam modes (simply supported and cantilever), with free and forced vibration, resonance curve and damping.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234fd1c5'/><text x='32' y='45' font-size='40' text-anchor='middle' font-family='serif' fill='%2306101f'>π</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/sim.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><span class="logo">π</span> Physics and Math Simulations</a>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">← All simulators</a></p>
+  <div class="hero">
+    <h1>Vibrating String and Beam</h1>
+    <p class="muted">Standing waves, normal modes and resonance.</p>
+  </div>
+  <ul class="toc">
+    <li><a href="#description">1 · Description</a></li>
+    <li><a href="#theory">2 · Theory</a></li>
+    <li><a href="#solutions">3 · Solutions</a></li>
+    <li><a href="#what">4 · What it does</a></li>
+    <li><a href="#simulation">5 · Interactive simulation</a></li>
+  </ul>
+
+  <section class="block" id="description">
+    <h2><span class="num">1</span>Description</h2>
+    <p>When a guitar string is plucked, or a diving board is set swinging, the motion is a combination of <strong>standing waves</strong>: patterns that keep the same shape while oscillating in time. Each pattern is a <strong>normal mode</strong> with its own natural frequency. The lowest is the fundamental, and the higher ones are overtones.</p>
+    <p>A stretched string and a slender beam both vibrate in modes, but they obey different equations. The string's frequencies are whole-number multiples of the fundamental (a harmonic series, which is why musical instruments sound pleasant). A beam's frequencies are not harmonic, and they depend on how the ends are supported. If a system is driven by a periodic force, the response becomes very large when the driving frequency matches a natural frequency: <strong>resonance</strong>. Damping limits the height of the resonance peak.</p>
+  </section>
+
+  <section class="block" id="theory">
+    <h2><span class="num">2</span>Theory</h2>
+    <h3>The vibrating string</h3>
+    <p>A string of length \(L\) under tension \(T\) with mass per unit length \(\mu\) obeys the wave equation</p>
+    <div class="math-scroll">\[ \frac{\partial^2 y}{\partial t^2} = v^2 \frac{\partial^2 y}{\partial x^2}, \qquad v = \sqrt{\frac{T}{\mu}} . \]</div>
+    <p>With fixed ends, \(y(0,t) = y(L,t) = 0\), separation of variables gives the normal modes</p>
+    <div class="math-scroll">\[ y_n(x,t) = \sin\!\left(\frac{n\pi x}{L}\right)\left(A_n\cos\omega_n t + B_n\sin\omega_n t\right), \qquad \omega_n = \frac{n\pi v}{L}, \qquad f_n = \frac{nv}{2L}, \quad n = 1, 2, 3, \dots \]</div>
+    <p>Any motion is a superposition \(y(x,t) = \sum_n y_n(x,t)\).</p>
+
+    <h3>The Euler–Bernoulli beam</h3>
+    <p>A slender beam with bending stiffness \(EI\) and mass per unit length \(\rho A\) obeys</p>
+    <div class="math-scroll">\[ EI\,\frac{\partial^4 y}{\partial x^4} + \rho A\,\frac{\partial^2 y}{\partial t^2} = 0 . \]</div>
+    <p>A mode \(Y(x)\) satisfies \(Y'''' = \beta^4 Y\), and its frequency is</p>
+    <div class="math-scroll">\[ \omega = \beta^2\sqrt{\frac{EI}{\rho A}} . \]</div>
+    <p>The allowed values of \(\beta L\) depend on the supports. For a <strong>simply supported</strong> beam (both ends pinned), \(\beta_n L = n\pi\) and the shapes are \(\sin(n\pi x/L)\), so the frequencies grow as \(n^2\).</p>
+    <p>For a <strong>cantilever</strong> (clamped at \(x = 0\), free at \(x = L\)), the values \(\beta_n L\) are the roots of</p>
+    <div class="math-scroll">\[ \cos(\beta L)\cosh(\beta L) + 1 = 0 \;\Rightarrow\; \beta_n L \approx 1.8751,\; 4.6941,\; 7.8548,\; 10.9955,\; 14.1372, \dots \]</div>
+    <p>and the mode shapes are</p>
+    <div class="math-scroll">\[ Y_n(x) = \cosh\beta_n x - \cos\beta_n x - \sigma_n\left(\sinh\beta_n x - \sin\beta_n x\right), \qquad \sigma_n = \frac{\cosh\beta_n L + \cos\beta_n L}{\sinh\beta_n L + \sin\beta_n L} . \]</div>
+
+    <h3>Forced vibration and resonance</h3>
+    <p>Each mode behaves like a driven, damped harmonic oscillator. With damping ratio \(\zeta\) and a driving force at frequency \(\omega\) that excites mode \(n\) with strength \(F_n\), the steady-state amplitude of that mode is</p>
+    <div class="math-scroll">\[ A_n(\omega) = \frac{F_n}{\sqrt{(\omega_n^2 - \omega^2)^2 + (2\zeta\omega_n\omega)^2}} . \]</div>
+    <p>The amplitude peaks near \(\omega = \omega_n\) when damping is small, and the peak height is about \(F_n/(2\zeta\omega_n^2)\). The simulation drives the system at a point and shows the resulting amplitude as a function of driving frequency.</p>
+  </section>
+
+  <section class="block" id="solutions">
+    <h2><span class="num">3</span>Solutions</h2>
+    <h3>String frequencies</h3>
+    <p>For a string with \(v = 1\) and \(L = 1\), \(f_n = n/2\), so the first five frequencies are in the ratios \(1 : 2 : 3 : 4 : 5\).</p>
+    <h3>Beam frequency ratios</h3>
+    <p>Frequencies scale as \((\beta_n L)^2\). Relative to the fundamental:</p>
+    <ul class="clean">
+      <li>Simply supported beam: \(f_n/f_1 = n^2\), i.e. \(1,\; 4,\; 9,\; 16,\; 25\).</li>
+      <li>Cantilever: \(f_n/f_1 = (\beta_n L/\beta_1 L)^2 \approx 1,\; 6.267,\; 17.55,\; 34.39,\; 56.84\).</li>
+    </ul>
+    <p>The simulation uses units in which the fundamental frequency of each system is the same reference value, so the shapes and ratios can be compared directly.</p>
+  </section>
+
+  <section class="block" id="what">
+    <h2><span class="num">4</span>What it does</h2>
+    <ul class="clean">
+      <li><strong>Choose the system</strong>: stretched string, simply supported beam, or cantilever beam.</li>
+      <li><strong>Free vibration</strong>: pick a single mode \(n = 1 \dots 5\), or a superposition of modes with adjustable amounts, and watch it oscillate.</li>
+      <li><strong>Forced vibration</strong>: a periodic force drives the system at a chosen point. Move the frequency slider and watch the amplitude grow near each natural frequency. A curve shows the steady-state amplitude against driving frequency, with the natural frequencies marked.</li>
+      <li><strong>Damping slider</strong> to see how damping lowers and widens the resonance peaks.</li>
+      <li><strong>Readouts</strong>: time, mode or driving frequency, natural frequencies, and current amplitude.</li>
+    </ul>
+  </section>
+
+  <section class="block" id="simulation">
+    <h2><span class="num">5</span>Interactive simulation</h2>
+    <div class="opts" style="margin-bottom:12px">
+      <div class="opt"><label for="vb-system">System</label>
+        <select id="vb-system"><option value="string">Stretched string</option><option value="ss">Beam: simply supported</option><option value="cant">Beam: cantilever</option></select></div>
+      <div class="opt"><label for="vb-exc">Motion</label>
+        <select id="vb-exc"><option value="free">Free vibration (modes)</option><option value="forced">Forced vibration (driven)</option></select></div>
+    </div>
+    <div class="sim-grid2">
+      <div class="canvas-box">
+        <div class="cap"><span id="vb-title">Shape</span><span class="legend"><span><i class="ln" style="background:#4fd1c5"></i>now</span><span><i class="ln" style="background:rgba(79,209,197,.35)"></i>envelope</span></span></div>
+        <canvas id="vb-canvas" width="520" height="300" aria-label="Vibration shape"></canvas>
+      </div>
+      <div class="canvas-box" id="vb-curve-box" hidden>
+        <div class="cap"><span>Amplitude vs driving frequency</span><span class="legend"><span><i class="ln" style="background:#f6c453"></i>natural frequencies</span></span></div>
+        <canvas id="vb-curve" width="520" height="260" aria-label="Resonance curve"></canvas>
+      </div>
+    </div>
+
+    <div class="readouts r4">
+      <div class="readout"><div class="k">Time t</div><div class="v" id="vb-time">0.00</div></div>
+      <div class="readout hl"><div class="k" id="vb-f-label">Frequency</div><div class="v" id="vb-f">–</div></div>
+      <div class="readout"><div class="k">Amplitude</div><div class="v" id="vb-amp">–</div></div>
+      <div class="readout"><div class="k">Natural frequencies f₁…f₅</div><div class="v" id="vb-nat" style="font-size:.85rem">–</div></div>
+    </div>
+
+    <div class="controls">
+      <div class="btnrow two">
+        <button class="btn primary" id="vb-play">❚❚ Pause</button>
+        <button class="btn" id="vb-reset">↺ Reset</button>
+      </div>
+      <div class="opts">
+        <div class="opt"><label for="vb-speed">Speed <output id="vb-speed-out">1.0×</output></label><input type="range" id="vb-speed" min="0" max="100" value="50"></div>
+        <div class="opt" id="vb-mode-box"><label for="vb-mode">Mode</label>
+          <select id="vb-mode"><option value="1">n = 1 (fundamental)</option><option value="2">n = 2</option><option value="3">n = 3</option><option value="4">n = 4</option><option value="5">n = 5</option><option value="mix">Superposition</option></select></div>
+        <div class="opt" id="vb-drive-box" hidden><label for="vb-fd">Driving frequency f <output id="vb-fd-out"></output></label><input type="range" id="vb-fd" min="0" max="1000" value="120"></div>
+        <div class="opt" id="vb-damp-box" hidden><label for="vb-zeta">Damping ratio ζ <output id="vb-zeta-out"></output></label><input type="range" id="vb-zeta" min="1" max="30" value="5"></div>
+        <div class="opt" id="vb-pos-box" hidden><label for="vb-pos">Driving point x/L <output id="vb-pos-out"></output></label><input type="range" id="vb-pos" min="5" max="100" value="30"></div>
+      </div>
+      <div id="vb-mix-box" hidden>
+        <p class="hint">Amounts of each mode in the superposition:</p>
+        <div class="opts" id="vb-mix"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site"><div class="wrap"><nav>
+  <a href="../">← All simulators</a>
+  <a href="https://github.com/Jalam1001">GitHub: Jalam1001</a>
+  <a href="https://jalam1001.github.io/bio">About Javed Alam</a>
+</nav></div></footer>
+
+<script src="../assets/sim.js"></script>
+<script src="vibrating-string-beam.js"></script>
+</body>
+</html>
