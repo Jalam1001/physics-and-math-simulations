@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wave Interference · Physics and Math Simulations</title>
+<meta name="description" content="Interactive 2D ripple tank with two draggable point sources, plus double-slit and single-slit diffraction with the intensity pattern on a screen compared with theory.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234fd1c5'/><text x='32' y='45' font-size='40' text-anchor='middle' font-family='serif' fill='%2306101f'>π</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/sim.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><span class="logo">π</span> Physics and Math Simulations</a>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">← All simulators</a></p>
+  <div class="hero">
+    <h1>Wave Interference</h1>
+    <p class="muted">Ripple tanks, interference and diffraction.</p>
+  </div>
+  <ul class="toc">
+    <li><a href="#description">1 · Description</a></li>
+    <li><a href="#theory">2 · Theory</a></li>
+    <li><a href="#what">3 · What it does</a></li>
+    <li><a href="#simulation">4 · Interactive simulation</a></li>
+  </ul>
+
+  <section class="block" id="description">
+    <h2><span class="num">1</span>Description</h2>
+    <p>When two waves overlap, their displacements add. Where crests meet crests the wave is reinforced (<strong>constructive interference</strong>); where crests meet troughs it is cancelled (<strong>destructive interference</strong>). In a ripple tank, two point sources vibrating together produce a pattern of calm lines (nodal lines) between bands of strong waves.</p>
+    <p>Thomas Young's double-slit experiment (1801) showed this interference for light and demonstrated its wave nature. A single slit also spreads waves out: <strong>diffraction</strong>. Both effects are seen with water waves, sound and light, and the same mathematics describes electron and neutron diffraction.</p>
+  </section>
+
+  <section class="block" id="theory">
+    <h2><span class="num">2</span>Theory</h2>
+    <h3>Superposition of two point sources</h3>
+    <p>A circular wave from a point source has the form (in two dimensions the amplitude falls as \(1/\sqrt{r}\))</p>
+    <div class="math-scroll">\[ u(r,t) = \frac{A}{\sqrt{r}}\,\cos\!\left(kr - \omega t + \varphi\right), \qquad k = \frac{2\pi}{\lambda}, \quad \omega = 2\pi f . \]</div>
+    <p>For two sources the total displacement is \(u = u_1 + u_2\). If the sources oscillate in phase, the interference depends on the path difference \(\Delta = r_2 - r_1\):</p>
+    <div class="math-scroll">\[ \text{constructive: } \Delta = m\lambda, \qquad \text{destructive: } \Delta = \left(m + \tfrac12\right)\lambda, \qquad m = 0, \pm 1, \pm 2, \dots \]</div>
+    <p>The curves of constant path difference are hyperbolas with the sources as foci.</p>
+
+    <h3>Double slit</h3>
+    <p>Two narrow slits separated by \(d\), observed on a distant screen at angle \(\theta\), give the intensity</p>
+    <div class="math-scroll">\[ I(\theta) = I_0 \cos^2\!\left(\frac{\pi d \sin\theta}{\lambda}\right) \cdot \operatorname{sinc}^2\!\left(\frac{\pi a \sin\theta}{\lambda}\right), \qquad \operatorname{sinc} x = \frac{\sin x}{x}, \]</div>
+    <p>where \(a\) is the width of each slit. The cosine factor is the two-slit interference; the sinc factor is the diffraction envelope of each slit. Bright fringes occur at \(d\sin\theta = m\lambda\). On a screen at distance \(D\), with \(y = D\tan\theta\), the fringe spacing for small angles is \(\Delta y = \lambda D / d\).</p>
+
+    <h3>Single slit</h3>
+    <p>A single slit of width \(a\) produces</p>
+    <div class="math-scroll">\[ I(\theta) = I_0\,\operatorname{sinc}^2\!\left(\frac{\pi a \sin\theta}{\lambda}\right), \]</div>
+    <p>with minima at \(a\sin\theta = m\lambda\) for \(m = \pm 1, \pm 2, \dots\). A wider slit gives a narrower central peak.</p>
+    <p>The simulation computes the field beyond the slits by adding contributions from many small pieces of each slit (Huygens' principle), and compares the intensity on the screen with these formulas.</p>
+  </section>
+
+  <section class="block" id="what">
+    <h2><span class="num">3</span>What it does</h2>
+    <ul class="clean">
+      <li><strong>Ripple tank</strong>: two point sources. Drag either source to move it. Sliders set the wavelength, the phase difference between the sources, and the relative amplitude of the second source.</li>
+      <li><strong>Double slit</strong>: plane waves arrive at a barrier with two slits. The wavelength, slit separation and slit width can be changed. The intensity on the screen at the right is plotted against the theoretical formula.</li>
+      <li><strong>Single slit</strong>: the same, with one slit of adjustable width, showing diffraction.</li>
+      <li><strong>Display options</strong>: show the instantaneous wave displacement or the time-averaged intensity, which makes the interference pattern easier to see.</li>
+      <li><strong>Controls</strong>: Play/Pause and a speed slider.</li>
+    </ul>
+  </section>
+
+  <section class="block" id="simulation">
+    <h2><span class="num">4</span>Interactive simulation</h2>
+    <div class="tabs" role="tablist" aria-label="Mode">
+      <button class="tab" role="tab" id="wi-tab-tank" aria-selected="true">Ripple tank</button>
+      <button class="tab" role="tab" id="wi-tab-double" aria-selected="false">Double slit</button>
+      <button class="tab" role="tab" id="wi-tab-single" aria-selected="false">Single slit</button>
+    </div>
+    <div class="sim-grid2">
+      <div class="canvas-box">
+        <div class="cap"><span id="wi-title">Two point sources</span><span class="legend" id="wi-legend"></span></div>
+        <canvas id="wi-canvas" class="touch-none" width="420" height="420" aria-label="Wave field"></canvas>
+        <p class="hint" id="wi-hint">Drag a source to move it.</p>
+      </div>
+      <div class="canvas-box" id="wi-screen-box" hidden>
+        <div class="cap"><span>Intensity on the screen</span><span class="legend"><span><i class="ln" style="background:#4fd1c5"></i>simulated</span><span><i class="ln" style="background:#f6c453"></i>theory</span></span></div>
+        <canvas id="wi-screen" width="420" height="300" aria-label="Intensity on the screen"></canvas>
+      </div>
+    </div>
+    <div class="readouts r4">
+      <div class="readout"><div class="k">Wavelength λ</div><div class="v" id="wi-lam">–</div></div>
+      <div class="readout"><div class="k" id="wi-r2-label">Source separation d</div><div class="v" id="wi-r2">–</div></div>
+      <div class="readout"><div class="k" id="wi-r3-label">d / λ</div><div class="v" id="wi-r3">–</div></div>
+      <div class="readout"><div class="k" id="wi-r4-label">Time t</div><div class="v" id="wi-r4">–</div></div>
+    </div>
+    <div class="controls">
+      <div class="btnrow two">
+        <button class="btn primary" id="wi-play">❚❚ Pause</button>
+        <button class="btn" id="wi-reset">↺ Reset sources</button>
+      </div>
+      <div class="opts">
+        <div class="opt"><label for="wi-speed">Speed <output id="wi-speed-out">1.0×</output></label><input type="range" id="wi-speed" min="0" max="100" value="50"></div>
+        <div class="opt"><label for="wi-lambda">Wavelength λ <output id="wi-lambda-out"></output></label><input type="range" id="wi-lambda" min="0" max="100" value="40"></div>
+        <div class="opt wi-tank"><label for="wi-phase">Phase difference Δφ <output id="wi-phase-out"></output></label><input type="range" id="wi-phase" min="0" max="360" value="0"></div>
+        <div class="opt wi-tank"><label for="wi-amp2">Amplitude of source 2 <output id="wi-amp2-out"></output></label><input type="range" id="wi-amp2" min="0" max="100" value="100"></div>
+        <div class="opt wi-slit" hidden><label for="wi-sep">Slit separation d <output id="wi-sep-out"></output></label><input type="range" id="wi-sep" min="0" max="100" value="50"></div>
+        <div class="opt wi-slit" hidden><label for="wi-sw">Slit width a <output id="wi-sw-out"></output></label><input type="range" id="wi-sw" min="0" max="100" value="30"></div>
+      </div>
+      <div class="toggles"><label><input type="checkbox" id="wi-avg"> Show time-averaged intensity</label></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site"><div class="wrap"><nav>
+  <a href="../">← All simulators</a>
+  <a href="https://github.com/Jalam1001">GitHub: Jalam1001</a>
+  <a href="https://jalam1001.github.io/bio">About Javed Alam</a>
+</nav></div></footer>
+
+<script src="../assets/sim.js"></script>
+<script src="wave-interference.js"></script>
+</body>
+</html>

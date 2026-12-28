@@ -17,6 +17,7 @@ The hub page groups the cards by topic.
 | Schrödinger Equation Simulation | [schrodinger/](schrodinger/) | Quantum | One-dimensional time-dependent Schrödinger equation solved with Crank–Nicolson: wave packets in six potentials (free particle, infinite well, harmonic oscillator, barrier/tunneling, step, double well), eigenstates and superpositions, phase-coloured probability density. |
 | Double Pendulum | [double-pendulum/](double-pendulum/) | Mechanics | Two linked pendulums that start almost identically, then diverge: deterministic chaos, with an energy check and a phase-space plot. |
 | Vibrating String and Beam | [vibrating-string-beam/](vibrating-string-beam/) | Waves | Standing waves and normal modes of a string and of simply supported and cantilever beams, with forced vibration, resonance curves and damping. |
+| Wave Interference | [wave-interference/](wave-interference/) | Waves | A 2D ripple tank with two draggable sources, plus double-slit and single-slit diffraction with the screen intensity compared with theory. |
 
 ## Conventions (keep the repo consistent)
 
@@ -85,6 +86,7 @@ The hub page groups the cards by topic.
     schrodinger/            Schrödinger equation page
     double-pendulum/        Double Pendulum page
     vibrating-string-beam/  Vibrating String and Beam page
+    wave-interference/      Wave Interference page
     .nojekyll               Tells GitHub Pages to serve the files as they are
 
 ## Running locally

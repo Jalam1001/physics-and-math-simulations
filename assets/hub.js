@@ -35,6 +35,13 @@ const SIMULATORS = [
     description: "Standing waves and normal modes of a string and of simply supported and cantilever beams, with forced vibration, resonance curves and damping.",
     thumb: "vibrating-string-beam"
   },
+  {
+    title: "Wave Interference",
+    href: "wave-interference/",
+    topic: "Waves",
+    description: "A 2D ripple tank with two draggable sources, plus double-slit and single-slit diffraction with the screen intensity compared with theory.",
+    thumb: "wave-interference"
+  },
   // Example of a future entry:
   // { title: "Pendulum", href: "pendulum/", tag: "Mechanics", description: "...", thumb: "pendulum" },
   { title: "More simulators coming soon", soon: true, tag: "Coming soon",
