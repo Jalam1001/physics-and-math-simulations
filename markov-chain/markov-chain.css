@@ -1,0 +1,21 @@
+/* Markov chain page additions */
+.mk-charts{display:grid;gap:16px}
+.mk-layout{align-items:start}
+.readouts.mk-readouts{grid-template-columns:repeat(2,1fr)}
+@media(min-width:720px){.readouts.mk-readouts{grid-template-columns:repeat(4,1fr)}}
+.matrix-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+table.matrix{border-collapse:separate;border-spacing:4px;margin:0 auto}
+table.matrix th{font-weight:600;color:var(--muted);font-size:.9rem;padding:4px 6px;text-align:center;white-space:nowrap}
+table.matrix td{padding:0;text-align:center}
+table.matrix input{width:74px;min-height:46px;text-align:center;font-family:var(--mono);padding:4px 2px}
+table.matrix input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+table.matrix tr.bad input{border-color:var(--out);background:rgba(248,113,113,.12)}
+table.matrix td.sum{font-family:var(--mono);font-size:.92rem;padding:0 6px;color:var(--in);white-space:nowrap}
+table.matrix tr.bad td.sum{color:var(--out);font-weight:700}
+table.matrix td.val{font-family:var(--mono);padding:6px 10px;background:var(--bg2);border-radius:8px;min-width:70px}
+table.matrix th.corner{color:var(--accent);font-size:.8rem}
+.mk-matrix-btns{grid-template-columns:repeat(2,1fr);max-width:520px}
+#mk-matrix-status{margin-top:8px}
+#mk-matrix-status.bad{color:var(--out)}
+#mk-matrix-status.ok{color:var(--in)}
+.swatch{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}

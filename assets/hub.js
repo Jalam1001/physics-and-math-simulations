@@ -7,6 +7,13 @@ const SIMULATORS = [
     description: "Estimate π by dropping random points into a square with a quarter circle, and watch the estimate converge as the number of points grows.",
     thumb: "monte-carlo"
   },
+  {
+    title: "Markov Chain Simulation",
+    href: "markov-chain/",
+    tag: "Probability & Statistics",
+    description: "Watch a token hop between states of a Markov chain, and see how visit fractions settle to the stationary distribution.",
+    thumb: "markov-chain"
+  },
   // Example of a future entry:
   // { title: "Pendulum", href: "pendulum/", tag: "Mechanics", description: "...", thumb: "pendulum" },
   { title: "More simulators coming soon", soon: true, tag: "Coming soon",
@@ -30,6 +37,19 @@ function thumbSVG(kind) {
       pts +
       '<rect x="' + X0 + '" y="' + (Y0 - L) + '" width="' + L + '" height="' + L + '" fill="none" stroke="#4fd1c5" stroke-width="2"/>' +
       '<path d="M' + X0 + ' ' + (Y0 - L) + ' A' + L + ' ' + L + ' 0 0 1 ' + (X0 + L) + ' ' + Y0 + '" fill="none" stroke="#f6c453" stroke-width="2.5"/>' +
+      '</svg>';
+  }
+  if (kind === "markov-chain") {
+    const node = (x, y, c, t) => '<circle cx="' + x + '" cy="' + y + '" r="24" fill="#1b2847" stroke="' + c + '" stroke-width="3"/>' +
+      '<text x="' + x + '" y="' + (y + 5) + '" font-size="13" text-anchor="middle" fill="#e8edf7" font-family="sans-serif">' + t + '</text>';
+    const arrow = (d, w) => '<path d="' + d + '" fill="none" stroke="#8ea3cc" stroke-width="' + w + '" marker-end="url(#ah)"/>';
+    return '<svg class="thumb" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Markov chain state diagram">' +
+      '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8ea3cc"/></marker></defs>' +
+      '<rect width="320" height="180" fill="#111a30"/>' +
+      arrow('M84 62 Q160 30 232 60', 5) + arrow('M232 80 Q160 112 88 84', 3) +
+      arrow('M62 112 Q80 170 160 150 Q200 140 236 116', 2.5) + arrow('M262 110 Q300 160 250 150', 2) +
+      arrow('M160 36 a16 16 0 1 1 -1 0', 4) +
+      node(60, 80, '#4fd1c5', 'Sunny') + node(258, 80, '#f6c453', 'Cloudy') + node(160, 140, '#f87171', 'Rainy') +
       '</svg>';
   }
   return '<svg class="thumb" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="320" height="180" fill="#111a30"/>' +

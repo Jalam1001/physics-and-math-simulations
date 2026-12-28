@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markov Chain Simulation · Physics and Math Simulations</title>
+<meta name="description" content="Interactive Markov chain simulation: animated state diagram, editable transition matrix, stationary distribution and convergence.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234fd1c5'/><circle cx='20' cy='40' r='9' fill='%2306101f'/><circle cx='44' cy='22' r='9' fill='%2306101f'/><path d='M27 35 L38 27' stroke='%2306101f' stroke-width='4'/></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="markov-chain.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><span class="logo">π</span> Physics and Math Simulations</a>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">← All simulators</a></p>
+  <div class="hero">
+    <h1>Markov Chain Simulation</h1>
+    <p class="muted">Random walks between states, and the long-run balance they settle into.</p>
+  </div>
+  <ul class="toc">
+    <li><a href="#description">1 · Description</a></li>
+    <li><a href="#theory">2 · Theory</a></li>
+    <li><a href="#what">3 · What it does</a></li>
+    <li><a href="#simulation">4 · Simulation</a></li>
+  </ul>
+
+  <!-- 1 -->
+  <section class="block" id="description">
+    <h2><span class="num">1</span>Description</h2>
+    <p>A <strong>Markov chain</strong> is a random process that moves from one <em>state</em> to another in steps. Its defining feature, called the <strong>Markov property</strong>, is that the next state depends only on the current state, not on how the process got there. The chain is “memoryless”.</p>
+    <p>Markov chains are named after the Russian mathematician Andrey Markov, who introduced them around 1906. Today they are used everywhere: to model weather from day to day, queues and inventories, the spread of disease, board games, genetics, and the ranking of web pages (Google’s original PageRank treats a web surfer as a random walker moving from page to page along links).</p>
+    <p>A central question is what happens after many steps. For most chains the probability of being in each state settles down to a fixed <strong>stationary distribution</strong>, no matter where the chain started. At the same time, the fraction of time the chain spends in each state approaches the same values. Some chains behave differently: a random walk with <em>absorbing</em> states, such as a gambler who stops when ruined or when reaching a goal, eventually gets stuck, and the interesting question becomes the probability of ending in each absorbing state.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="block" id="theory">
+    <h2><span class="num">2</span>Theory</h2>
+
+    <h3>States and the Markov property</h3>
+    <p>Let the chain take values in a finite set of states \(S = \{1, 2, \dots, k\}\), and write \(X_n\) for the state at step \(n\). The <strong>Markov property</strong> says that, given the present state, the future does not depend on the past:</p>
+    <div class="math-scroll">\[ P\!\left(X_{n+1} = j \mid X_n = i,\, X_{n-1} = i_{n-1}, \dots, X_0 = i_0\right) = P\!\left(X_{n+1} = j \mid X_n = i\right) = p_{ij}. \]</div>
+    <p>The numbers \(p_{ij}\) are the <strong>transition probabilities</strong>. We assume they do not change with time (a time-homogeneous chain).</p>
+
+    <h3>The transition matrix</h3>
+    <p>Collecting the transition probabilities into a matrix gives the <strong>transition matrix</strong> \(P\), whose entry in row \(i\) and column \(j\) is the probability of moving from state \(i\) to state \(j\):</p>
+    <div class="math-scroll">\[ P = \begin{pmatrix} p_{11} & p_{12} & \cdots & p_{1k} \\ p_{21} & p_{22} & \cdots & p_{2k} \\ \vdots & \vdots & \ddots & \vdots \\ p_{k1} & p_{k2} & \cdots & p_{kk} \end{pmatrix}, \qquad p_{ij} \ge 0, \qquad \sum_{j=1}^{k} p_{ij} = 1 \ \text{ for every } i. \]</div>
+    <p>Each row sums to 1 because, from any state, the chain must go somewhere. Such a matrix is called <em>stochastic</em>.</p>
+
+    <h3>n-step transitions</h3>
+    <p>The probability of going from \(i\) to \(j\) in exactly \(n\) steps is the \((i,j)\) entry of the \(n\)-th power of \(P\):</p>
+    <div class="math-scroll">\[ p_{ij}^{(n)} = P\!\left(X_n = j \mid X_0 = i\right) = \left(P^n\right)_{ij}. \]</div>
+    <p>If the starting distribution is the row vector \(\mu_0\), the distribution after \(n\) steps is</p>
+    <div class="math-scroll">\[ \mu_n = \mu_0 P^n, \qquad \mu_{n+1} = \mu_n P. \]</div>
+    <p>This follows from the Chapman–Kolmogorov equations \(P^{m+n} = P^m P^n\).</p>
+
+    <h3>Stationary distribution</h3>
+    <p>A probability distribution \(\pi = (\pi_1, \dots, \pi_k)\) is <strong>stationary</strong> if it is unchanged by one step of the chain:</p>
+    <div class="math-scroll">\[ \pi P = \pi, \qquad \sum_{i=1}^{k} \pi_i = 1, \qquad \pi_i \ge 0. \]</div>
+    <p>If the chain starts with distribution \(\pi\), it has distribution \(\pi\) at every later step.</p>
+
+    <h3>Convergence</h3>
+    <p>A chain is <strong>irreducible</strong> if every state can be reached from every other state. The <strong>period</strong> of a state \(i\) is the greatest common divisor of the step counts \(n \ge 1\) for which \(p_{ii}^{(n)} > 0\); the chain is <strong>aperiodic</strong> if this period is 1 (for example, if some state has a self-loop \(p_{ii} > 0\)). For a finite, irreducible and aperiodic chain there is a unique stationary distribution, and</p>
+    <div class="math-scroll">\[ \lim_{n \to \infty} p_{ij}^{(n)} = \pi_j \qquad \text{for all } i, j, \]</div>
+    <p>so \(\mu_n \to \pi\) from any starting state. The distance to stationarity is often measured by the <strong>total-variation distance</strong></p>
+    <div class="math-scroll">\[ \left\lVert \mu_n - \pi \right\rVert_{\mathrm{TV}} = \frac{1}{2} \sum_{j=1}^{k} \left| \mu_n(j) - \pi_j \right|, \]</div>
+    <p>which decreases to 0, typically at a geometric rate.</p>
+
+    <h3>Ergodic theorem</h3>
+    <p>Let \(N_j(n)\) be the number of visits to state \(j\) among the first \(n\) steps. For a finite irreducible chain (aperiodicity is not needed here), the long-run fraction of visits converges to the stationary probability:</p>
+    <div class="math-scroll">\[ \frac{N_j(n)}{n} \;\xrightarrow[n \to \infty]{}\; \pi_j \qquad \text{almost surely.} \]</div>
+    <p>So the stationary distribution can be read off either from probabilities or from a single long simulation. As with Monte Carlo sampling, the typical error of these fractions shrinks like \(1/\sqrt{n}\).</p>
+
+    <h3>Absorbing chains</h3>
+    <p>A state \(a\) is <strong>absorbing</strong> if \(p_{aa} = 1\). In a chain such as the gambler’s ruin, every run eventually ends in an absorbing state. Order the states with the transient ones first, so that</p>
+    <div class="math-scroll">\[ P = \begin{pmatrix} Q & R \\ 0 & I \end{pmatrix}. \]</div>
+    <p>The probability \(b_{ia}\) of being absorbed in absorbing state \(a\), starting from transient state \(i\), is given by the matrix</p>
+    <div class="math-scroll">\[ B = (I - Q)^{-1} R. \]</div>
+    <p>For the fair gambler’s ruin on \(0, 1, \dots, N\), with 0 and \(N\) absorbing, this gives the simple result \(b_{iN} = i/N\).</p>
+  </section>
+
+  <!-- 3 -->
+  <section class="block" id="what">
+    <h2><span class="num">3</span>What it does</h2>
+    <p>The simulation below runs a Markov chain live, in your browser:</p>
+    <ul class="clean">
+      <li><strong>Draws the state diagram</strong>: each state is a circle, and each arrow is a possible transition. Thicker arrows mean larger probabilities, and each arrow is labelled with its probability.</li>
+      <li><strong>Animates the chain</strong>: a token hops from state to state, step by step. The current state and the arrow just taken are highlighted. You can also release many parallel walkers and watch how they spread out.</li>
+      <li><strong>Offers presets</strong>: Weather (Sunny/Cloudy/Rainy), a two-state chain, the gambler’s ruin (a random walk with absorbing ends), and a PageRank-style web of four pages.</li>
+      <li><strong>Lets you edit the transition matrix</strong> and choose the starting state. Rows that do not sum to 1 are flagged, and a “Normalize rows” button fixes them.</li>
+      <li><strong>Compares simulation with theory</strong>: a bar chart shows the fraction of time spent in each state against the exact stationary distribution. For chains with absorbing states it shows absorption probabilities instead.</li>
+      <li><strong>Shows convergence</strong>: a line chart follows the exact distribution \(\mu_n = \mu_0 P^n\) over time, with the stationary values as dashed lines.</li>
+      <li><strong>Reports</strong> the step count, the current state, and the total-variation distance to the stationary distribution.</li>
+    </ul>
+    <p class="muted">Things to try: start the weather chain in Rainy and watch the distribution curves flatten to the dashed lines. Switch to 200 walkers and see the bars match the stationary distribution sooner. In the gambler’s ruin, start at state 2 of 4 and check that about half of the walkers end at each end.</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="block" id="simulation">
+    <h2><span class="num">4</span>Interactive animated simulation</h2>
+
+    <div class="opts" style="margin-bottom:12px">
+      <div class="opt">
+        <label for="mk-preset">Preset</label>
+        <select id="mk-preset">
+          <option value="weather">Weather: Sunny / Cloudy / Rainy</option>
+          <option value="two">Two-state chain</option>
+          <option value="ruin">Gambler's ruin (absorbing ends)</option>
+          <option value="web">PageRank-style web (4 pages)</option>
+        </select>
+      </div>
+      <div class="opt">
+        <label for="mk-start">Start state</label>
+        <select id="mk-start"></select>
+      </div>
+    </div>
+
+    <div class="sim-layout mk-layout">
+      <div class="canvas-box">
+        <div class="cap"><span>State diagram</span>
+          <span class="legend"><span><i class="ln" style="background:#f6c453"></i>transition taken</span><span><i style="background:#4fd1c5"></i>current state</span></span></div>
+        <canvas id="mk-diagram" width="420" height="360" aria-label="State diagram with a token moving between states"></canvas>
+        <div class="cap" style="padding-top:6px"><span>Tap a state to make it the start state.</span></div>
+      </div>
+      <div class="mk-charts">
+        <div class="canvas-box">
+          <div class="cap"><span id="mk-bar-title">Visit fractions vs stationary distribution</span>
+            <span class="legend"><span><i style="background:#4fd1c5"></i><span id="mk-leg-emp">simulated</span></span><span><i style="background:#f6c453"></i><span id="mk-leg-exact">stationary π</span></span></span></div>
+          <canvas id="mk-bars" width="420" height="230" aria-label="Bar chart of visit fractions compared with the stationary distribution"></canvas>
+        </div>
+        <div class="canvas-box">
+          <div class="cap"><span>Distribution over time, μₙ = μ₀Pⁿ</span>
+            <span class="legend" id="mk-line-legend"></span></div>
+          <canvas id="mk-lines" width="420" height="230" aria-label="Line chart of the distribution over time"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="readouts mk-readouts" aria-live="off">
+      <div class="readout"><div class="k">Step n</div><div class="v" id="mk-step">0</div></div>
+      <div class="readout hl"><div class="k" id="mk-cur-label">Current state</div><div class="v" id="mk-cur">–</div></div>
+      <div class="readout"><div class="k" id="mk-tv-label">TV distance to π</div><div class="v" id="mk-tv">–</div></div>
+      <div class="readout"><div class="k">TV of μₙ to π</div><div class="v" id="mk-tvn">–</div></div>
+    </div>
+
+    <div class="controls">
+      <div class="btnrow">
+        <button class="btn primary" id="mk-run">▶ Start</button>
+        <button class="btn" id="mk-stepbtn">Step +1</button>
+        <button class="btn" id="mk-step100">Step +100</button>
+        <button class="btn" id="mk-reset">↺ Reset</button>
+      </div>
+      <div class="opts">
+        <div class="opt">
+          <label for="mk-speed">Speed <output id="mk-speed-out">1.5 steps/s</output></label>
+          <input type="range" id="mk-speed" min="0" max="100" value="35">
+        </div>
+        <div class="opt">
+          <label for="mk-walkers">Parallel walkers</label>
+          <select id="mk-walkers">
+            <option value="1" selected>1 walker</option>
+            <option value="10">10 walkers</option>
+            <option value="50">50 walkers</option>
+            <option value="200">200 walkers</option>
+            <option value="1000">1,000 walkers</option>
+          </select>
+        </div>
+        <div class="opt">
+          <label>Status</label>
+          <div class="status" id="mk-status">Press Start to begin.</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Transition matrix P</h3>
+    <p class="muted" style="margin-top:0;font-size:.95rem">Row = from state, column = to state. Each row must sum to 1. Changes are applied when every row is valid.</p>
+    <div class="matrix-scroll">
+      <table class="matrix" id="mk-matrix" aria-label="Transition matrix"></table>
+    </div>
+    <div class="btnrow mk-matrix-btns">
+      <button class="btn" id="mk-normalize">Normalize rows</button>
+      <button class="btn" id="mk-restore">Restore preset</button>
+    </div>
+    <div class="status" id="mk-matrix-status"></div>
+
+    <h3 id="mk-stationary-title">Stationary distribution</h3>
+    <div class="matrix-scroll"><table class="matrix" id="mk-stationary"></table></div>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap"><nav>
+  <a href="../">← All simulators</a>
+  <a href="https://github.com/Jalam1001">GitHub: Jalam1001</a>
+  <a href="https://jalam1001.github.io/bio">About Javed Alam</a>
+</nav></div></footer>
+
+<script src="markov-chain.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</body>
+</html>
