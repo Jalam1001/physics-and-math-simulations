@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projectile Motion with Drag · Physics and Math Simulations</title>
+<meta name="description" content="Compare projectile trajectories in vacuum with linear and quadratic air drag, solved with RK4, and see how drag moves the optimum launch angle below 45 degrees.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234fd1c5'/><text x='32' y='45' font-size='40' text-anchor='middle' font-family='serif' fill='%2306101f'>π</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/sim.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><span class="logo">π</span> Physics and Math Simulations</a>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">← All simulators</a></p>
+  <div class="hero">
+    <h1>Projectile Motion with Drag</h1>
+    <p class="muted">Parabolas, air resistance, and the best launch angle.</p>
+  </div>
+  <ul class="toc">
+    <li><a href="#description">1 · Description</a></li>
+    <li><a href="#theory">2 · Theory</a></li>
+    <li><a href="#solutions">3 · Solutions</a></li>
+    <li><a href="#what">4 · What it does</a></li>
+    <li><a href="#simulation">5 · Interactive simulation</a></li>
+  </ul>
+
+  <section class="block" id="description">
+    <h2><span class="num">1</span>Description</h2>
+    <p>In a vacuum, a projectile follows a parabola, and the launch angle that gives the greatest range on level ground is exactly 45°. Galileo described this in 1638. Air resistance changes the picture: drag slows the projectile, the path is no longer symmetric, and the range is shorter. Because a flatter trajectory spends less time fighting the air, the angle that gives the maximum range drops below 45°, and the best angle depends on the launch speed, the mass and the drag.</p>
+    <p>This simulation launches three projectiles together: one in vacuum, one with <strong>linear drag</strong> (proportional to speed, typical of very slow motion in a viscous fluid) and one with <strong>quadratic drag</strong> (proportional to the square of the speed, typical of balls and shells in air). The trajectories are drawn on top of each other, and a range-versus-angle curve shows where the optimum lies.</p>
+  </section>
+
+  <section class="block" id="theory">
+    <h2><span class="num">2</span>Theory</h2>
+    <h3>Motion in a vacuum</h3>
+    <p>With launch speed \(v_0\) and angle \(\theta\), and with the landing at the launch height,</p>
+    <div class="math-scroll">\[ x(t) = v_0\cos\theta\, t, \qquad y(t) = v_0\sin\theta\, t - \tfrac12 g t^2, \qquad R_0 = \frac{v_0^2 \sin 2\theta}{g}. \]</div>
+    <p>\(R_0\) is largest at \(\theta = 45^\circ\).</p>
+
+    <h3>Drag forces</h3>
+    <p>Linear drag opposes the velocity and is proportional to the speed; quadratic drag is proportional to the square of the speed:</p>
+    <div class="math-scroll">\[ \mathbf{F}_d = -b\,\mathbf{v} \quad \text{(linear)}, \qquad \mathbf{F}_d = -c\,|\mathbf{v}|\,\mathbf{v} \quad \text{(quadratic)}, \qquad c = \tfrac12 C_D \rho A . \]</div>
+    <p>Here \(C_D\) is the drag coefficient, \(\rho\) the air density and \(A\) the cross-sectional area. Newton's second law gives</p>
+    <div class="math-scroll">\[ m\,\ddot{\mathbf{r}} = -mg\,\hat{\mathbf{j}} + \mathbf{F}_d . \]</div>
+
+    <h3>Numerical solution: RK4</h3>
+    <p>With quadratic drag the equations cannot be solved in elementary functions, so the simulation integrates them with the classical fourth-order Runge–Kutta method. For \(\dot{\mathbf{s}} = f(\mathbf{s})\),</p>
+    <div class="math-scroll">\[ \mathbf{s}_{n+1} = \mathbf{s}_n + \frac{\Delta t}{6}\left(k_1 + 2k_2 + 2k_3 + k_4\right), \]</div>
+    <p>with \(k_1 = f(\mathbf{s}_n)\), \(k_2 = f(\mathbf{s}_n + \tfrac{\Delta t}{2}k_1)\), \(k_3 = f(\mathbf{s}_n + \tfrac{\Delta t}{2}k_2)\), \(k_4 = f(\mathbf{s}_n + \Delta t\,k_3)\). The landing point is found by interpolating between the last point above ground and the first point below it.</p>
+  </section>
+
+  <section class="block" id="solutions">
+    <h2><span class="num">3</span>Solutions</h2>
+    <h3>Linear drag</h3>
+    <p>With linear drag the equations separate. Writing \(\tau = m/b\),</p>
+    <div class="math-scroll">\[ x(t) = v_0\cos\theta\,\tau\left(1 - e^{-t/\tau}\right), \qquad y(t) = \left(v_0\sin\theta + g\tau\right)\tau\left(1 - e^{-t/\tau}\right) - g\tau\, t . \]</div>
+    <p>The horizontal speed decays exponentially toward zero, and the vertical speed approaches the terminal speed \(-mg/b\).</p>
+    <h3>Quadratic drag, vertical motion</h3>
+    <p>For purely vertical motion the terminal speed is \(v_t = \sqrt{mg/c}\). A body dropped from rest reaches</p>
+    <div class="math-scroll">\[ v(t) = v_t \tanh\!\left(\frac{gt}{v_t}\right). \]</div>
+    <h3>Optimum angle with drag</h3>
+    <p>With drag there is no simple exact formula for the best angle. For weak drag it is only slightly below \(45^\circ\), and the shift grows as the drag becomes stronger compared with the projectile's weight. A heavy, slow projectile behaves almost like one in a vacuum, while a light, fast projectile with strong drag has its best angle well below \(45^\circ\). The simulation finds the optimum numerically from the range-versus-angle curve.</p>
+    </section>
+
+  <section class="block" id="what">
+    <h2><span class="num">4</span>What it does</h2>
+    <ul class="clean">
+      <li><strong>Animates</strong> three projectiles launched together: vacuum (parabola), linear drag and quadratic drag, with trails.</li>
+      <li><strong>Sliders</strong> for launch angle, launch speed, mass, the linear drag coefficient \(b\) and the quadratic drag coefficient \(c\).</li>
+      <li><strong>Range-versus-angle plot</strong> for all three models, with the optimum angle of each marked, showing that drag moves the optimum below \(45^\circ\).</li>
+      <li><strong>Controls</strong>: Launch/Pause, Reset, and a speed slider.</li>
+      <li><strong>Readouts</strong>: time, and the range, maximum height and flight time of each projectile, plus the optimum angles.</li>
+    </ul>
+  </section>
+
+  <section class="block" id="simulation">
+    <h2><span class="num">5</span>Interactive simulation</h2>
+    <div class="canvas-box">
+      <div class="cap"><span>Trajectories</span><span class="legend"><span><i style="background:#94a3b8"></i>vacuum</span><span><i style="background:#34d399"></i>linear drag</span><span><i style="background:#fb923c"></i>quadratic drag</span></span></div>
+      <canvas id="pj-canvas" width="420" height="280" aria-label="Projectile trajectories with and without drag"></canvas>
+    </div>
+    <div class="readouts r6">
+      <div class="readout"><div class="k">Time</div><div class="v" id="pj-time">0.00 s</div></div>
+      <div class="readout"><div class="k">Range, vacuum</div><div class="v" id="pj-r0">–</div></div>
+      <div class="readout"><div class="k">Range, linear</div><div class="v" id="pj-r1">–</div></div>
+      <div class="readout"><div class="k">Range, quadratic</div><div class="v" id="pj-r2">–</div></div>
+      <div class="readout"><div class="k">Optimum angle, linear</div><div class="v" id="pj-o1">–</div></div>
+      <div class="readout"><div class="k">Optimum angle, quadratic</div><div class="v" id="pj-o2">–</div></div>
+    </div>
+    <div class="canvas-box">
+      <div class="cap"><span>Range vs launch angle</span><span class="legend"><span><i style="background:#94a3b8"></i>vacuum</span><span><i style="background:#34d399"></i>linear</span><span><i style="background:#fb923c"></i>quadratic</span></span></div>
+      <canvas id="pj-range" width="420" height="230" aria-label="Range versus launch angle"></canvas>
+    </div>
+    <div class="controls">
+      <div class="btnrow two">
+        <button class="btn primary" id="pj-play">❚❚ Pause</button>
+        <button class="btn" id="pj-reset">↺ Relaunch</button>
+      </div>
+      <div class="opts">
+        <div class="opt"><label for="pj-angle">Launch angle <output id="pj-angle-out">45°</output></label><input type="range" id="pj-angle" min="5" max="85" value="45"></div>
+        <div class="opt"><label for="pj-speed0">Launch speed <output id="pj-speed0-out">30 m/s</output></label><input type="range" id="pj-speed0" min="5" max="80" value="30"></div>
+        <div class="opt"><label for="pj-mass">Mass <output id="pj-mass-out">1.0 kg</output></label><input type="range" id="pj-mass" min="1" max="100" value="10"></div>
+        <div class="opt"><label for="pj-b">Linear drag b <output id="pj-b-out"></output></label><input type="range" id="pj-b" min="0" max="100" value="30"></div>
+        <div class="opt"><label for="pj-c">Quadratic drag c <output id="pj-c-out"></output></label><input type="range" id="pj-c" min="0" max="100" value="40"></div>
+        <div class="opt"><label for="pj-speed">Animation speed <output id="pj-speed-out">1.0×</output></label><input type="range" id="pj-speed" min="0" max="100" value="50"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site"><div class="wrap"><nav>
+  <a href="../">← All simulators</a>
+  <a href="https://github.com/Jalam1001">GitHub: Jalam1001</a>
+  <a href="https://jalam1001.github.io/bio">About Javed Alam</a>
+</nav></div></footer>
+
+<script src="../assets/sim.js"></script>
+<script src="projectile-drag.js"></script>
+</body>
+</html>

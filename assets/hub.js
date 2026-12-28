@@ -63,6 +63,13 @@ const SIMULATORS = [
     description: "Gravitational N-body motion with velocity Verlet: Kepler ellipses with equal-area sectors, the figure-eight three-body orbit, Sun–Earth–Moon, and a gravity slingshot.",
     thumb: "orbits-n-body"
   },
+  {
+    title: "Projectile Motion with Drag",
+    href: "projectile-drag/",
+    topic: "Mechanics",
+    description: "Vacuum parabola compared with linear and quadratic air drag (RK4), with a range-versus-angle plot showing the optimum launch angle dropping below 45°.",
+    thumb: "projectile-drag"
+  },
   // Example of a future entry:
   // { title: "Pendulum", href: "pendulum/", tag: "Mechanics", description: "...", thumb: "pendulum" },
   { title: "More simulators coming soon", soon: true, tag: "Coming soon",

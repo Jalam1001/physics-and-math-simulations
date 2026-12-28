@@ -21,6 +21,7 @@ The hub page groups the cards by topic.
 | Heat Diffusion | [heat-diffusion/](heat-diffusion/) | Thermal | Solve the 2D heat equation on a plate: paint hot and cold regions, choose insulated or fixed-temperature edges, and try hot-spot, two-plate and cooling-fin presets. |
 | Ising Model | [ising-model/](ising-model/) | Statistical | Two-dimensional Ising model simulated with Metropolis Monte Carlo: watch the order–disorder transition near Tc ≈ 2.269, with temperature and field sliders and live magnetization and energy plots. |
 | Orbits and the N-Body Problem | [orbits-n-body/](orbits-n-body/) | Astronomy | Gravitational N-body motion with velocity Verlet: Kepler ellipses with equal-area sectors, the figure-eight three-body orbit, Sun–Earth–Moon, and a gravity slingshot. |
+| Projectile Motion with Drag | [projectile-drag/](projectile-drag/) | Mechanics | Vacuum parabola compared with linear and quadratic air drag (RK4), with a range-versus-angle plot showing the optimum launch angle dropping below 45°. |
 
 ## Conventions (keep the repo consistent)
 
@@ -93,6 +94,7 @@ The hub page groups the cards by topic.
     heat-diffusion/         Heat Diffusion page
     ising-model/            Ising Model page
     orbits-n-body/          Orbits and the N-Body Problem page
+    projectile-drag/        Projectile Motion with Drag page
     .nojekyll               Tells GitHub Pages to serve the files as they are
 
 ## Running locally
