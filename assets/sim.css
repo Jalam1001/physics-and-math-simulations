@@ -1,0 +1,21 @@
+/* Shared simulator-page styles (loaded after assets/style.css) */
+[hidden]{display:none !important}
+.sim-grid2{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+@media(min-width:860px){.sim-grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.readouts.r4{grid-template-columns:repeat(2,1fr)}
+@media(min-width:720px){.readouts.r4{grid-template-columns:repeat(4,1fr)}}
+.readouts.r6{grid-template-columns:repeat(2,1fr)}
+@media(min-width:560px){.readouts.r6{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:860px){.readouts.r6{grid-template-columns:repeat(6,1fr)}}
+.btnrow.two{grid-template-columns:repeat(2,1fr);max-width:520px}
+.btnrow.three{grid-template-columns:repeat(3,1fr)}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;padding:8px 4px 2px}
+.toggles label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:.95rem}
+.toggles input{width:20px;height:20px;accent-color:var(--accent)}
+canvas.touch-none{touch-action:none}
+.hint{font-size:.9rem;color:var(--muted);margin:.3em 0 0}
+/* Hub topic groups */
+.topic{margin:22px 0 4px}
+.topic h2{font-size:1.25rem;margin:0 0 2px;display:flex;align-items:center;gap:10px}
+.topic h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.topic .grid{padding-top:10px}
