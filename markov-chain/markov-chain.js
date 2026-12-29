@@ -2,6 +2,7 @@
 (function () {
 "use strict";
 const TC = (n, f) => (window.CSLTheme ? window.CSLTheme.color(n, f) : f);
+const TS = (c) => (window.CSLTheme && CSLTheme.series) ? CSLTheme.series(c) : c;
 const $ = (id) => document.getElementById(id);
 const COLORS = ["#4fd1c5", "#f6c453", "#f87171", "#a78bfa", "#60a5fa", "#fb923c", "#f472b6", "#a3e635"];
 const MAX_STATES = 8;
@@ -144,7 +145,7 @@ function analyze() {
 }
 function renderStationaryTable() {
   const t = $("mk-stationary");
-  let html = "<tr><th class='corner'>state</th>" + S.names.map((n, i) => "<th><span class='swatch' style='background:" + COLORS[i % COLORS.length] + "'></span>" + esc(n) + "</th>").join("") + "</tr>";
+  let html = "<tr><th class='corner'>state</th>" + S.names.map((n, i) => "<th><span class='swatch' style='background:" + CSLTheme.seriesVar(COLORS[i % COLORS.length]) + "'></span>" + esc(n) + "</th>").join("") + "</tr>";
   html += "<tr><th>π</th>" + S.pi.map(x => "<td class='val'>" + x.toFixed(4) + "</td>").join("") + "</tr>";
   t.innerHTML = html;
   let title = "Stationary distribution (long-run limit from the start state)";
@@ -369,7 +370,7 @@ function drawDiagram(ts) {
       if (p < 0.0005) continue;
       const e = edgePath(i, j);
       const active = hl && hl[0] === i && hl[1] === j;
-      const col = active ? "#f6c453" : "rgba(142,163,204,0.75)";
+      const col = active ? TS("#f6c453") : "rgba(142,163,204,0.75)";
       ctx.strokeStyle = col;
       ctx.lineWidth = 1 + 6 * p + (active ? 1.5 : 0);
       ctx.lineCap = "round";
@@ -392,7 +393,7 @@ function drawDiagram(ts) {
       const tw = ctx.measureText(txt).width;
       ctx.fillStyle = TC("--canvas-label-bg", "rgba(13,21,40,0.85)");
       ctx.fillRect(lp[0] - tw / 2 - 3, lp[1] - fs / 2 - 2, tw + 6, fs + 4);
-      ctx.fillStyle = active ? "#f6c453" : TC("--canvas-rod", "#c9d4ea");
+      ctx.fillStyle = active ? TS("#f6c453") : TC("--canvas-rod", "#c9d4ea");
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillText(txt, lp[0], lp[1]);
     }
@@ -409,21 +410,21 @@ function drawDiagram(ts) {
     ctx.fillStyle = isCur ? "#4fd1c5" : TC("--canvas-node", "#1b2847");
     ctx.fill();
     ctx.lineWidth = S.absorbing.includes(i) ? 3.5 : 2;
-    ctx.strokeStyle = S.absorbing.includes(i) ? "#f87171" : (i === S.start ? TC("--canvas-line", "#8ea3cc") : TC("--canvas-axis", "#3a4c78"));
+    ctx.strokeStyle = S.absorbing.includes(i) ? TS("#f87171") : (i === S.start ? TC("--canvas-line", "#8ea3cc") : TC("--canvas-axis", "#3a4c78"));
     if (isCur) ctx.strokeStyle = TC("--canvas-cur-ring", "#e6fffb");
     ctx.stroke();
-    ctx.fillStyle = isCur ? "#06101f" : TC("--canvas-ink", "#e8edf7");
+    ctx.fillStyle = isCur ? TS("#06101f") : TC("--canvas-ink", "#e8edf7");
     ctx.font = "600 " + (G.R > 26 ? 13 : 11) + "px system-ui, sans-serif";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     const nm = S.names[i];
     ctx.fillText(nm.length > 7 ? nm.replace("Page ", "") : nm, n.x, n.y);
     if (S.walkers > 1) {
       const below = n.y + G.R + (S.layout === "line" ? 14 : 12);
-      countLabels.push([counts[i] + " here", n.x, Math.min(G.h - 8, below), COLORS[i % COLORS.length]]);
+      countLabels.push([counts[i] + " here", n.x, Math.min(G.h - 8, below), TS(COLORS[i % COLORS.length])]);
     }
   }
   if (S.absorbing.length) {
-    ctx.fillStyle = "#f87171"; ctx.font = fs + "px system-ui, sans-serif";
+    ctx.fillStyle = TS("#f87171"); ctx.font = fs + "px system-ui, sans-serif";
     ctx.textAlign = "left"; ctx.textBaseline = "top";
     ctx.fillText("◎ absorbing state", 8, 6);
   }
@@ -444,7 +445,7 @@ function drawDiagram(ts) {
     const r = Math.max(5, G.R * 0.22);
     ctx.beginPath(); ctx.arc(x, y, r + 2, 0, Math.PI * 2); ctx.fillStyle = TC("--canvas-token-ring", "#0b1020"); ctx.fill();
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = TC("--canvas-token", "#ffffff"); ctx.fill();
-    ctx.lineWidth = 2; ctx.strokeStyle = "#f6c453"; ctx.stroke();
+    ctx.lineWidth = 2; ctx.strokeStyle = TS("#f6c453"); ctx.stroke();
   } else if (S.walkers <= 200) {
     const r = S.walkers <= 50 ? 4 : 3;
     const draw = (x, y) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); };
@@ -482,7 +483,7 @@ function drawDiagram(ts) {
       ctx.fillStyle = TC("--canvas-label-bg2", "rgba(17,26,48,0.82)");
       ctx.fillRect(n.x - tw / 2 - 3, n.y - 8, tw + 6, 16);
     }
-    ctx.fillStyle = isCur ? "#06101f" : TC("--canvas-ink", "#e8edf7");
+    ctx.fillStyle = isCur ? TS("#06101f") : TC("--canvas-ink", "#e8edf7");
     ctx.fillText(txt, n.x, n.y);
   }
   for (const [txt, x, y, col] of countLabels) {
@@ -507,10 +508,10 @@ function chartTargets() {
     const labels = S.absorbing.map(a => S.names[a]);
     const exact = absorptionProbs(S.P, S.start, S.absorbing);
     const emp = S.absorbedCount.map(c => c / S.walkers);
-    return { labels, emp, exact, colors: S.absorbing.map(a => COLORS[a % COLORS.length]), absorbing: true, exactOk: !!exact };
+    return { labels, emp, exact, colors: S.absorbing.map(a => TS(COLORS[a % COLORS.length])), absorbing: true, exactOk: !!exact };
   }
   const total = S.visits.reduce((a, b) => a + b, 0);
-  return { labels: S.names.slice(), emp: S.visits.map(v => v / total), exact: S.pi, colors: S.names.map((_, i) => COLORS[i % COLORS.length]), absorbing: false, exactOk: true };
+  return { labels: S.names.slice(), emp: S.visits.map(v => v / total), exact: S.pi, colors: S.names.map((_, i) => TS(COLORS[i % COLORS.length])), absorbing: false, exactOk: true };
 }
 function drawBars() {
   const rect = bars.getBoundingClientRect();
@@ -540,7 +541,7 @@ function drawBars() {
     const bw = Math.min(34, gw * 0.32);
     const e = T.emp[i] || 0;
     const y1 = m.t + (1 - e) * ph;
-    ctx.fillStyle = "#4fd1c5";
+    ctx.fillStyle = TS("#4fd1c5");
     ctx.fillRect(cx - bw - 2, y1, bw, m.t + ph - y1);
     if (T.exactOk && T.exact) {
       const x = T.exact[i];
@@ -548,7 +549,7 @@ function drawBars() {
       ctx.fillStyle = "rgba(246,196,83,0.85)";
       ctx.fillRect(cx + 2, y2, bw, m.t + ph - y2);
       // exact marker line
-      ctx.strokeStyle = "#f6c453"; ctx.lineWidth = 2;
+      ctx.strokeStyle = TS("#f6c453"); ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(cx - bw - 6, y2); ctx.lineTo(cx + bw + 6, y2); ctx.stroke();
     }
     ctx.fillStyle = TC("--canvas-ink", "#e8edf7"); ctx.font = (fs - 1) + "px ui-monospace, monospace";
@@ -600,7 +601,7 @@ function drawLines() {
   // stationary dashed lines
   ctx.setLineDash([5, 4]); ctx.lineWidth = 1.2;
   for (let i = 0; i < S.k; i++) {
-    ctx.strokeStyle = COLORS[i % COLORS.length] + "99";
+    ctx.strokeStyle = TS(COLORS[i % COLORS.length] + "99");
     const y = Y(S.pi[i]);
     ctx.beginPath(); ctx.moveTo(m.l, y); ctx.lineTo(m.l + pw, y); ctx.stroke();
   }
@@ -610,7 +611,7 @@ function drawLines() {
   const offset = S.step - (hist.length - 1);
   ctx.lineWidth = 2;
   for (let i = 0; i < S.k; i++) {
-    ctx.strokeStyle = COLORS[i % COLORS.length];
+    ctx.strokeStyle = TS(COLORS[i % COLORS.length]);
     ctx.beginPath();
     let started = false;
     for (let t = 0; t < hist.length; t++) {
@@ -622,7 +623,7 @@ function drawLines() {
     ctx.stroke();
     if (hist.length) {
       const last = hist[hist.length - 1];
-      ctx.fillStyle = COLORS[i % COLORS.length];
+      ctx.fillStyle = TS(COLORS[i % COLORS.length]);
       ctx.beginPath(); ctx.arc(X(S.step), Y(last[i]), 3.2, 0, Math.PI * 2); ctx.fill();
     }
   }
@@ -632,7 +633,7 @@ function drawLines() {
   // legend
   const lg = $("mk-line-legend");
   if (lg.childElementCount !== S.k) {
-    lg.innerHTML = S.names.map((nm, i) => "<span><i class='ln' style='background:" + COLORS[i % COLORS.length] + "'></i>" + esc(nm) + "</span>").join("");
+    lg.innerHTML = S.names.map((nm, i) => "<span><i class='ln' style='background:" + CSLTheme.seriesVar(COLORS[i % COLORS.length]) + "'></i>" + esc(nm) + "</span>").join("");
   }
 }
 function niceStep(x) {

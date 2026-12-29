@@ -1,6 +1,7 @@
 /* Projectile motion: vacuum, linear drag, quadratic drag. RK4. SI units, g = 9.81. */
 (function () {
 "use strict";
+const TS = (c) => (window.CSLTheme && CSLTheme.series) ? CSLTheme.series(c) : c;
 const P = window.PAMS, $ = P.$;
 const canvas = $("pj-canvas"), rangeC = $("pj-range");
 const g = 9.81;
@@ -115,7 +116,7 @@ function draw() {
   const ax = P.axes(ctx, S.W, S.H, { x0: 0, x1: xmax, y0: 0, y1: ymax, xlabel: "x (m)", ylabel: "y (m)" });
   // full predicted trajectories faint
   S.results.forEach((r, m) => {
-    ctx.strokeStyle = COLS[m]; ctx.globalAlpha = 0.3; ctx.lineWidth = 1.2;
+    ctx.strokeStyle = TS(COLS[m]); ctx.globalAlpha = 0.3; ctx.lineWidth = 1.2;
     ctx.setLineDash([4, 4]); ctx.beginPath();
     r.path.forEach((p, k) => { const x = ax.X(p[0]), y = ax.Y(Math.max(0, p[1])); if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
     ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
@@ -123,14 +124,14 @@ function draw() {
   // animated paths
   for (let m = 0; m < 3; m++) {
     const pts = S.paths[m];
-    ctx.strokeStyle = COLS[m]; ctx.lineWidth = 2.2; ctx.beginPath();
+    ctx.strokeStyle = TS(COLS[m]); ctx.lineWidth = 2.2; ctx.beginPath();
     ctx.moveTo(ax.X(0), ax.Y(0));
     for (const p of pts) ctx.lineTo(ax.X(p[0]), ax.Y(Math.max(0, p[1])));
     ctx.stroke();
     let pos;
     if (S.done[m]) pos = pts.length ? pts[pts.length - 1] : [0, 0];
     else pos = [S.state[m][0], S.state[m][1]];
-    ctx.fillStyle = COLS[m];
+    ctx.fillStyle = TS(COLS[m]);
     ctx.beginPath(); ctx.arc(ax.X(pos[0]), ax.Y(Math.max(0, pos[1])), 5, 0, Math.PI * 2); ctx.fill();
   }
   drawRange();
@@ -145,11 +146,11 @@ function drawRange() {
   ctx.beginPath(); ctx.moveTo(ax.X(45), ax.Y(0)); ctx.lineTo(ax.X(45), ax.Y(rmax * 1.1)); ctx.stroke();
   ctx.setLineDash([]);
   S.curves.forEach((c, m) => {
-    ctx.strokeStyle = COLS[m]; ctx.lineWidth = 2; ctx.beginPath();
+    ctx.strokeStyle = TS(COLS[m]); ctx.lineWidth = 2; ctx.beginPath();
     c.forEach((p, k) => { const x = ax.X(p[0]), y = ax.Y(p[1]); if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
     ctx.stroke();
     const best = c.find((p) => p[0] === S.opt[m]);
-    ctx.fillStyle = COLS[m];
+    ctx.fillStyle = TS(COLS[m]);
     ctx.beginPath(); ctx.arc(ax.X(best[0]), ax.Y(best[1]), 4.5, 0, Math.PI * 2); ctx.fill();
   });
   // current angle marker

@@ -2,6 +2,7 @@
 (function () {
 "use strict";
 const TC = (n, f) => (window.CSLTheme ? window.CSLTheme.color(n, f) : f);
+const TS = (c) => (window.CSLTheme && CSLTheme.series) ? CSLTheme.series(c) : c;
 const $ = (id) => document.getElementById(id);
 
 /* ---------------- modes ---------------- */
@@ -294,7 +295,7 @@ function draw() {
     ctx.fillStyle = "rgba(167,139,250,0.22)"; ctx.fill();
     ctx.strokeStyle = "rgba(167,139,250,0.9)"; ctx.lineWidth = 1.5; ctx.stroke();
     if (S.mode === "barrier" || S.mode === "step") {
-      ctx.fillStyle = "#c4b5fd"; ctx.font = fs + "px system-ui, sans-serif";
+      ctx.fillStyle = TS("#c4b5fd"); ctx.font = fs + "px system-ui, sans-serif";
       ctx.textAlign = "left"; ctx.textBaseline = "bottom";
       const lx = S.mode === "barrier" ? X(0) + 6 : X(0) + 8;
       ctx.fillText("V₀ = " + S.V0.toFixed(2), lx, Yv(S.V0) - 3);
@@ -335,7 +336,7 @@ function draw() {
       ctx.beginPath(); ctx.moveTo(X(S.x[j - 1]), Yp(p0)); ctx.lineTo(X(S.x[j]), Yp(p1)); ctx.stroke();
     }
   } else {
-    ctx.strokeStyle = "#4fd1c5"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.strokeStyle = TS("#4fd1c5"); ctx.lineWidth = 2; ctx.stroke();
   }
 
   // Re / Im parts: scale so max |ψ| maps to same height as density top
@@ -351,8 +352,8 @@ function draw() {
       for (let j = 0; j < n; j++) { const px = X(S.x[j]), py = mid - arr[j] * amp; if (j === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
       ctx.stroke();
     };
-    if (S.showRe) plot(S.re, "#f6c453");
-    if (S.showIm) plot(S.im, "#f472b6");
+    if (S.showRe) plot(S.re, TS("#f6c453"));
+    if (S.showIm) plot(S.im, TS("#f472b6"));
   }
 
   // y label
@@ -397,10 +398,10 @@ function drawLevels() {
     const l = lv[i];
     const y = Y(l.E);
     const on = active.includes(l.n);
-    ctx.strokeStyle = on ? "#4fd1c5" : TC("--canvas-line", "#6b7ea8"); ctx.lineWidth = on ? 3 : 1.6;
+    ctx.strokeStyle = on ? TS("#4fd1c5") : TC("--canvas-line", "#6b7ea8"); ctx.lineWidth = on ? 3 : 1.6;
     ctx.beginPath(); ctx.moveTo(34, y); ctx.lineTo(w - 52, y); ctx.stroke();
     if (!show[i]) continue;
-    ctx.fillStyle = on ? "#4fd1c5" : TC("--canvas-text", "#a3b1cc");
+    ctx.fillStyle = on ? TS("#4fd1c5") : TC("--canvas-text", "#a3b1cc");
     ctx.textAlign = "right"; ctx.textBaseline = "middle";
     ctx.fillText("n=" + l.n, 30, y);
     ctx.textAlign = "left";
@@ -409,7 +410,7 @@ function drawLevels() {
   const E = meanE();
   if (E <= Emax) {
     const y = Y(E);
-    ctx.strokeStyle = "#f6c453"; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = TS("#f6c453"); ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]);
     ctx.beginPath(); ctx.moveTo(8, y); ctx.lineTo(w - 6, y); ctx.stroke();
     ctx.setLineDash([]);
   }
@@ -451,10 +452,10 @@ function barrierT(E) {
   const k = Math.sqrt(2 * (E - V0)); return 1 / (1 + V0 * V0 * Math.sin(k * a) ** 2 / (4 * E * (E - V0)));
 }
 function updateLegend() {
-  const parts = ['<span><i style="background:rgba(79,209,197,.6)"></i>|ψ|²</span>'];
-  if (S.mode !== "free") parts.push('<span><i style="background:rgba(167,139,250,.6)"></i>V(x)</span>');
-  if (S.showRe) parts.push('<span><i class="ln" style="background:#f6c453"></i>Re ψ</span>');
-  if (S.showIm) parts.push('<span><i class="ln" style="background:#f472b6"></i>Im ψ</span>');
+  const parts = ['<span><i style="background:var(--plot-teal)"></i>|ψ|²</span>'];
+  if (S.mode !== "free") parts.push('<span><i style="background:var(--plot-purple)"></i>V(x)</span>');
+  if (S.showRe) parts.push('<span><i class="ln" style="background:var(--plot-gold)"></i>Re ψ</span>');
+  if (S.showIm) parts.push('<span><i class="ln" style="background:var(--plot-pink)"></i>Im ψ</span>');
   $("sq-legend").innerHTML = parts.join("");
 }
 

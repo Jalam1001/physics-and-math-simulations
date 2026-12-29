@@ -1,6 +1,7 @@
 /* Double pendulum: Lagrangian equations integrated with RK4. */
 (function () {
 "use strict";
+const TS = (c) => (window.CSLTheme && CSLTheme.series) ? CSLTheme.series(c) : c;
 const P = window.PAMS, $ = P.$;
 const canvas = $("dp-canvas"), phase = $("dp-phase");
 
@@ -100,7 +101,7 @@ function draw() {
   // trails
   if (S.trails) {
     S.trail.forEach((tr, i) => {
-      const col = P.COLORS[i % P.COLORS.length];
+      const col = TS(P.COLORS[i % P.COLORS.length]);
       const n = tr.length / 2;
       ctx.lineWidth = 1.6;
       for (let k = 1; k < n; k++) {
@@ -113,7 +114,7 @@ function draw() {
   // pendulums: draw from last to first so the first is on top
   for (let i = S.pend.length - 1; i >= 0; i--) {
     const p = pos(S.pend[i]);
-    const col = P.COLORS[i % P.COLORS.length];
+    const col = TS(P.COLORS[i % P.COLORS.length]);
     ctx.strokeStyle = i === 0 ? P.color("--canvas-rod", "#c9d4ea") : col; ctx.lineWidth = i === 0 ? 3 : 2;
     ctx.globalAlpha = i === 0 ? 1 : 0.85;
     ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(X(p.x1), Y(p.y1)); ctx.lineTo(X(p.x2), Y(p.y2)); ctx.stroke();
@@ -142,7 +143,7 @@ function drawPhase() {
   }
   if (S.phasePts.length) {
     const k = S.phasePts.length - 2;
-    ctx.fillStyle = "#f6c453"; ctx.beginPath(); ctx.arc(A.X(S.phasePts[k]), A.Y(S.phasePts[k + 1]), 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = TS("#f6c453"); ctx.beginPath(); ctx.arc(A.X(S.phasePts[k]), A.Y(S.phasePts[k + 1]), 4.5, 0, Math.PI * 2); ctx.fill();
   }
   ctx.restore();
 }
@@ -167,7 +168,7 @@ function updateUI() {
 }
 function angDiff(a, b) { let d = a - b; return Math.atan2(Math.sin(d), Math.cos(d)); }
 function updateLegend() {
-  $("dp-legend").innerHTML = S.pend.map((_, i) => '<span><i style="background:' + P.COLORS[i % P.COLORS.length] + '"></i>#' + (i + 1) + (i ? " (+" + +(i * S.delta).toPrecision(2) + "°)" : "") + "</span>").join("");
+  $("dp-legend").innerHTML = S.pend.map((_, i) => '<span><i style="background:' + CSLTheme.seriesVar(P.COLORS[i % P.COLORS.length]) + '"></i>#' + (i + 1) + (i ? " (+" + +(i * S.delta).toPrecision(2) + "°)" : "") + "</span>").join("");
 }
 
 const loop = P.createLoop(step, () => { draw(); updateUI(); }, () => updateUI());

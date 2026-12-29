@@ -1,6 +1,7 @@
 /* 2D heat equation, explicit FTCS with r = 0.24. */
 (function () {
 "use strict";
+const TS = (c) => (window.CSLTheme && CSLTheme.series) ? CSLTheme.series(c) : c;
 const P = window.PAMS, $ = P.$;
 const canvas = $("hd-canvas");
 const N = 120;           // interior cells per side

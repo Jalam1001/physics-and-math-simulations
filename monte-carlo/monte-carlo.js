@@ -2,6 +2,7 @@
 (function () {
 "use strict";
 const TC = (n, f) => (window.CSLTheme ? window.CSLTheme.color(n, f) : f);
+const TS = (c) => (window.CSLTheme && CSLTheme.series) ? CSLTheme.series(c) : c;
 
 /* ---------- utilities ---------- */
 function mulberry32(seed) {
@@ -238,14 +239,14 @@ function drawConvergence(canvas, opts) {
   ctx.fillStyle = "rgba(246,196,83,0.20)"; ctx.fill();
 
   // true value line
-  ctx.strokeStyle = "#f6c453"; ctx.lineWidth = 1.6; ctx.setLineDash([6, 4]);
+  ctx.strokeStyle = TS("#f6c453"); ctx.lineWidth = 1.6; ctx.setLineDash([6, 4]);
   ctx.beginPath(); ctx.moveTo(m.l, Y(opts.target)); ctx.lineTo(m.l + pw, Y(opts.target)); ctx.stroke();
   ctx.setLineDash([]);
 
   // estimate history
   const hist = opts.hist;
   if (hist.length) {
-    ctx.strokeStyle = "#4fd1c5"; ctx.lineWidth = 1.8; ctx.lineJoin = "round";
+    ctx.strokeStyle = TS("#4fd1c5"); ctx.lineWidth = 1.8; ctx.lineJoin = "round";
     ctx.beginPath();
     for (let i = 0; i < hist.length; i++) {
       const x = X(hist[i].n), y = Y(hist[i].est);
@@ -253,7 +254,7 @@ function drawConvergence(canvas, opts) {
     }
     ctx.stroke();
     const lastP = hist[hist.length - 1];
-    ctx.fillStyle = "#4fd1c5";
+    ctx.fillStyle = TS("#4fd1c5");
     ctx.beginPath(); ctx.arc(X(lastP.n), Y(lastP.est), 4, 0, Math.PI * 2); ctx.fill();
   }
   ctx.restore();
@@ -324,7 +325,7 @@ function piDrawBackground(c) {
 function piDrawAxes(c) {
   const g = piGeom;
   const [x0, y1] = piToPx(0, 0), [x1, y0] = piToPx(1, 1);
-  c.lineWidth = 2; c.strokeStyle = "#f6c453";
+  c.lineWidth = 2; c.strokeStyle = TS("#f6c453");
   c.beginPath(); c.arc(x0, y1, g.side, -Math.PI / 2, 0, false); c.stroke();
   c.lineWidth = 1.5; c.strokeStyle = TC("--canvas-line", "#8ea3cc");
   c.strokeRect(x0, y0, g.side, g.side);
@@ -333,7 +334,7 @@ function piDrawAxes(c) {
   c.fillText("0", x0, y1 + 5); c.fillText("1", x1, y1 + 5);
   c.textAlign = "right"; c.textBaseline = "middle";
   c.fillText("1", x0 - 5, y0);
-  c.fillStyle = "#f6c453"; c.textAlign = "left"; c.textBaseline = "top";
+  c.fillStyle = TS("#f6c453"); c.textAlign = "left"; c.textBaseline = "top";
   c.fillText("x² + y² = 1", x0 + g.side * 0.42, y0 + g.side * 0.40);
 }
 
@@ -385,7 +386,7 @@ function piDotSize() {
 function piDot(c, x, y, hit, n) {
   const [px, py] = piToPx(x, y);
   const r = piDotSize();
-  c.fillStyle = hit ? "#34d399" : "#f87171";
+  c.fillStyle = hit ? TS("#34d399") : TS("#f87171");
   if (r <= 1.1) c.fillRect(px - r, py - r, 2 * r, 2 * r);
   else { c.beginPath(); c.arc(px, py, r, 0, Math.PI * 2); c.fill(); }
 }
@@ -476,7 +477,7 @@ function intDrawAxes(c) {
   // curve
   c.beginPath();
   for (let i = 0; i <= 300; i++) { const x = ia + (ib - ia) * i / 300; const [px, py] = intToPx(x, Math.max(0, F.f(x))); if (i === 0) c.moveTo(px, py); else c.lineTo(px, py); }
-  c.strokeStyle = "#f6c453"; c.lineWidth = 2.2; c.stroke();
+  c.strokeStyle = TS("#f6c453"); c.lineWidth = 2.2; c.stroke();
   // rectangle border
   c.strokeStyle = TC("--canvas-line", "#8ea3cc"); c.lineWidth = 1.5;
   c.strokeRect(g.padL, g.padT, g.pw, g.ph);
@@ -489,7 +490,7 @@ function intDrawAxes(c) {
   c.textAlign = "right"; c.textBaseline = "middle";
   c.fillText("0", g.padL - 5, g.padT + g.ph);
   c.fillText(M.toFixed(2), g.padL - 5, g.padT + 2);
-  c.fillStyle = "#f6c453"; c.textAlign = "left"; c.textBaseline = "top";
+  c.fillStyle = TS("#f6c453"); c.textAlign = "left"; c.textBaseline = "top";
   c.fillText("y = " + F.label, g.padL + 8, g.padT + 6);
 }
 function intDotSize() {
@@ -500,7 +501,7 @@ function intDotSize() {
 function intDot(c, x, y, hit) {
   const [px, py] = intToPx(x, y);
   const r = intDotSize();
-  c.fillStyle = hit ? "#34d399" : "#f87171";
+  c.fillStyle = hit ? TS("#34d399") : TS("#f87171");
   if (r <= 1.1) c.fillRect(px - r, py - r, 2 * r, 2 * r);
   else { c.beginPath(); c.arc(px, py, r, 0, Math.PI * 2); c.fill(); }
 }

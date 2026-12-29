@@ -20,7 +20,7 @@
 </div></header>
 
 <main class="wrap">
-  <p class="crumbs"><a href="../">← All simulators</a></p>
+  <p class="crumbs" aria-label="Breadcrumb"><a href="../">Computational Science Laboratory</a> › <a href="../complex-systems/">C.02 Complex Systems</a> › <span aria-current="page">Ising Model</span></p>
   <div class="hero">
     <h1>Ising Model</h1>
     <p class="muted">A lattice of tiny magnets and the phase transition between order and disorder.</p>
@@ -87,7 +87,7 @@
 
   <section class="block" id="simulation">
     <h2><span class="num">5</span>Interactive simulation</h2>
-    <div class="opts" style="margin-bottom:12px">
+    <div class="opts spaced">
       <div class="opt"><label for="is-size">Lattice size</label>
         <select id="is-size"><option value="32">32 × 32</option><option value="64" selected>64 × 64</option><option value="96">96 × 96</option></select></div>
       <div class="opt"><label for="is-init">Initial state</label>
@@ -108,11 +108,11 @@
     </div>
     <div class="sim-grid2">
       <div class="canvas-box">
-        <div class="cap"><span>Magnetization vs sweeps</span><span class="legend"><span><i style="background:#f59e0b"></i>m</span><span><i style="background:#34d399"></i>exact ±m₀</span></span></div>
+        <div class="cap"><span>Magnetization vs sweeps</span><span class="legend"><span><i style="background:var(--plot-amber)"></i>m</span><span><i style="background:var(--plot-green)"></i>exact ±m₀</span></span></div>
         <canvas id="is-magplot" width="420" height="200" aria-label="Magnetization versus sweeps"></canvas>
       </div>
       <div class="canvas-box">
-        <div class="cap"><span>Energy per spin vs sweeps</span><span class="legend"><span><i style="background:#60a5fa"></i>e</span></span></div>
+        <div class="cap"><span>Energy per spin vs sweeps</span><span class="legend"><span><i style="background:var(--plot-blue)"></i>e</span></span></div>
         <canvas id="is-enplot" width="420" height="200" aria-label="Energy per spin versus sweeps"></canvas>
       </div>
     </div>
@@ -126,7 +126,7 @@
         <div class="opt"><label for="is-h">Field h <output id="is-h-out">0.00</output></label><input type="range" id="is-h" min="-100" max="100" value="0"></div>
         <div class="opt"><label for="is-speed">Speed <output id="is-speed-out">1.0×</output></label><input type="range" id="is-speed" min="0" max="100" value="50"></div>
         <div class="opt"><label for="is-seed">Random seed (optional, blank = default)</label>
-          <div class="row2"><input type="text" id="is-seed" placeholder="e.g. 42" autocomplete="off"><button class="btn" id="is-apply-seed" style="min-height:46px">Apply seed</button></div></div>
+          <div class="row2"><input type="text" id="is-seed" placeholder="e.g. 42" autocomplete="off"><button class="btn" id="is-apply-seed">Apply seed</button></div></div>
         <div class="opt"><label>Status</label><div class="status" id="is-status">Running…</div></div>
       </div>
     </div>
@@ -135,7 +135,7 @@
 </main>
 
 <footer class="site"><div class="wrap"><nav>
-  <a href="../">← All simulators</a>
+  <a href="../">← Computational Science Laboratory</a>
   <a href="https://github.com/Jalam1001">GitHub: Jalam1001</a>
   <a href="https://jalam1001.github.io/bio">About Javed Alam</a>
 </nav></div></footer>

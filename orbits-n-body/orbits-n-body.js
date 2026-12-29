@@ -1,6 +1,7 @@
 /* Gravitational N-body problem, velocity Verlet, G = 1. */
 (function () {
 "use strict";
+const TS = (c) => (window.CSLTheme && CSLTheme.series) ? CSLTheme.series(c) : c;
 const P = window.PAMS, $ = P.$;
 const canvas = $("ob-canvas");
 const G = 1, EPS2 = 1e-6;
@@ -160,7 +161,7 @@ function draw() {
     for (const p of S.b) {
       const tr = p.trail, m = tr.length / 2;
       if (m < 2) continue;
-      ctx.strokeStyle = p.color; ctx.lineWidth = 1.4;
+      ctx.strokeStyle = TS(p.color); ctx.lineWidth = 1.4;
       for (let k = 1; k < m; k++) {
         ctx.globalAlpha = 0.15 + 0.7 * (k / m);
         const [x0, y0] = toScreen(tr[2 * k - 2], tr[2 * k - 1]);
@@ -173,7 +174,7 @@ function draw() {
   // bodies
   for (const p of S.b) {
     const [x, y] = toScreen(p.x, p.y);
-    ctx.fillStyle = p.color;
+    ctx.fillStyle = TS(p.color);
     ctx.beginPath(); ctx.arc(x, y, p.r, 0, Math.PI * 2); ctx.fill();
   }
   // drag preview

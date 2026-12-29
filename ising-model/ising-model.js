@@ -1,6 +1,7 @@
 /* 2D Ising model, Metropolis Monte Carlo, J = kB = 1, periodic boundaries. */
 (function () {
 "use strict";
+const TS = (c) => (window.CSLTheme && CSLTheme.series) ? CSLTheme.series(c) : c;
 const P = window.PAMS, $ = P.$;
 const TC = 2 / Math.log(1 + Math.SQRT2);
 const canvas = $("is-canvas"), magC = $("is-magplot"), enC = $("is-enplot");
@@ -105,16 +106,16 @@ function plotSeries(c, key, ymin, ymax, color, extra) {
   ctx.stroke();
 }
 function drawPlots() {
-  plotSeries(magC, "m", -1.05, 1.05, "#f59e0b", (ctx, ax, n0, n1) => {
+  plotSeries(magC, "m", -1.05, 1.05, TS("#f59e0b"), (ctx, ax, n0, n1) => {
     const m0 = exactM(S.T);
     if (m0 > 0 && Math.abs(S.h) < 1e-9) {
-      ctx.strokeStyle = "#34d399"; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.2;
+      ctx.strokeStyle = TS("#34d399"); ctx.setLineDash([5, 4]); ctx.lineWidth = 1.2;
       for (const sg of [1, -1]) { ctx.beginPath(); ctx.moveTo(ax.X(n0), ax.Y(sg * m0)); ctx.lineTo(ax.X(n1), ax.Y(sg * m0)); ctx.stroke(); }
       ctx.setLineDash([]);
     }
     ctx.strokeStyle = P.color("--canvas-zero", "rgba(255,255,255,0.25)"); ctx.beginPath(); ctx.moveTo(ax.X(n0), ax.Y(0)); ctx.lineTo(ax.X(n1), ax.Y(0)); ctx.stroke();
   });
-  plotSeries(enC, "e", -2.1, 0.3, "#60a5fa", (ctx, ax, n0, n1) => {
+  plotSeries(enC, "e", -2.1, 0.3, TS("#60a5fa"), (ctx, ax, n0, n1) => {
     ctx.strokeStyle = "rgba(52,211,153,0.7)"; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.moveTo(ax.X(n0), ax.Y(-Math.SQRT2)); ctx.lineTo(ax.X(n1), ax.Y(-Math.SQRT2)); ctx.stroke();
     ctx.setLineDash([]);

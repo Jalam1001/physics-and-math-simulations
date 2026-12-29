@@ -1,6 +1,7 @@
 /* Vibrating string and Euler–Bernoulli beam: modal superposition, free and forced vibration. */
 (function () {
 "use strict";
+const TS = (c) => (window.CSLTheme && CSLTheme.series) ? CSLTheme.series(c) : c;
 const P = window.PAMS, $ = P.$;
 const canvas = $("vb-canvas"), curve = $("vb-curve");
 const NM = 5, NP = 240;
@@ -146,7 +147,7 @@ function draw() {
     ctx.stroke();
   }
   // current shape
-  ctx.strokeStyle = "#4fd1c5"; ctx.lineWidth = S.system === "string" ? 2.5 : 5; ctx.lineJoin = "round";
+  ctx.strokeStyle = TS("#4fd1c5"); ctx.lineWidth = S.system === "string" ? 2.5 : 5; ctx.lineJoin = "round";
   ctx.beginPath();
   for (let i = 0; i <= NP; i++) { const x = i / NP; const px = X(x), py = Y(displacement(x, S.t)); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
   ctx.stroke();
@@ -155,8 +156,8 @@ function draw() {
   if (S.exc === "forced") {
     const xd = S.system === "cant" ? Math.max(S.pos, 0.05) : S.pos;
     const px = X(xd), py = Y(displacement(xd, S.t));
-    ctx.fillStyle = "#f6c453"; ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = "#f6c453"; ctx.lineWidth = 2;
+    ctx.fillStyle = TS("#f6c453"); ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = TS("#f6c453"); ctx.lineWidth = 2;
     const dir = Math.cos(2 * Math.PI * S.fd * S.t) >= 0 ? -1 : 1;
     ctx.beginPath(); ctx.moveTo(px, py + dir * 26); ctx.lineTo(px, py + dir * 10); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(px, py + dir * 8); ctx.lineTo(px - 4, py + dir * 15); ctx.lineTo(px + 4, py + dir * 15); ctx.closePath(); ctx.fill();
@@ -187,14 +188,14 @@ function drawCurve() {
   ymax = sorted[Math.floor(sorted.length * 0.995)] * 1.15;
   const A = P.axes(ctx, S.CW, S.CH, { x0: 0, x1: fm, y0: 0, y1: ymax, xlabel: "driving frequency f / f₁", ylabel: "amplitude" });
   ctx.save(); ctx.beginPath(); ctx.rect(A.m.l, A.m.t, A.pw, A.ph); ctx.clip();
-  ctx.strokeStyle = "#f6c453"; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.2;
+  ctx.strokeStyle = TS("#f6c453"); ctx.setLineDash([5, 4]); ctx.lineWidth = 1.2;
   for (let n = 0; n < NM; n++) { const x = A.X(S.freq[n]); ctx.beginPath(); ctx.moveTo(x, A.m.t); ctx.lineTo(x, A.m.t + A.ph); ctx.stroke(); }
   ctx.setLineDash([]);
-  ctx.strokeStyle = "#4fd1c5"; ctx.lineWidth = 2; ctx.beginPath();
+  ctx.strokeStyle = TS("#4fd1c5"); ctx.lineWidth = 2; ctx.beginPath();
   vals.forEach((v, i) => { const x = A.X(v[0]), y = A.Y(Math.min(v[1], ymax)); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
   ctx.stroke();
   const a = respAmp(S.fd);
-  ctx.fillStyle = "#f87171"; ctx.beginPath(); ctx.arc(A.X(S.fd), A.Y(Math.min(a, ymax)), 5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = TS("#f87171"); ctx.beginPath(); ctx.arc(A.X(S.fd), A.Y(Math.min(a, ymax)), 5, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 }
 

@@ -20,7 +20,7 @@
 </div></header>
 
 <main class="wrap">
-  <p class="crumbs"><a href="../">← All simulators</a></p>
+  <p class="crumbs" aria-label="Breadcrumb"><a href="../">Computational Science Laboratory</a> › <a href="../physics-mathematics/">C.01 Physics and Mathematics</a> › <span aria-current="page">Wave Interference</span></p>
   <div class="hero">
     <h1>Wave Interference</h1>
     <p class="muted">Ripple tanks, interference and diffraction.</p>
@@ -28,8 +28,9 @@
   <ul class="toc">
     <li><a href="#description">1 · Description</a></li>
     <li><a href="#theory">2 · Theory</a></li>
-    <li><a href="#what">3 · What it does</a></li>
-    <li><a href="#simulation">4 · Interactive simulation</a></li>
+    <li><a href="#solutions">3 · Solutions</a></li>
+    <li><a href="#what">4 · What it does</a></li>
+    <li><a href="#simulation">5 · Interactive simulation</a></li>
   </ul>
 
   <section class="block" id="description">
@@ -47,6 +48,10 @@
     <div class="math-scroll">\[ \text{constructive: } \Delta = m\lambda, \qquad \text{destructive: } \Delta = \left(m + \tfrac12\right)\lambda, \qquad m = 0, \pm 1, \pm 2, \dots \]</div>
     <p>The curves of constant path difference are hyperbolas with the sources as foci.</p>
 
+  </section>
+
+  <section class="block" id="solutions">
+    <h2><span class="num">3</span>Solutions</h2>
     <h3>Double slit</h3>
     <p>Two narrow slits separated by \(d\), observed on a distant screen at angle \(\theta\), give the intensity</p>
     <div class="math-scroll">\[ I(\theta) = I_0 \cos^2\!\left(\frac{\pi d \sin\theta}{\lambda}\right) \cdot \operatorname{sinc}^2\!\left(\frac{\pi a \sin\theta}{\lambda}\right), \qquad \operatorname{sinc} x = \frac{\sin x}{x}, \]</div>
@@ -60,7 +65,7 @@
   </section>
 
   <section class="block" id="what">
-    <h2><span class="num">3</span>What it does</h2>
+    <h2><span class="num">4</span>What it does</h2>
     <ul class="clean">
       <li><strong>Ripple tank</strong>: two point sources. Drag either source to move it. Sliders set the wavelength, the phase difference between the sources, and the relative amplitude of the second source.</li>
       <li><strong>Double slit</strong>: plane waves arrive at a barrier with two slits. The wavelength, slit separation and slit width can be changed. The intensity on the screen at the right is plotted against the theoretical formula.</li>
@@ -71,7 +76,7 @@
   </section>
 
   <section class="block" id="simulation">
-    <h2><span class="num">4</span>Interactive simulation</h2>
+    <h2><span class="num">5</span>Interactive simulation</h2>
     <div class="tabs" role="tablist" aria-label="Mode">
       <button class="tab" role="tab" id="wi-tab-tank" aria-selected="true">Ripple tank</button>
       <button class="tab" role="tab" id="wi-tab-double" aria-selected="false">Double slit</button>
@@ -84,7 +89,7 @@
         <p class="hint" id="wi-hint">Drag a source to move it.</p>
       </div>
       <div class="canvas-box" id="wi-screen-box" hidden>
-        <div class="cap"><span>Intensity on the screen</span><span class="legend"><span><i class="ln" style="background:#4fd1c5"></i>simulated</span><span><i class="ln" style="background:#f6c453"></i>theory</span></span></div>
+        <div class="cap"><span>Intensity on the screen</span><span class="legend"><span><i class="ln" style="background:var(--plot-teal)"></i>simulated</span><span><i class="ln" style="background:var(--plot-gold)"></i>theory</span></span></div>
         <canvas id="wi-screen" width="420" height="300" aria-label="Intensity on the screen"></canvas>
       </div>
     </div>
@@ -114,7 +119,7 @@
 </main>
 
 <footer class="site"><div class="wrap"><nav>
-  <a href="../">← All simulators</a>
+  <a href="../">← Computational Science Laboratory</a>
   <a href="https://github.com/Jalam1001">GitHub: Jalam1001</a>
   <a href="https://jalam1001.github.io/bio">About Javed Alam</a>
 </nav></div></footer>

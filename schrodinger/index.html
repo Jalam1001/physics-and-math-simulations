@@ -6,7 +6,7 @@
 <title>Schrödinger Equation Simulation · Computational Science Laboratory</title>
 <meta name="description" content="Interactive simulation of the one-dimensional time-dependent Schrödinger equation: wave packets, infinite well, harmonic oscillator, tunneling through a barrier, steps and double wells.">
 <meta name="theme-color" content="#0b1020">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234fd1c5'/><text x='32' y='46' font-size='40' text-anchor='middle' font-family='serif' fill='%2306101f'>ψ</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234fd1c5'/><text x='32' y='45' font-size='40' text-anchor='middle' font-family='serif' fill='%2306101f'>π</text></svg>">
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/sim.css">
@@ -21,7 +21,7 @@
 </div></header>
 
 <main class="wrap">
-  <p class="crumbs"><a href="../">← All simulators</a></p>
+  <p class="crumbs" aria-label="Breadcrumb"><a href="../">Computational Science Laboratory</a> › <a href="../physics-mathematics/">C.01 Physics and Mathematics</a> › <span aria-current="page">Schrödinger Equation Simulation</span></p>
   <div class="hero">
     <h1>Schrödinger Equation Simulation</h1>
     <p class="muted">Quantum wave packets moving in one dimension, solved numerically in real time.</p>
@@ -31,7 +31,7 @@
     <li><a href="#theory">2 · Theory</a></li>
     <li><a href="#solutions">3 · Solutions</a></li>
     <li><a href="#what">4 · What it does</a></li>
-    <li><a href="#simulation">5 · Simulation</a></li>
+    <li><a href="#simulation">5 · Interactive simulation</a></li>
   </ul>
 
   <!-- 1 -->
@@ -129,7 +129,7 @@
   <section class="block" id="simulation">
     <h2><span class="num">5</span>Interactive simulation</h2>
 
-    <div class="opts" style="margin-bottom:12px">
+    <div class="opts spaced">
       <div class="opt">
         <label for="sq-mode">Potential</label>
         <select id="sq-mode">
@@ -156,19 +156,19 @@
         <div class="cap"><span id="sq-plot-title">Wave function and potential</span>
           <span class="legend" id="sq-legend"></span></div>
         <canvas id="sq-canvas" width="640" height="380" aria-label="Plot of the probability density and the potential"></canvas>
-        <div class="sq-toggles" role="group" aria-label="Display options">
+        <div class="toggles" role="group" aria-label="Display options">
           <label><input type="checkbox" id="sq-show-re"> Re ψ</label>
           <label><input type="checkbox" id="sq-show-im"> Im ψ</label>
           <label><input type="checkbox" id="sq-show-phase" checked> Phase colours</label>
         </div>
       </div>
       <div class="canvas-box" id="sq-levels-box" hidden>
-        <div class="cap"><span>Energy levels</span><span class="legend"><span><i class="ln" style="background:#f6c453"></i>⟨E⟩</span></span></div>
+        <div class="cap"><span>Energy levels</span><span class="legend"><span><i class="ln" style="background:var(--plot-gold)"></i>⟨E⟩</span></span></div>
         <canvas id="sq-levels" width="220" height="380" aria-label="Energy level diagram"></canvas>
       </div>
     </div>
 
-    <div class="readouts sq-readouts" aria-live="off">
+    <div class="readouts r6" aria-live="off">
       <div class="readout"><div class="k">Time t</div><div class="v" id="sq-time">0.00</div></div>
       <div class="readout"><div class="k">Norm</div><div class="v" id="sq-norm">1.0000</div></div>
       <div class="readout"><div class="k">⟨x⟩</div><div class="v" id="sq-x">–</div></div>
@@ -179,7 +179,7 @@
     <div class="ci" id="sq-extra"></div>
 
     <div class="controls">
-      <div class="btnrow sq-btnrow">
+      <div class="btnrow two">
         <button class="btn primary" id="sq-play">▶ Play</button>
         <button class="btn" id="sq-reset">↺ Reset</button>
       </div>
@@ -217,7 +217,7 @@
 </main>
 
 <footer class="site"><div class="wrap"><nav>
-  <a href="../">← All simulators</a>
+  <a href="../">← Computational Science Laboratory</a>
   <a href="https://github.com/Jalam1001">GitHub: Jalam1001</a>
   <a href="https://jalam1001.github.io/bio">About Javed Alam</a>
 </nav></div></footer>

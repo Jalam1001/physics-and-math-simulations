@@ -23,7 +23,7 @@
 </div></header>
 
 <main class="wrap">
-  <p class="crumbs"><a href="../">← All simulators</a></p>
+  <p class="crumbs" aria-label="Breadcrumb"><a href="../">Computational Science Laboratory</a> › <a href="../physics-mathematics/">C.01 Physics and Mathematics</a> › <span aria-current="page">Monte Carlo Simulation</span></p>
   <div class="hero">
     <h1>Monte Carlo Simulation</h1>
     <p class="muted">Estimating π, and integrals, by random sampling.</p>
@@ -32,7 +32,7 @@
     <li><a href="#description">1 · Description</a></li>
     <li><a href="#theory">2 · Theory</a></li>
     <li><a href="#what">3 · What it does</a></li>
-    <li><a href="#simulation">4 · Simulation</a></li>
+    <li><a href="#simulation">4 · Interactive simulation</a></li>
   </ul>
 
   <!-- 1 -->
@@ -48,7 +48,7 @@
     <h2><span class="num">2</span>Theory</h2>
 
     <h3>Geometry of the π experiment</h3>
-    <p>Consider the unit square \([0,1]\times[0,1]\), which has area 1, and the quarter circle of radius 1 centered at the origin, which has area \(\pi/4\). A point \((X,Y)\) chosen uniformly at random in the square lies inside the quarter circle when</p>
+    <p>Consider the unit square \([0,1]\times[0,1]\), which has area 1, and the quarter circle of radius 1 centred at the origin, which has area \(\pi/4\). A point \((X,Y)\) chosen uniformly at random in the square lies inside the quarter circle when</p>
     <div class="math-scroll">\[ X^2 + Y^2 \le 1. \]</div>
     <p>The probability of this event equals the ratio of the areas:</p>
     <div class="math-scroll">\[ p = P\!\left(X^2+Y^2 \le 1\right) = \frac{\pi/4}{1} = \frac{\pi}{4}. \]</div>
@@ -98,7 +98,7 @@
 
   <!-- 4 -->
   <section class="block" id="simulation">
-    <h2><span class="num">4</span>Interactive animated simulation</h2>
+    <h2><span class="num">4</span>Interactive simulation</h2>
 
     <div class="tabs" role="tablist" aria-label="Simulation mode">
       <button class="tab" role="tab" id="tab-pi" aria-selected="true" aria-controls="panel-pi">Estimate π</button>
@@ -115,7 +115,7 @@
         </div>
         <div class="canvas-box">
           <div class="cap"><span>Convergence of the estimate vs N</span>
-            <span class="legend"><span><i class="ln" style="background:#4fd1c5"></i>estimate</span><span><i class="ln" style="background:#f6c453"></i>π</span><span><i style="background:rgba(246,196,83,.35);border-radius:2px"></i>±2σ band</span></span></div>
+            <span class="legend"><span><i class="ln" style="background:var(--plot-teal)"></i>estimate</span><span><i class="ln" style="background:var(--plot-gold)"></i>π</span><span><i style="background:rgba(246,196,83,.35);border-radius:2px"></i>±2σ band</span></span></div>
           <canvas id="pi-plot" width="420" height="360" aria-label="Convergence plot"></canvas>
         </div>
       </div>
@@ -154,7 +154,7 @@
             <label for="pi-seed">Random seed (optional, blank = random)</label>
             <div class="row2">
               <input type="text" id="pi-seed" inputmode="numeric" placeholder="e.g. 42" autocomplete="off">
-              <button class="btn" id="pi-apply-seed" style="min-height:46px">Apply seed</button>
+              <button class="btn" id="pi-apply-seed">Apply seed</button>
             </div>
           </div>
           <div class="opt">
@@ -167,7 +167,7 @@
 
     <!-- INTEGRATION MODE -->
     <div id="panel-int" role="tabpanel" aria-labelledby="tab-int" hidden>
-      <div class="opts" style="margin-bottom:12px">
+      <div class="opts spaced">
         <div class="opt">
           <label for="int-fn">Function f(x)</label>
           <select id="int-fn">
@@ -196,7 +196,7 @@
         </div>
         <div class="canvas-box">
           <div class="cap"><span>Convergence of the integral estimate vs N</span>
-            <span class="legend"><span><i class="ln" style="background:#4fd1c5"></i>estimate</span><span><i class="ln" style="background:#f6c453"></i>exact</span><span><i style="background:rgba(246,196,83,.35);border-radius:2px"></i>±2σ band</span></span></div>
+            <span class="legend"><span><i class="ln" style="background:var(--plot-teal)"></i>estimate</span><span><i class="ln" style="background:var(--plot-gold)"></i>exact</span><span><i style="background:rgba(246,196,83,.35);border-radius:2px"></i>±2σ band</span></span></div>
           <canvas id="int-plot" width="420" height="320" aria-label="Convergence plot"></canvas>
         </div>
       </div>
@@ -236,7 +236,7 @@
             <label for="int-seed">Random seed (optional)</label>
             <div class="row2">
               <input type="text" id="int-seed" inputmode="numeric" placeholder="e.g. 42" autocomplete="off">
-              <button class="btn" id="int-apply-seed" style="min-height:46px">Apply seed</button>
+              <button class="btn" id="int-apply-seed">Apply seed</button>
             </div>
           </div>
           <div class="opt">
@@ -251,7 +251,7 @@
 </main>
 
 <footer class="site"><div class="wrap"><nav>
-  <a href="../">← All simulators</a>
+  <a href="../">← Computational Science Laboratory</a>
   <a href="https://github.com/Jalam1001">GitHub: Jalam1001</a>
   <a href="https://jalam1001.github.io/bio">About Javed Alam</a>
 </nav></div></footer>

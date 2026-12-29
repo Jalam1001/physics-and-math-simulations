@@ -20,7 +20,7 @@
 </div></header>
 
 <main class="wrap">
-  <p class="crumbs"><a href="../">← All simulators</a></p>
+  <p class="crumbs" aria-label="Breadcrumb"><a href="../">Computational Science Laboratory</a> › <a href="../physics-mathematics/">C.01 Physics and Mathematics</a> › <span aria-current="page">Orbits and the N-Body Problem</span></p>
   <div class="hero">
     <h1>Orbits and the N-Body Problem</h1>
     <p class="muted">Gravity, Kepler's laws, and the motion of several bodies.</p>
@@ -93,12 +93,12 @@
 
   <section class="block" id="simulation">
     <h2><span class="num">5</span>Interactive simulation</h2>
-    <div class="opts" style="margin-bottom:12px">
+    <div class="opts spaced">
       <div class="opt"><label for="ob-preset">Preset</label>
         <select id="ob-preset"><option value="ellipse">Two-body ellipse</option><option value="eight">Figure-eight three-body</option><option value="sem">Sun–Earth–Moon</option><option value="sling">Gravity slingshot</option></select></div>
     </div>
     <div class="canvas-box">
-      <div class="cap"><span>Orbits</span><span class="legend"><span><i style="background:#fbbf24"></i>star / heavy</span><span><i style="background:#60a5fa"></i>planet</span><span><i style="background:#a78bfa"></i>equal areas</span></span></div>
+      <div class="cap"><span>Orbits</span><span class="legend"><span><i style="background:var(--plot-yellow)"></i>star / heavy</span><span><i style="background:var(--plot-blue)"></i>planet</span><span><i style="background:var(--plot-purple)"></i>equal areas</span></span></div>
       <canvas id="ob-canvas" class="touch-none" width="420" height="420" aria-label="Gravitational orbits; tap to add a body, drag to set its velocity"></canvas>
       <p class="hint">Tap to add a body, or drag from the tap point to set its launch velocity.</p>
     </div>
@@ -130,7 +130,7 @@
 </main>
 
 <footer class="site"><div class="wrap"><nav>
-  <a href="../">← All simulators</a>
+  <a href="../">← Computational Science Laboratory</a>
   <a href="https://github.com/Jalam1001">GitHub: Jalam1001</a>
   <a href="https://jalam1001.github.io/bio">About Javed Alam</a>
 </nav></div></footer>

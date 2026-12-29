@@ -6,7 +6,7 @@
 <title>Markov Chain Simulation · Computational Science Laboratory</title>
 <meta name="description" content="Interactive Markov chain simulation: animated state diagram, editable transition matrix, stationary distribution and convergence.">
 <meta name="theme-color" content="#0b1020">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234fd1c5'/><circle cx='20' cy='40' r='9' fill='%2306101f'/><circle cx='44' cy='22' r='9' fill='%2306101f'/><path d='M27 35 L38 27' stroke='%2306101f' stroke-width='4'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234fd1c5'/><text x='32' y='45' font-size='40' text-anchor='middle' font-family='serif' fill='%2306101f'>π</text></svg>">
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/sim.css">
@@ -21,7 +21,7 @@
 </div></header>
 
 <main class="wrap">
-  <p class="crumbs"><a href="../">← All simulators</a></p>
+  <p class="crumbs" aria-label="Breadcrumb"><a href="../">Computational Science Laboratory</a> › <a href="../physics-mathematics/">C.01 Physics and Mathematics</a> › <span aria-current="page">Markov Chain Simulation</span></p>
   <div class="hero">
     <h1>Markov Chain Simulation</h1>
     <p class="muted">Random walks between states, and the long-run balance they settle into.</p>
@@ -30,7 +30,7 @@
     <li><a href="#description">1 · Description</a></li>
     <li><a href="#theory">2 · Theory</a></li>
     <li><a href="#what">3 · What it does</a></li>
-    <li><a href="#simulation">4 · Simulation</a></li>
+    <li><a href="#simulation">4 · Interactive simulation</a></li>
   </ul>
 
   <!-- 1 -->
@@ -105,9 +105,9 @@
 
   <!-- 4 -->
   <section class="block" id="simulation">
-    <h2><span class="num">4</span>Interactive animated simulation</h2>
+    <h2><span class="num">4</span>Interactive simulation</h2>
 
-    <div class="opts" style="margin-bottom:12px">
+    <div class="opts spaced">
       <div class="opt">
         <label for="mk-preset">Preset</label>
         <select id="mk-preset">
@@ -126,14 +126,14 @@
     <div class="sim-layout mk-layout">
       <div class="canvas-box">
         <div class="cap"><span>State diagram</span>
-          <span class="legend"><span><i class="ln" style="background:#f6c453"></i>transition taken</span><span><i style="background:#4fd1c5"></i>current state</span></span></div>
+          <span class="legend"><span><i class="ln" style="background:var(--plot-gold)"></i>transition taken</span><span><i style="background:var(--plot-teal)"></i>current state</span></span></div>
         <canvas id="mk-diagram" width="420" height="360" aria-label="State diagram with a token moving between states"></canvas>
         <div class="cap" style="padding-top:6px"><span>Tap a state to make it the start state.</span></div>
       </div>
       <div class="mk-charts">
         <div class="canvas-box">
           <div class="cap"><span id="mk-bar-title">Visit fractions vs stationary distribution</span>
-            <span class="legend"><span><i style="background:#4fd1c5"></i><span id="mk-leg-emp">simulated</span></span><span><i style="background:#f6c453"></i><span id="mk-leg-exact">stationary π</span></span></span></div>
+            <span class="legend"><span><i style="background:var(--plot-teal)"></i><span id="mk-leg-emp">simulated</span></span><span><i style="background:var(--plot-gold)"></i><span id="mk-leg-exact">stationary π</span></span></span></div>
           <canvas id="mk-bars" width="420" height="230" aria-label="Bar chart of visit fractions compared with the stationary distribution"></canvas>
         </div>
         <div class="canvas-box">
@@ -177,7 +177,7 @@
           <label for="mk-seed">Random seed (optional, blank = random)</label>
           <div class="row2">
             <input type="text" id="mk-seed" placeholder="e.g. 42" autocomplete="off">
-            <button class="btn" id="mk-apply-seed" style="min-height:46px">Apply seed</button>
+            <button class="btn" id="mk-apply-seed">Apply seed</button>
           </div>
         </div>
         <div class="opt">
@@ -204,7 +204,7 @@
 </main>
 
 <footer class="site"><div class="wrap"><nav>
-  <a href="../">← All simulators</a>
+  <a href="../">← Computational Science Laboratory</a>
   <a href="https://github.com/Jalam1001">GitHub: Jalam1001</a>
   <a href="https://jalam1001.github.io/bio">About Javed Alam</a>
 </nav></div></footer>

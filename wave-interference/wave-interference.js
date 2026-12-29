@@ -1,6 +1,7 @@
 /* Wave interference: ripple tank (analytic superposition) and slit diffraction (Huygens summation). */
 (function () {
 "use strict";
+const TS = (c) => (window.CSLTheme && CSLTheme.series) ? CSLTheme.series(c) : c;
 const P = window.PAMS, $ = P.$;
 const canvas = $("wi-canvas"), screen = $("wi-screen");
 
@@ -199,8 +200,8 @@ function drawScreen() {
     for (let i = 0; i <= N; i++) { const x = A.X(arr[i] / mx), y = A.Y(ys[i]); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
     ctx.stroke();
   };
-  line(th, tmax, "#f6c453");
-  line(sim, smax, "#4fd1c5");
+  line(th, tmax, TS("#f6c453"));
+  line(sim, smax, TS("#4fd1c5"));
 }
 
 /* ---------- UI ---------- */
