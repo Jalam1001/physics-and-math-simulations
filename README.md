@@ -1,118 +1,215 @@
-# Physics and Math Simulations
+# Computational Science Laboratory
 
-Interactive physics and mathematics simulations by Javed Alam, published with GitHub Pages.
+Interactive computational experiments by Javed Alam, published with GitHub Pages.
 
 **Live site:** https://jalam1001.github.io/physics-and-math-simulations/
 
-The site is plain HTML, CSS and JavaScript. There is no build step. It is designed mobile-first, so it works well on a phone as well as on a computer.
+> Explore mathematics, physics, complexity, information and intelligence through interactive computational experiments.
 
-## Simulators
+The site is plain HTML, CSS and JavaScript. There is no build step, framework or backend. It is designed mobile-first, so it works well on a phone or tablet as well as on a computer, in light and dark mode.
 
-The hub page groups the cards by topic.
+The repository keeps its original name, `physics-and-math-simulations`, and every original simulation URL still works.
 
-| Simulator | Page | Topic | Description |
+## Categories
+
+The landing page shows five category cards and, below them, an **All simulations** browser with a text search and filter chips for category and concept. A concept can be linked directly, for example [`?concept=chaos#all-simulations`](https://jalam1001.github.io/physics-and-math-simulations/?concept=chaos#all-simulations).
+
+| Code | Category | Page | Status | Description |
+|---|---|---|---|---|
+| C.01 | Physics and Mathematics | [physics-mathematics/](physics-mathematics/) | Active (9 simulations) | Classical and quantum mechanics, waves, heat and the mathematical methods used to model them, explored through interactive computational experiments. |
+| C.02 | Complex Systems | [complex-systems/](complex-systems/) | Active (1 simulation, 12 planned) | How simple rules and interactions produce collective behaviour: emergence, chaos, criticality and stochastic dynamics. |
+| C.03 | Game Theory | [game-theory/](game-theory/) | Planned | Strategic interaction, cooperation, competition and equilibrium, studied with computational models. |
+| C.04 | Information Theory | [information-theory/](information-theory/) | Planned | Entropy, coding, communication and the measurement of information. |
+| C.05 | Reinforcement Learning | [reinforcement-learning/](reinforcement-learning/) | Planned | Agents that learn to act by trial and error, reward and feedback. |
+
+Counts on the site are computed from `data/simulations.json`.
+
+## Simulations
+
+Each simulation has one primary category and may be cross-linked from other categories. There is one implementation of each simulation.
+
+### C.01 Physics and Mathematics
+
+| Simulation | Page | Also listed under | Description |
 |---|---|---|---|
-| Monte Carlo Simulation | [monte-carlo/](monte-carlo/) | Probability & Statistics | Estimate π by dropping random points into a unit square with an inscribed quarter circle. Includes a second mode for hit-or-miss Monte Carlo integration of a chosen function. |
-| Markov Chain Simulation | [markov-chain/](markov-chain/) | Probability & Statistics | Animated state diagram with a token hopping between states, presets (weather, two-state chain, gambler's ruin, PageRank-style web), an editable transition matrix, and charts comparing simulated visit fractions (or absorption probabilities) with the exact stationary distribution. |
-| Schrödinger Equation Simulation | [schrodinger/](schrodinger/) | Quantum | One-dimensional time-dependent Schrödinger equation solved with Crank–Nicolson: wave packets in six potentials (free particle, infinite well, harmonic oscillator, barrier/tunneling, step, double well), eigenstates and superpositions, phase-coloured probability density. |
-| Double Pendulum | [double-pendulum/](double-pendulum/) | Mechanics | Two linked pendulums that start almost identically, then diverge: deterministic chaos, with an energy check and a phase-space plot. |
-| Vibrating String and Beam | [vibrating-string-beam/](vibrating-string-beam/) | Waves | Standing waves and normal modes of a string and of simply supported and cantilever beams, with forced vibration, resonance curves and damping. |
-| Wave Interference | [wave-interference/](wave-interference/) | Waves | A 2D ripple tank with two draggable sources, plus double-slit and single-slit diffraction with the screen intensity compared with theory. |
-| Heat Diffusion | [heat-diffusion/](heat-diffusion/) | Thermal | Solve the 2D heat equation on a plate: paint hot and cold regions, choose insulated or fixed-temperature edges, and try hot-spot, two-plate and cooling-fin presets. |
-| Ising Model | [ising-model/](ising-model/) | Statistical | Two-dimensional Ising model simulated with Metropolis Monte Carlo: watch the order–disorder transition near Tc ≈ 2.269, with temperature and field sliders and live magnetization and energy plots. |
-| Orbits and the N-Body Problem | [orbits-n-body/](orbits-n-body/) | Astronomy | Gravitational N-body motion with velocity Verlet: Kepler ellipses with equal-area sectors, the figure-eight three-body orbit, Sun–Earth–Moon, and a gravity slingshot. |
-| Projectile Motion with Drag | [projectile-drag/](projectile-drag/) | Mechanics | Vacuum parabola compared with linear and quadratic air drag (RK4), with a range-versus-angle plot showing the optimum launch angle dropping below 45°. |
+| Monte Carlo Simulation | [monte-carlo/](monte-carlo/) | C.02 | Estimate π by dropping random points into a square with a quarter circle, and watch the estimate converge as the number of points grows. A second mode does hit-or-miss integration of a chosen function. |
+| Markov Chain Simulation | [markov-chain/](markov-chain/) | C.02, C.04, C.05 | Watch a token hop between states of a Markov chain, and see how visit fractions settle to the stationary distribution. Presets, an editable transition matrix. |
+| Schrödinger Equation Simulation | [schrodinger/](schrodinger/) | | Watch quantum wave packets move, spread, tunnel through barriers and slosh between states, by solving the Schrödinger equation numerically (Crank–Nicolson). |
+| Double Pendulum | [double-pendulum/](double-pendulum/) | C.02 | Two linked pendulums that start almost identically, then diverge: deterministic chaos, with an energy check and a phase-space plot. |
+| Vibrating String and Beam | [vibrating-string-beam/](vibrating-string-beam/) | | Standing waves and normal modes of a string and of simply supported and cantilever beams, with forced vibration, resonance curves and damping. |
+| Wave Interference | [wave-interference/](wave-interference/) | | A 2D ripple tank with two draggable sources, plus double-slit and single-slit diffraction with the screen intensity compared with theory. |
+| Heat Diffusion | [heat-diffusion/](heat-diffusion/) | C.02 | Solve the 2D heat equation on a plate: paint hot and cold regions, choose insulated or fixed-temperature edges, and try hot-spot, two-plate and cooling-fin presets. |
+| Orbits and the N-Body Problem | [orbits-n-body/](orbits-n-body/) | C.02 | Gravitational N-body motion with velocity Verlet: Kepler ellipses with equal-area sectors, the figure-eight three-body orbit, Sun–Earth–Moon, and a gravity slingshot. |
+| Projectile Motion with Drag | [projectile-drag/](projectile-drag/) | | Vacuum parabola compared with linear and quadratic air drag (RK4), with a range-versus-angle plot showing the optimum launch angle dropping below 45°. |
 
-## Conventions (keep the repo consistent)
+### C.02 Complex Systems
 
-- **Folders**: one folder per simulator, named in kebab-case, with the page at <name>/index.html, its script at <name>/<name>.js, and optionally <name>/<name>.css for page-specific styles.
-- **Shared assets** in assets/:
-  - style.css: the shared dark theme, layout, cards, buttons, sliders, readouts and footer.
-  - sim.css: shared simulator styles (toggle chips, multi-column layouts, the [hidden] fix, hub topic headings).
-  - sim.js: shared helpers in window.PAMS: fitCanvas (devicePixelRatio handling, capped at 2), axes, niceStep, fmt, createLoop (animation loop that pauses when the tab is hidden), onResize, and KaTeX auto-rendering on DOMContentLoaded.
-  - hub.js: the list of simulators and the hub card thumbnails.
-- **Header and footer**: every simulator page uses the same header (header.site with the brand link to ../) and the same footer with links to the hub (../), https://github.com/Jalam1001 and https://jalam1001.github.io/bio.
-- **Section order**: 1) Description, 2) Theory (KaTeX), 3) Solutions (only where analytic solutions exist), then What it does, and finally Interactive simulation. Sections are section.block with a numbered span.num.
-- **Controls**: button.btn (add primary for Play/Pause), range sliders and selects inside .opt boxes, .btnrow grids, .readouts for live values, .canvas-box around each canvas.
-- **Hub cards**: title, one-line blurb, and a topic. Topics: Mechanics, Waves, Thermal, Probability & Statistics, Statistical, Quantum, Astronomy.
-- **Math**: KaTeX from the jsDelivr CDN, with \[ ... \] for display math and \( ... \) for inline math.
-- **Script tags**: write closing script tags normally. Some tools escape them, which leaves the page blank, so check for escaped closing script tags before committing.
+| Simulation | Page | Also listed under | Description |
+|---|---|---|---|
+| Ising Model | [ising-model/](ising-model/) | C.01 | Two-dimensional Ising model simulated with Metropolis Monte Carlo: watch the order–disorder transition near Tc ≈ 2.269, with temperature and field sliders and live magnetization and energy plots. |
 
-## Adding a simulator: checklist
+Planned for the next project (not yet available): Game of Life, elementary cellular automata, Langton's ant, sandpile model, forest fire and percolation, Turing patterns, boids, Kuramoto model, Schelling segregation, SIR epidemics on networks, small-world and scale-free networks, logistic map.
 
-1. Create <name>/index.html (copy an existing simulator page such as schrodinger/index.html as a starting point) and <name>/<name>.js.
-2. Keep the shared head: ../assets/style.css, ../assets/sim.css, the KaTeX CSS, then the page CSS if any.
-3. Keep the shared header and footer markup unchanged.
-4. Write the sections in the standard order: Description, Theory, Solutions (if relevant), What it does, Interactive simulation. Update the table of contents links.
-5. Load ../assets/sim.js before <name>.js, and use PAMS.fitCanvas, PAMS.createLoop and the other helpers where convenient.
-6. Use large touch-friendly controls, and keep canvas work light enough for a low-cost Android phone (cap the devicePixelRatio at 2, avoid per-frame allocations).
-7. Add one entry to the SIMULATORS list in assets/hub.js:
+### C.03 Game Theory, C.04 Information Theory, C.05 Reinforcement Learning
 
-       { title: "Double Pendulum", href: "double-pendulum/", topic: "Mechanics",
-         description: "One-line blurb.", thumb: "double-pendulum" },
+Planned. These categories have their own pages, marked as planned, and will be filled after the Complex Systems collection.
 
-   Optionally add a thumbnail drawing for the new thumb name in the THUMBS table (or in thumbSVG) in the same file. Without one, a placeholder is shown. Add the page to the noscript list in index.html.
-8. Add the simulator to the table above.
-9. Test locally at a phone width (about 390 px) and check the browser console for errors.
-10. Check that no closing script tag is escaped (the page would be blank).
-11. Commit and push to main. GitHub Pages redeploys automatically within a minute or two.
+## Architecture
 
-## Monte Carlo page features
+~~~
+index.html                  Landing page: category cards and the All simulations browser
+physics-mathematics/        C.01 category page
+complex-systems/            C.02 category page
+game-theory/                C.03 category page (planned)
+information-theory/         C.04 category page (planned)
+reinforcement-learning/     C.05 category page (planned)
+monte-carlo/ … projectile-drag/   The 10 simulations, each <name>/index.html + <name>.js (+ optional <name>.css)
+data/
+  categories.json           The five categories
+  simulations.json          One entry per simulation
+  concepts.json             Concept tags of the knowledge graph
+assets/
+  style.css                 Theme variables (dark and light), layout, cards, controls, footer
+  sim.css                   Shared simulation styles, metadata UI, category pages, touch-target rules
+  landing.css               Landing page and category motifs
+  sim.js                    window.PAMS helpers: canvas DPR, axes, number formatting, animation loop, KaTeX
+  theme.js                  Light/dark mode, header toggle, CSLTheme.color and CSLTheme.series
+  meta.js                   Breadcrumbs, Experiment, References, Connections, category pages
+  landing.js                Landing page rendering, filters and search
+  motifs.js                 SVG motifs for the category cards
+tests/                      Regression harness, comparison, landing and navigation checks
+docs/                       Architecture, audits and the regression report
+LICENSE                     MIT
+.nojekyll                   Serve files as they are
+~~~
 
-- Animated canvas of random points in the unit square: green if inside the quarter circle, red if outside.
-- Controls: Start/Pause, Step +1, Step +100, Reset, a speed slider (points per animation frame), a maximum N (1,000 to 1,000,000), and an optional random seed that makes a run repeatable.
-- Live readouts: N, hits, π estimate, absolute error, standard error, and an approximate 95% confidence interval.
-- A convergence plot of the estimate against N on a logarithmic axis, with the true value of π and the ±2σ band.
-- Integration mode with an adjustable interval [a, b], a hit-or-miss animation, and the estimate compared with the exact value.
+Simulations stay at their original URLs (`/<simulation>/`). Category membership lives in metadata, so a simulation never moves when its category changes.
 
-## Markov chain page features
+### Shared assets
 
-- Animated state diagram with a token that hops from state to state; the current state and the transition just taken are highlighted.
-- Presets: Weather, a two-state chain, the gambler's ruin, and a PageRank-style web of four pages.
-- Editable transition matrix; rows that do not sum to 1 are flagged, and a "Normalize rows" button fixes them.
-- Bar chart of visit fractions against the stationary distribution (absorption probabilities for absorbing chains), and a line chart of the distribution over time.
+- **`PAMS` (`assets/sim.js`)**: `fitCanvas` (device pixel ratio capped at 2), `axes`, `niceStep`, `fmt`, `createLoop` (animation loop that pauses when the tab is hidden), `onResize`, `color` (theme-aware canvas colours) and KaTeX auto-rendering.
+- **`CSLTheme` (`assets/theme.js`)**: `color(name, fallback)` and `series(colour)`, which map plot series colours to theme variables.
+- **`meta.js`**: on a page with `<body data-sim="…">` it writes the breadcrumb *Computational Science Laboratory › Category › Simulation*, appends **Experiment**, **References** and **Connections**, and adds them to the table of contents. On a page with `<body data-category="…">` it renders the category page. If the JSON cannot load, the page still works.
+- **Math**: KaTeX 0.16.11 from jsDelivr with Subresource Integrity.
 
-## Schrödinger equation page features
+### Metadata schema
 
-- Crank–Nicolson solver in natural units (ħ = m = 1) on grids of 600 to 800 points.
-- Potentials: free particle, infinite square well, harmonic oscillator, rectangular barrier, potential step, and double well.
-- Gaussian wave packets, eigenstates and superpositions; readouts of time, norm, ⟨x⟩, ⟨E⟩, and transmitted and reflected probabilities.
+`data/categories.json` — array of categories:
+~~~json
+{"id": "C.02", "slug": "complex-systems", "title": "Complex Systems", "description": "…", "status": "active",
+ "comingNext": ["Game of Life", "…"], "comingNextNote": "Coming next: …"}
+~~~
+`status` is `"active"` or `"planned"`. `comingNext` and `comingNextNote` are optional; planned items are listed, never linked, and marked *Planned*.
 
-## File layout
+`data/concepts.json` — array of concept tags:
+~~~json
+{"id": "chaos", "label": "Chaos", "description": "Deterministic dynamics with sensitive dependence on initial conditions."}
+~~~
 
-    index.html              Hub page with simulator cards grouped by topic
-    assets/style.css        Shared styles (dark theme, mobile-first)
-    assets/sim.css          Shared simulator-page styles
-    assets/sim.js           Shared simulator helpers (canvas DPR, axes, loop, KaTeX init)
-    assets/hub.js           List of simulators and card thumbnails
-    monte-carlo/            Monte Carlo page
-    markov-chain/           Markov chain page
-    schrodinger/            Schrödinger equation page
-    double-pendulum/        Double Pendulum page
-    vibrating-string-beam/  Vibrating String and Beam page
-    wave-interference/      Wave Interference page
-    heat-diffusion/         Heat Diffusion page
-    ising-model/            Ising Model page
-    orbits-n-body/          Orbits and the N-Body Problem page
-    projectile-drag/        Projectile Motion with Drag page
-    .nojekyll               Tells GitHub Pages to serve the files as they are
+`data/simulations.json` — array of simulations:
+~~~json
+{
+  "id": "ising-model",
+  "title": "Ising Model",
+  "path": "ising-model/",
+  "primary": "C.02",
+  "crossLinks": ["C.01"],
+  "concepts": ["emergence", "criticality", "phase-transitions", "stochastic-processes"],
+  "summary": "One-line description used on cards and in the browser.",
+  "related": ["monte-carlo", "markov-chain", "heat-diffusion"],
+  "experiments": ["Guided investigation…"],
+  "references": [{"title": "Ising model", "url": "https://en.wikipedia.org/wiki/Ising_model", "source": "Wikipedia"}],
+  "thumb": "ising-model",
+  "status": "live"
+}
+~~~
+
+### Knowledge graph and concept tags
+
+The graph is the metadata itself: categories, simulations, concept tags and related simulations. Concept chips on simulation and category pages link to the landing-page browser filtered by that concept (`?concept=<id>#all-simulations`). Connections on each simulation lists its category, cross-listed categories, concept chips and related simulations (`related`, plus simulations that share a concept).
+
+Current concepts: Emergence, Nonlinearity, Chaos, Feedback, Entropy, Criticality, Stochastic processes, Numerical methods, Waves, Resonance, Diffusion, Quantum, Gravitation, Phase transitions, Optimization, Conservation laws.
+
+### Standard simulation interface
+
+| Element | Where it is on a page |
+|---|---|
+| Explore | The interactive visualization in "Interactive simulation" |
+| Control | Parameters, initial conditions, presets, Play/Pause/Reset, speed, optional random seed |
+| Measure | Readouts and plot canvases |
+| Understand | Description, Theory (KaTeX), Solutions where analytic solutions exist, What it does |
+| Experiment | Guided investigations, appended from `experiments` |
+| References | Open literature and educational resources, appended from `references` |
+| Connections | Category, cross-listed categories, concept chips and related simulations |
+
+Section order on a simulation page: Description, Theory, Solutions (only where analytic solutions exist), What it does, Interactive simulation, Experiment, References, Connections.
+
+### Light and dark mode
+
+Pages follow the device setting (`prefers-color-scheme`). The header toggle switches theme and remembers the choice in `localStorage`. Canvas drawing reads theme CSS variables, so backgrounds, grids, axes, labels and series colours stay readable in both modes.
+
+## Conventions
+
+- One folder per simulation, kebab-case, with `index.html`, `<name>.js` and optionally `<name>.css`.
+- Same header (brand link to the landing page, theme toggle) and footer (landing page, GitHub, bio) on every page.
+- Controls: `button.btn` (`primary` for Play/Pause), range sliders and selects in `.opt` boxes, `.btnrow`, `.readouts`, `.canvas-box`. Interactive controls are at least 44 px tall.
+- Math: \[ … \] for display math and \( … \) for inline math.
+- Write closing script tags normally. An escaped closing script tag leaves the page blank, so check for it before committing.
+
+## Adding a new simulation
+
+1. **Create the folder.** Make `<name>/` in kebab-case with `index.html` and `<name>.js`. Copy an existing simulation page, for example `ising-model/index.html`, to get the shared head: `theme.js`, `style.css`, `sim.css`, KaTeX with `integrity` and `crossorigin`.
+2. **Mark the page.** Set `<body data-sim="<name>" data-root="../">`, and keep the shared header, breadcrumb container and footer. Load `../assets/sim.js` before `<name>.js`, and `../assets/meta.js` at the end.
+3. **Write the sections** in the standard order: Description, Theory, Solutions (if relevant), What it does, Interactive simulation. Update the table of contents. Experiment, References and Connections are appended by `meta.js`.
+4. **Use the shared helpers.** Use `PAMS.fitCanvas`, `PAMS.createLoop` and the other helpers, and read canvas colours with `PAMS.color("--canvas-…", fallback)` or `CSLTheme.series(…)` so both themes work. Keep controls at least 44 px and the drawing light enough for a low-cost Android phone.
+5. **Add metadata.** Add one entry to `data/simulations.json` with `id`, `title`, `path`, `primary` category, `crossLinks`, `concepts`, `summary`, `related`, `experiments`, `references` and `status: "live"`. Add any new concept to `data/concepts.json`. If this is the first live simulation in a planned category, set that category's `status` to `"active"` in `data/categories.json`. The landing page, browser, category pages and counts update from the data.
+6. **Link it without JavaScript.** Add the page to the `<noscript>` list in `index.html`.
+7. **Test.** Add the simulation to `tests/baseline.py` and record its observables. Then run the checks below locally, including phone widths in both themes, and check the browser console.
+8. **Check script tags.** Make sure no closing script tag is escaped:
+   ~~~
+   grep -rn '<\/script>' --include='*.html' --include='*.js' .
+   ~~~
+9. **Commit and push to `main`.** GitHub Pages redeploys automatically within a minute or two. Then rerun the checks against the live URL.
 
 ## Running locally
 
-    python3 -m http.server 8000
-    # then open http://localhost:8000/
+~~~
+python3 -m http.server 18765      # from the repository root
+# open http://localhost:18765/
+~~~
+
+## Tests
+
+Requires Python Playwright with Chromium.
+
+~~~
+python3 tests/baseline.py http://localhost:18765/ tests/results/run.json run both
+python3 tests/compare.py tests/baseline-pre-refactor.json tests/results/run.json
+python3 tests/landing.py http://localhost:18765/
+python3 tests/navigation.py http://localhost:18765/
+~~~
+
+- `baseline.py` loads every page at phone 390×844 and desktop 1280×800, in dark, light or both themes, and records HTTP status, console errors, failed requests, overflow, KaTeX count, animation progress and scientific observables. `Math.random` is seeded before page scripts run.
+- `compare.py` checks the observables against `tests/baseline-pre-refactor.json`, the baseline recorded before the refactoring.
+- `landing.py` checks the landing page: card counts against the data, filters, search, concept links, planned lists, links, overflow at 320/390/768/1280 in both themes.
+- `navigation.py` crawls all internal links from the landing page (status, anchors, orphans), checks the original public URLs, touch-target sizes, font sizes and a tap-through journey on a phone.
+
+Use the live URL instead of localhost to check the deployed site. See [tests/README.md](tests/README.md).
 
 ## Deployment
 
-GitHub Pages serves the main branch from the repository root.
+GitHub Pages serves the `main` branch from the repository root.
 
-## Computational Science Laboratory (Phase B structure)
+## Rollback
 
-The site is being reorganized as the Computational Science Laboratory. The header now shows that name. The existing hub page and all simulation URLs are unchanged.
+The tag [`v1.0-pre-refactor`](https://github.com/Jalam1001/physics-and-math-simulations/releases/tag/v1.0-pre-refactor) marks the site as it was before the refactoring, and the branch `archive/pre-refactor` keeps the same history. To inspect it: `git checkout v1.0-pre-refactor`. The release after verification is tagged `v2.0-computational-science-lab`.
 
-- Five category pages: [Physics and Mathematics](physics-mathematics/), [Complex Systems](complex-systems/), [Game Theory](game-theory/), [Information Theory](information-theory/), [Reinforcement Learning](reinforcement-learning/). The last three are planned.
-- Metadata in `data/` (`categories.json`, `simulations.json`, `concepts.json`) drives breadcrumbs, the Experiment, References and Connections sections, and the category pages (`assets/meta.js`).
-- Light and dark mode follow the device setting, with a header toggle that is remembered (`assets/theme.js`).
-- Markov chain and Ising model have optional random seed controls.
-- License: MIT (see `LICENSE`).
-- Architecture and instructions for adding simulations: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Regression tests: [tests/](tests/).
+## Documentation
+
+- Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- Regression testing report: [docs/audit/regression-report.md](docs/audit/regression-report.md)
+- Phase A audit: [docs/audit/phase-a-audit.md](docs/audit/phase-a-audit.md)
+
+## License
+
+MIT License, copyright (c) 2026 Javed Alam. See [LICENSE](LICENSE).

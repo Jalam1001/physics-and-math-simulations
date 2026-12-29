@@ -12,3 +12,7 @@ The last argument of baseline.py is the theme: dark, light or both. Use the live
 Landing page checks (Phase C): category counts against `data/simulations.json`, filters, search, concept links, planned lists, internal links, overflow at 320/390/768/1280 in both themes.
 
     python3 tests/landing.py http://localhost:18765/
+
+Navigation and mobile-usability checks (Phase D): crawl of rendered internal links from the landing page (status, anchors, reachability, orphans), the 11 original public URLs, touch targets of at least 44 px, font sizes, overflow and console errors at 320/390/768/1280 in both themes, and a tap-through journey on a phone.
+
+    python3 tests/navigation.py http://localhost:18765/

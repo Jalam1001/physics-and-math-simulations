@@ -83,3 +83,15 @@ ul.refs li{margin:.35em 0}
 /* Keep long inline formulas from widening the page on narrow phones (320 px). */
 p:has(.katex), li:has(.katex){overflow-x:auto;overflow-y:hidden}
 html,body{overflow-x:clip}
+
+/* ---------- Phase D: touch targets of at least 44 px for navigation and controls ---------- */
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+header.site .brand{min-height:44px}
+footer.site nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.toc a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
+.cat-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.cat-nav a:hover,.cat-nav a:focus-visible{border-color:var(--accent)}
+a.chip.chip-link{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;text-decoration:none}
+a.chip.chip-link:hover,a.chip.chip-link:focus-visible{border-color:var(--accent)}
+.conn-cats a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+input[type=range]{height:44px}
