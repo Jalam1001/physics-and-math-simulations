@@ -1,0 +1,496 @@
+[
+  {
+    "id": "monte-carlo",
+    "title": "Monte Carlo Simulation",
+    "primary": "C.01",
+    "crossLinks": [
+      "C.02"
+    ],
+    "concepts": [
+      "stochastic-processes",
+      "numerical-methods"
+    ],
+    "related": [
+      "ising-model",
+      "markov-chain"
+    ],
+    "thumb": "monte-carlo",
+    "experiments": [
+      "Enter the seed 42, set the maximum N to 100,000 and run. Reset and run again: the estimate follows exactly the same path. Clear the seed and repeat: each run is different.",
+      "Run to N = 1,000 and note the absolute error, then to N = 1,000,000. Does the error shrink by about the factor √1000 ≈ 32 that the 1/√N law predicts?",
+      "In the integration tab, compare sin(x), x² and e^(−x²). Which estimate settles fastest, and does the 95% confidence interval contain the exact value?"
+    ],
+    "path": "monte-carlo/",
+    "status": "live",
+    "references": [
+      {
+        "title": "Monte Carlo method",
+        "url": "https://en.wikipedia.org/wiki/Monte_Carlo_method",
+        "source": "Wikipedia"
+      },
+      {
+        "title": "Law of large numbers",
+        "url": "https://en.wikipedia.org/wiki/Law_of_large_numbers",
+        "source": "Wikipedia"
+      },
+      {
+        "title": "Monte Carlo Method",
+        "url": "https://mathworld.wolfram.com/MonteCarloMethod.html",
+        "source": "Wolfram MathWorld"
+      }
+    ],
+    "summary": "Estimate π by dropping random points into a square with a quarter circle, and watch the estimate converge as the number of points grows."
+  },
+  {
+    "id": "markov-chain",
+    "title": "Markov Chain Simulation",
+    "primary": "C.01",
+    "crossLinks": [
+      "C.02",
+      "C.04",
+      "C.05"
+    ],
+    "concepts": [
+      "stochastic-processes",
+      "entropy"
+    ],
+    "related": [
+      "monte-carlo",
+      "ising-model"
+    ],
+    "thumb": "markov-chain",
+    "experiments": [
+      "Start with the Weather preset and one walker. Compare the visit fractions after 50 steps and after 5,000 steps with the stationary distribution π.",
+      "Switch to 1,000 parallel walkers. How quickly do the visit fractions approach π compared with a single walker?",
+      "Choose the gambler's ruin preset and change the start state. Check that the absorption probabilities shown match the fraction of walkers absorbed at each end.",
+      "Enter a seed, reset and run: the sequence of states repeats exactly. Leave the seed blank for a fresh random run."
+    ],
+    "path": "markov-chain/",
+    "status": "live",
+    "references": [
+      {
+        "title": "Markov chain",
+        "url": "https://en.wikipedia.org/wiki/Markov_chain",
+        "source": "Wikipedia"
+      },
+      {
+        "title": "Markov Chain",
+        "url": "https://mathworld.wolfram.com/MarkovChain.html",
+        "source": "Wolfram MathWorld"
+      },
+      {
+        "title": "18.06SC Linear Algebra (includes Markov matrices)",
+        "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/",
+        "source": "MIT OpenCourseWare"
+      }
+    ],
+    "summary": "Watch a token hop between states of a Markov chain, and see how visit fractions settle to the stationary distribution."
+  },
+  {
+    "id": "schrodinger",
+    "title": "Schrödinger Equation Simulation",
+    "primary": "C.01",
+    "crossLinks": [],
+    "concepts": [
+      "quantum",
+      "waves",
+      "conservation-laws"
+    ],
+    "related": [
+      "wave-interference",
+      "vibrating-string-beam"
+    ],
+    "thumb": "schrodinger",
+    "experiments": [
+      "In barrier mode, raise the barrier height V₀ above the packet energy and watch the transmitted probability fall. Then make the barrier narrower and see the transmission rise again.",
+      "In the infinite well, choose an eigenstate and confirm that |ψ|² and ⟨x⟩ do not change with time. Then choose a superposition of n = 1 and n = 2 and watch the density slosh back and forth.",
+      "For the free particle, increase the momentum k₀ and compare how fast the packet moves; reduce the width σ and watch the packet spread faster."
+    ],
+    "path": "schrodinger/",
+    "status": "live",
+    "references": [
+      {
+        "title": "Schrödinger equation",
+        "url": "https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation",
+        "source": "Wikipedia"
+      },
+      {
+        "title": "Quantum tunnelling",
+        "url": "https://en.wikipedia.org/wiki/Quantum_tunnelling",
+        "source": "Wikipedia"
+      },
+      {
+        "title": "Schrödinger Equation",
+        "url": "https://mathworld.wolfram.com/SchroedingerEquation.html",
+        "source": "Wolfram MathWorld"
+      },
+      {
+        "title": "7.6 The Quantum Tunneling of Particles through Potential Barriers",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/7-6-the-quantum-tunneling-of-particles-through-potential-barriers",
+        "source": "OpenStax University Physics Volume 3"
+      },
+      {
+        "title": "8.04 Quantum Physics I",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/",
+        "source": "MIT OpenCourseWare"
+      },
+      {
+        "title": "Quantum Tunneling and Wave Packets (interactive simulation)",
+        "url": "https://phet.colorado.edu/en/simulations/quantum-tunneling",
+        "source": "PhET, University of Colorado Boulder"
+      }
+    ],
+    "summary": "Watch quantum wave packets move, spread, tunnel through barriers and slosh between states, by solving the Schrödinger equation numerically."
+  },
+  {
+    "id": "double-pendulum",
+    "title": "Double Pendulum",
+    "primary": "C.01",
+    "crossLinks": [
+      "C.02"
+    ],
+    "concepts": [
+      "chaos",
+      "nonlinearity",
+      "conservation-laws"
+    ],
+    "related": [
+      "orbits-n-body",
+      "projectile-drag"
+    ],
+    "thumb": "double-pendulum",
+    "experiments": [
+      "Set the angle difference Δθ₂ to 0.0001°, then to 1°, and compare how long the pendulums stay together.",
+      "Start with small angles (about 20°) and then with large angles (about 150°). Which case separates faster?",
+      "Watch the energy drift readout. It should stay extremely small, showing that the RK4 integration conserves energy.",
+      "Open the phase-space plot and compare the paths of the nearly identical pendulums."
+    ],
+    "path": "double-pendulum/",
+    "status": "live",
+    "references": [
+      {
+        "title": "Double pendulum",
+        "url": "https://en.wikipedia.org/wiki/Double_pendulum",
+        "source": "Wikipedia"
+      },
+      {
+        "title": "Chaos theory",
+        "url": "https://en.wikipedia.org/wiki/Chaos_theory",
+        "source": "Wikipedia"
+      },
+      {
+        "title": "Chaos",
+        "url": "https://plato.stanford.edu/entries/chaos/",
+        "source": "Stanford Encyclopedia of Philosophy"
+      },
+      {
+        "title": "Pendulum Lab (interactive simulation)",
+        "url": "https://phet.colorado.edu/en/simulations/pendulum-lab",
+        "source": "PhET, University of Colorado Boulder"
+      }
+    ],
+    "summary": "Two linked pendulums that start almost identically, then diverge: deterministic chaos, with an energy check and a phase-space plot."
+  },
+  {
+    "id": "vibrating-string-beam",
+    "title": "Vibrating String and Beam",
+    "primary": "C.01",
+    "crossLinks": [],
+    "concepts": [
+      "waves",
+      "resonance"
+    ],
+    "related": [
+      "wave-interference",
+      "double-pendulum"
+    ],
+    "thumb": "vibrating-string-beam",
+    "experiments": [
+      "In free vibration, select modes n = 1, 2, 3 and count the nodes. Check that the string frequencies are in the ratios 1 : 2 : 3.",
+      "Switch to forced vibration and move the driving frequency slowly across the resonance curve. Where is the amplitude largest?",
+      "Increase the damping and observe how the resonance peaks become lower and broader.",
+      "Compare the frequency ratios of the string, the simply supported beam (1 : 4 : 9) and the cantilever."
+    ],
+    "path": "vibrating-string-beam/",
+    "status": "live",
+    "references": [
+      {
+        "title": "Standing wave",
+        "url": "https://en.wikipedia.org/wiki/Standing_wave",
+        "source": "Wikipedia"
+      },
+      {
+        "title": "String vibration",
+        "url": "https://en.wikipedia.org/wiki/Vibrating_string",
+        "source": "Wikipedia"
+      },
+      {
+        "title": "Euler–Bernoulli beam theory",
+        "url": "https://en.wikipedia.org/wiki/Euler%E2%80%93Bernoulli_beam_theory",
+        "source": "Wikipedia"
+      },
+      {
+        "title": "Wave Equation, 1-Dimensional",
+        "url": "https://mathworld.wolfram.com/WaveEquation1-Dimensional.html",
+        "source": "Wolfram MathWorld"
+      },
+      {
+        "title": "16.6 Standing Waves and Resonance",
+        "url": "https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance",
+        "source": "OpenStax University Physics Volume 1"
+      }
+    ],
+    "summary": "Standing waves and normal modes of a string and of simply supported and cantilever beams, with forced vibration, resonance curves and damping."
+  },
+  {
+    "id": "wave-interference",
+    "title": "Wave Interference",
+    "primary": "C.01",
+    "crossLinks": [],
+    "concepts": [
+      "waves"
+    ],
+    "related": [
+      "vibrating-string-beam",
+      "schrodinger"
+    ],
+    "thumb": "wave-interference",
+    "experiments": [
+      "In the ripple tank, drag one source and watch the interference pattern change. Turn on the time-averaged view to see the nodal lines.",
+      "Change the phase difference between the sources from 0 to half a wavelength and see constructive and destructive lines swap.",
+      "In double-slit mode, increase the slit separation and observe that the fringes on the screen get closer together.",
+      "In single-slit mode, make the slit narrower and watch the central diffraction peak spread out."
+    ],
+    "path": "wave-interference/",
+    "status": "live",
+    "references": [
+      {
+        "title": "Young's interference experiment",
+        "url": "https://en.wikipedia.org/wiki/Young%27s_interference_experiment",
+        "source": "Wikipedia"
+      },
+      {
+        "title": "Diffraction",
+        "url": "https://en.wikipedia.org/wiki/Diffraction",
+        "source": "Wikipedia"
+      },
+      {
+        "title": "Wave Interference (interactive simulation)",
+        "url": "https://phet.colorado.edu/en/simulations/wave-interference",
+        "source": "PhET, University of Colorado Boulder"
+      }
+    ],
+    "summary": "A 2D ripple tank with two draggable sources, plus double-slit and single-slit diffraction with the screen intensity compared with theory."
+  },
+  {
+    "id": "heat-diffusion",
+    "title": "Heat Diffusion",
+    "primary": "C.01",
+    "crossLinks": [
+      "C.02"
+    ],
+    "concepts": [
+      "diffusion",
+      "numerical-methods",
+      "entropy"
+    ],
+    "related": [
+      "wave-interference",
+      "ising-model"
+    ],
+    "thumb": "heat-diffusion",
+    "experiments": [
+      "Start with the hot spot and insulated edges. Check that the total heat stays constant while the maximum temperature falls.",
+      "Switch the boundary to fixed cold edges and watch the total heat decrease as heat leaves through the edges.",
+      "Paint hot and cold patches and observe that sharp edges smooth out quickly, while broad features last longer.",
+      "Try the cooling fin preset and see how heat spreads from the hot base along the fin."
+    ],
+    "path": "heat-diffusion/",
+    "status": "live",
+    "references": [
+      {
+        "title": "Heat equation",
+        "url": "https://en.wikipedia.org/wiki/Heat_equation",
+        "source": "Wikipedia"
+      },
+      {
+        "title": "Heat Conduction Equation",
+        "url": "https://mathworld.wolfram.com/HeatConductionEquation.html",
+        "source": "Wolfram MathWorld"
+      }
+    ],
+    "summary": "Solve the 2D heat equation on a plate: paint hot and cold regions, choose insulated or fixed-temperature edges, and try hot-spot, two-plate and cooling-fin presets."
+  },
+  {
+    "id": "ising-model",
+    "title": "Ising Model",
+    "primary": "C.02",
+    "crossLinks": [
+      "C.01"
+    ],
+    "concepts": [
+      "emergence",
+      "criticality",
+      "phase-transitions",
+      "stochastic-processes"
+    ],
+    "related": [
+      "monte-carlo",
+      "markov-chain",
+      "heat-diffusion"
+    ],
+    "thumb": "ising-model",
+    "experiments": [
+      "Set T = 1.5, well below Tc ≈ 2.269, start from all spins up, and watch the magnetization stay close to the exact curve.",
+      "Set T = 3.5 and observe disordered spins with magnetization fluctuating around zero.",
+      "Set T close to 2.27 and look for clusters of all sizes, a sign of criticality.",
+      "Apply a small field h at high temperature and see the magnetization follow the field. Compare lattice sizes 32, 64 and 96."
+    ],
+    "path": "ising-model/",
+    "status": "live",
+    "references": [
+      {
+        "title": "Ising model",
+        "url": "https://en.wikipedia.org/wiki/Ising_model",
+        "source": "Wikipedia"
+      },
+      {
+        "title": "Metropolis–Hastings algorithm",
+        "url": "https://en.wikipedia.org/wiki/Metropolis%E2%80%93Hastings_algorithm",
+        "source": "Wikipedia"
+      },
+      {
+        "title": "Ising Model",
+        "url": "https://mathworld.wolfram.com/IsingModel.html",
+        "source": "Wolfram MathWorld"
+      },
+      {
+        "title": "Philosophy of Statistical Mechanics",
+        "url": "https://plato.stanford.edu/entries/statphys-statmech/",
+        "source": "Stanford Encyclopedia of Philosophy"
+      }
+    ],
+    "summary": "Two-dimensional Ising model simulated with Metropolis Monte Carlo: watch the order–disorder transition near Tc ≈ 2.269, with temperature and field sliders and live magnetization and energy plots."
+  },
+  {
+    "id": "orbits-n-body",
+    "title": "Orbits and the N-Body Problem",
+    "primary": "C.01",
+    "crossLinks": [
+      "C.02"
+    ],
+    "concepts": [
+      "gravitation",
+      "conservation-laws",
+      "nonlinearity"
+    ],
+    "related": [
+      "double-pendulum",
+      "projectile-drag"
+    ],
+    "thumb": "orbits-n-body",
+    "experiments": [
+      "In the two-body ellipse, turn on the equal-area sectors and check that sectors swept in equal times look equal in area, even though they have different shapes.",
+      "Run the figure-eight orbit and watch the energy and angular momentum drift readouts stay very small.",
+      "Try the gravity slingshot and compare the probe's speed before and after the encounter.",
+      "Tap the canvas to add a body, or drag to set its velocity, and see how the existing orbits respond."
+    ],
+    "path": "orbits-n-body/",
+    "status": "live",
+    "references": [
+      {
+        "title": "Kepler's laws of planetary motion",
+        "url": "https://en.wikipedia.org/wiki/Kepler%27s_laws_of_planetary_motion",
+        "source": "Wikipedia"
+      },
+      {
+        "title": "n-body problem",
+        "url": "https://en.wikipedia.org/wiki/N-body_problem",
+        "source": "Wikipedia"
+      },
+      {
+        "title": "Three-body problem",
+        "url": "https://en.wikipedia.org/wiki/Three-body_problem",
+        "source": "Wikipedia"
+      },
+      {
+        "title": "Gravity assist",
+        "url": "https://en.wikipedia.org/wiki/Gravity_assist",
+        "source": "Wikipedia"
+      },
+      {
+        "title": "Chenciner, A. and Montgomery, R. A remarkable periodic solution of the three-body problem in the case of equal masses",
+        "url": "https://arxiv.org/abs/math/0011268",
+        "source": "arXiv math/0011268"
+      },
+      {
+        "title": "n-Body Problem",
+        "url": "https://mathworld.wolfram.com/n-BodyProblem.html",
+        "source": "Wolfram MathWorld"
+      },
+      {
+        "title": "13.5 Kepler's Laws of Planetary Motion",
+        "url": "https://openstax.org/books/university-physics-volume-1/pages/13-5-keplers-laws-of-planetary-motion",
+        "source": "OpenStax University Physics Volume 1"
+      },
+      {
+        "title": "Gravity and Orbits (interactive simulation)",
+        "url": "https://phet.colorado.edu/en/simulations/gravity-and-orbits",
+        "source": "PhET, University of Colorado Boulder"
+      }
+    ],
+    "summary": "Gravitational N-body motion with velocity Verlet: Kepler ellipses with equal-area sectors, the figure-eight three-body orbit, Sun–Earth–Moon, and a gravity slingshot."
+  },
+  {
+    "id": "projectile-drag",
+    "title": "Projectile Motion with Drag",
+    "primary": "C.01",
+    "crossLinks": [],
+    "concepts": [
+      "nonlinearity",
+      "optimization",
+      "numerical-methods"
+    ],
+    "related": [
+      "double-pendulum",
+      "orbits-n-body"
+    ],
+    "thumb": "projectile-drag",
+    "experiments": [
+      "With the default settings, read the optimum angles: 45° in vacuum, but below 45° with drag.",
+      "Increase the quadratic drag coefficient c and watch the optimum angle drop further.",
+      "Increase the mass and observe that the drag curves move closer to the vacuum parabola.",
+      "Move the launch angle slider and compare the ranges of the three trajectories."
+    ],
+    "path": "projectile-drag/",
+    "status": "live",
+    "references": [
+      {
+        "title": "Projectile motion",
+        "url": "https://en.wikipedia.org/wiki/Projectile_motion",
+        "source": "Wikipedia"
+      },
+      {
+        "title": "Drag (physics)",
+        "url": "https://en.wikipedia.org/wiki/Drag_(physics)",
+        "source": "Wikipedia"
+      },
+      {
+        "title": "Terminal velocity",
+        "url": "https://en.wikipedia.org/wiki/Terminal_velocity",
+        "source": "Wikipedia"
+      },
+      {
+        "title": "4.3 Projectile Motion",
+        "url": "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion",
+        "source": "OpenStax University Physics Volume 1"
+      },
+      {
+        "title": "Projectile Motion (interactive simulation)",
+        "url": "https://phet.colorado.edu/en/simulations/projectile-motion",
+        "source": "PhET, University of Colorado Boulder"
+      }
+    ],
+    "summary": "Vacuum parabola compared with linear and quadratic air drag (RK4), with a range-versus-angle plot showing the optimum launch angle dropping below 45°."
+  }
+]

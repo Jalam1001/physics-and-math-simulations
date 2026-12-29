@@ -1,0 +1,82 @@
+[
+  {
+    "id": "emergence",
+    "label": "Emergence",
+    "description": "Large-scale patterns arising from many simple local interactions."
+  },
+  {
+    "id": "nonlinearity",
+    "label": "Nonlinearity",
+    "description": "Systems whose response is not proportional to the input, often with rich behaviour."
+  },
+  {
+    "id": "chaos",
+    "label": "Chaos",
+    "description": "Deterministic dynamics with sensitive dependence on initial conditions."
+  },
+  {
+    "id": "feedback",
+    "label": "Feedback",
+    "description": "Outputs that influence later inputs of the same system."
+  },
+  {
+    "id": "entropy",
+    "label": "Entropy",
+    "description": "Measures of disorder, uncertainty or irreversibility."
+  },
+  {
+    "id": "criticality",
+    "label": "Criticality",
+    "description": "Behaviour near a critical point, such as a phase transition."
+  },
+  {
+    "id": "stochastic-processes",
+    "label": "Stochastic processes",
+    "description": "Processes driven by randomness, such as random sampling and Markov chains."
+  },
+  {
+    "id": "numerical-methods",
+    "label": "Numerical methods",
+    "description": "Algorithms that approximate solutions of mathematical problems on a computer."
+  },
+  {
+    "id": "waves",
+    "label": "Waves",
+    "description": "Propagating or standing oscillations and their interference."
+  },
+  {
+    "id": "resonance",
+    "label": "Resonance",
+    "description": "Large response when a system is driven near a natural frequency."
+  },
+  {
+    "id": "diffusion",
+    "label": "Diffusion",
+    "description": "Spreading driven by gradients, as in heat conduction."
+  },
+  {
+    "id": "quantum",
+    "label": "Quantum",
+    "description": "Wave functions, superposition and tunnelling in quantum mechanics."
+  },
+  {
+    "id": "gravitation",
+    "label": "Gravitation",
+    "description": "Motion under Newton's law of gravity."
+  },
+  {
+    "id": "phase-transitions",
+    "label": "Phase transitions",
+    "description": "Abrupt changes of collective state, such as the onset of magnetization."
+  },
+  {
+    "id": "optimization",
+    "label": "Optimization",
+    "description": "Finding the best value of a quantity, such as the launch angle for maximum range."
+  },
+  {
+    "id": "conservation-laws",
+    "label": "Conservation laws",
+    "description": "Quantities such as energy, probability or angular momentum that stay constant."
+  }
+]

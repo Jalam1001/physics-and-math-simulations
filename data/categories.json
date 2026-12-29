@@ -1,0 +1,37 @@
+[
+  {
+    "id": "C.01",
+    "slug": "physics-mathematics",
+    "title": "Physics and Mathematics",
+    "description": "Classical and quantum mechanics, waves, heat and the mathematical methods used to model them, explored through interactive computational experiments.",
+    "status": "active"
+  },
+  {
+    "id": "C.02",
+    "slug": "complex-systems",
+    "title": "Complex Systems",
+    "description": "How simple rules and interactions produce collective behaviour: emergence, chaos, criticality and stochastic dynamics.",
+    "status": "active"
+  },
+  {
+    "id": "C.03",
+    "slug": "game-theory",
+    "title": "Game Theory",
+    "description": "Strategic interaction, cooperation, competition and equilibrium, studied with computational models.",
+    "status": "planned"
+  },
+  {
+    "id": "C.04",
+    "slug": "information-theory",
+    "title": "Information Theory",
+    "description": "Entropy, coding, communication and the measurement of information.",
+    "status": "planned"
+  },
+  {
+    "id": "C.05",
+    "slug": "reinforcement-learning",
+    "title": "Reinforcement Learning",
+    "description": "Agents that learn to act by trial and error, reward and feedback.",
+    "status": "planned"
+  }
+]

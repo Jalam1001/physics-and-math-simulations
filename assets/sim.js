@@ -37,7 +37,13 @@ PAMS.COLORS = ["#4fd1c5", "#f6c453", "#f87171", "#a78bfa", "#60a5fa", "#fb923c",
 PAMS.BG = "#0d1528";
 
 /* Clear a canvas with the plot background */
-PAMS.clear = function (ctx, w, h) { ctx.fillStyle = PAMS.BG; ctx.fillRect(0, 0, w, h); };
+/* Theme colour from a CSS variable (falls back to the original dark-theme colour). */
+PAMS.color = function (name, fallback) {
+  if (window.CSLTheme) return window.CSLTheme.color(name, fallback);
+  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return v || fallback;
+};
+PAMS.clear = function (ctx, w, h) { ctx.fillStyle = PAMS.color("--canvas-bg", PAMS.BG); ctx.fillRect(0, 0, w, h); };
 
 /* Draw axes with ticks. opts: {m:{l,r,t,b}, x0,x1,y0,y1, xlabel, ylabel, xlog, fs} returns {X, Y, pw, ph, m} */
 PAMS.axes = function (ctx, w, h, o) {
@@ -48,7 +54,7 @@ PAMS.axes = function (ctx, w, h, o) {
                    : (x) => m.l + (x - o.x0) / (o.x1 - o.x0) * pw;
   const Y = (y) => m.t + (1 - (y - o.y0) / (o.y1 - o.y0)) * ph;
   ctx.font = fs + "px system-ui, sans-serif"; ctx.lineWidth = 1;
-  ctx.strokeStyle = "#22304f"; ctx.fillStyle = "#a3b1cc";
+  ctx.strokeStyle = PAMS.color("--canvas-grid", "#22304f"); ctx.fillStyle = PAMS.color("--canvas-text", "#a3b1cc");
   // y ticks
   ctx.textAlign = "right"; ctx.textBaseline = "middle";
   const ys = o.yticks || PAMS.ticks(o.y0, o.y1, o.ny || 5);
@@ -70,7 +76,7 @@ PAMS.axes = function (ctx, w, h, o) {
     ctx.save(); ctx.translate(11, m.t + ph / 2); ctx.rotate(-Math.PI / 2);
     ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(o.ylabel, 0, 0); ctx.restore();
   }
-  ctx.strokeStyle = "#3a4c78";
+  ctx.strokeStyle = PAMS.color("--canvas-axis", "#3a4c78");
   ctx.strokeRect(m.l + 0.5, m.t + 0.5, pw, ph);
   return { X, Y, pw, ph, m, fs };
 };
