@@ -79,3 +79,7 @@ ul.refs li{margin:.35em 0}
 .planned-note{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);background:var(--card)}
 .cat-nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0 20px}
 .cat-nav a{text-decoration:none}
+
+/* Keep long inline formulas from widening the page on narrow phones (320 px). */
+p:has(.katex), li:has(.katex){overflow-x:auto;overflow-y:hidden}
+html,body{overflow-x:clip}

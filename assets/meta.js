@@ -102,7 +102,8 @@ function renderSim(cats, sims, concepts) {
     chips.appendChild(el("span", "muted", "Concepts: "));
     sim.concepts.forEach(function (cid) {
       var c = null; for (var i = 0; i < concepts.length; i++) if (concepts[i].id === cid) c = concepts[i];
-      var chip = el("span", "chip", c ? c.label : cid);
+      var chip = el("a", "chip chip-link", c ? c.label : cid);
+      chip.href = ROOT + "?concept=" + encodeURIComponent(cid) + "#all-simulations";
       if (c && c.description) chip.title = c.description;
       chips.appendChild(chip);
     });
@@ -146,17 +147,20 @@ function simCard(s, cats, note) {
 function renderCategory(cats, sims, concepts) {
   var cat = null; for (var i = 0; i < cats.length; i++) if (cats[i].slug === catSlug) cat = cats[i];
   if (!cat) return;
+  document.body.classList.add("cat-" + cat.slug);
+  var motifBox = document.getElementById("cat-motif");
+  if (motifBox && window.CSLMotifs) motifBox.innerHTML = window.CSLMotifs.render(cat.slug);
   var primary = sims.filter(function (s) { return s.primary === cat.id; });
   var cross = sims.filter(function (s) { return s.primary !== cat.id && (s.crossLinks || []).indexOf(cat.id) >= 0; });
   var countEl = document.getElementById("cat-count");
   if (countEl) countEl.textContent = primary.length + (primary.length === 1 ? " simulation" : " simulations") + (cross.length ? " · " + cross.length + " cross-linked" : "");
   var statusEl = document.getElementById("cat-status");
-  if (statusEl) statusEl.textContent = cat.status === "planned" ? "Planned" : "Available";
+  if (statusEl) statusEl.textContent = cat.status === "planned" ? "Planned" : "Active";
   var pGrid = document.getElementById("cat-primary");
   if (pGrid) {
     if (primary.length) primary.forEach(function (s) { pGrid.appendChild(simCard(s, cats)); });
     else {
-      var p = el("p", "planned-note", cat.status === "planned" ? "Planned: simulations for this category will be added in a later project." : "No simulations yet.");
+      var p = el("p", "planned-note", cat.status === "planned" ? (cat.comingNextNote || "Planned: simulations for this category will be added in a later project.") : "No simulations yet.");
       pGrid.appendChild(p);
     }
   }
@@ -174,10 +178,30 @@ function renderCategory(cats, sims, concepts) {
     if (!ids.length) { var sec = document.getElementById("cat-concepts-section"); if (sec) sec.hidden = true; }
     ids.forEach(function (cid) {
       var c = null; for (var i = 0; i < concepts.length; i++) if (concepts[i].id === cid) c = concepts[i];
-      var chip = el("span", "chip", c ? c.label : cid); if (c) chip.title = c.description;
+      var chip = el("a", "chip chip-link", c ? c.label : cid);
+      chip.href = ROOT + "?concept=" + encodeURIComponent(cid) + "#all-simulations";
+      if (c) chip.title = c.description;
       cList.appendChild(chip);
     });
   }
+  // planned simulations (listed, not linked)
+  var pSec = document.getElementById("cat-planned-section");
+  var pList = document.getElementById("cat-planned");
+  if (pSec && pList) {
+    var coming = cat.comingNext || [];
+    if (coming.length) {
+      pSec.hidden = false;
+      var note = document.getElementById("cat-planned-note");
+      if (note) note.textContent = cat.comingNextNote || "Planned simulations, not yet available.";
+      coming.forEach(function (name) {
+        var li = el("li");
+        li.appendChild(el("span", null, name));
+        li.appendChild(el("span", "planned-badge", "Planned"));
+        pList.appendChild(li);
+      });
+    } else pSec.hidden = true;
+  }
+
   // other categories
   var nav = document.getElementById("cat-others");
   if (nav) cats.forEach(function (c) {

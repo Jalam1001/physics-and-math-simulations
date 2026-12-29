@@ -4,27 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Computational Science Laboratory</title>
-<meta name="description" content="Interactive physics and mathematics simulations by Javed Alam. Monte Carlo estimation of pi, Markov chains and the Schrödinger equation.">
+<meta name="description" content="Explore mathematics, physics, complexity, information and intelligence through interactive computational experiments.">
 <meta name="theme-color" content="#0b1020">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234fd1c5'/><text x='32' y='45' font-size='40' text-anchor='middle' font-family='serif' fill='%2306101f'>π</text></svg>">
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/sim.css">
+<link rel="stylesheet" href="assets/landing.css">
 </head>
-<body>
+<body data-page="landing" data-root="./">
 <header class="site"><div class="wrap">
   <a class="brand" href="./"><span class="logo">π</span> Computational Science Laboratory</a>
 </div></header>
 
 <main class="wrap">
-  <div class="hero">
-    <h1>Physics and Math Simulations</h1>
-    <p>A growing collection of interactive simulations that make ideas from physics and mathematics visible. Each page explains the idea, gives the theory, describes what the simulator does, and then lets you run it and play with it, on a phone or a computer.</p>
+  <div class="hero lab-hero">
+    <h1>Computational Science Laboratory</h1>
+    <p>Explore mathematics, physics, complexity, information and intelligence through interactive computational experiments.</p>
   </div>
 
-  <!-- Topic groups and cards are generated from the SIMULATORS list in assets/hub.js -->
-  <div id="sim-grid"></div>
-  <noscript><p><a href="monte-carlo/">Monte Carlo Simulation: estimating π</a></p><p><a href="markov-chain/">Markov Chain Simulation</a></p><p><a href="schrodinger/">Schrödinger Equation Simulation</a></p><p><a href="double-pendulum/">Double Pendulum</a></p><p><a href="vibrating-string-beam/">Vibrating String and Beam</a></p><p><a href="wave-interference/">Wave Interference</a></p><p><a href="heat-diffusion/">Heat Diffusion</a></p><p><a href="ising-model/">Ising Model</a></p><p><a href="orbits-n-body/">Orbits and the N-Body Problem</a></p><p><a href="projectile-drag/">Projectile Motion with Drag</a></p></noscript>
+  <section class="lab-section" id="categories" aria-labelledby="categories-title">
+    <h2 id="categories-title">Categories</h2>
+    <div class="cat-cards" id="cat-cards">
+      <noscript><p>Enable JavaScript to see the categories, or open a simulation directly:</p></noscript>
+    </div>
+  </section>
+
+  <section class="lab-section" id="all-simulations" aria-labelledby="all-title">
+    <h2 id="all-title">All simulations</h2>
+    <div class="browser" id="browser">
+      <div class="browser-search">
+        <label for="sim-search">Search simulations</label>
+        <input type="search" id="sim-search" placeholder="Title, description or concept" autocomplete="off" enterkeyhint="search">
+      </div>
+      <div class="filter-group" role="group" aria-labelledby="filter-cat-label">
+        <span class="filter-label" id="filter-cat-label">Category</span>
+        <div class="filter-chips" id="filter-categories"></div>
+      </div>
+      <div class="filter-group" role="group" aria-labelledby="filter-concept-label">
+        <span class="filter-label" id="filter-concept-label">Concept</span>
+        <div class="filter-chips" id="filter-concepts"></div>
+      </div>
+      <div class="browser-status">
+        <p id="result-count" role="status" aria-live="polite"></p>
+        <button type="button" class="chip-btn clear-btn" id="clear-filters" hidden>Clear filters</button>
+      </div>
+      <ul class="sim-results" id="sim-results"></ul>
+    </div>
+  </section>
+
+  <noscript>
+    <ul>
+      <li><a href="monte-carlo/">Monte Carlo Simulation</a></li>
+      <li><a href="markov-chain/">Markov Chain Simulation</a></li>
+      <li><a href="schrodinger/">Schrödinger Equation Simulation</a></li>
+      <li><a href="double-pendulum/">Double Pendulum</a></li>
+      <li><a href="vibrating-string-beam/">Vibrating String and Beam</a></li>
+      <li><a href="wave-interference/">Wave Interference</a></li>
+      <li><a href="heat-diffusion/">Heat Diffusion</a></li>
+      <li><a href="ising-model/">Ising Model</a></li>
+      <li><a href="orbits-n-body/">Orbits and the N-Body Problem</a></li>
+      <li><a href="projectile-drag/">Projectile Motion with Drag</a></li>
+    </ul>
+  </noscript>
 </main>
 
 <footer class="site"><div class="wrap"><nav>
@@ -32,6 +74,7 @@
   <a href="https://github.com/Jalam1001">GitHub: Jalam1001</a>
   <a href="https://jalam1001.github.io/bio">About Javed Alam</a>
 </nav></div></footer>
-<script src="assets/hub.js"></script>
+<script src="assets/motifs.js"></script>
+<script src="assets/landing.js"></script>
 </body>
 </html>
