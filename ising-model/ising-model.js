@@ -6,12 +6,21 @@ const TC = 2 / Math.log(1 + Math.SQRT2);
 const canvas = $("is-canvas"), magC = $("is-magplot"), enC = $("is-enplot");
 const S = {
   L: 64, s: null, T: 2.27, h: 0, init: "up", speed: 1,
-  sweeps: 0, hist: [], W: 360, off: null, img: null, seed: 12345
+  sweeps: 0, hist: [], W: 360, off: null, img: null, seed: 12345, seedText: ""
 };
 function rnd() { // xorshift32
   let x = S.seed; x ^= x << 13; x ^= x >>> 17; x ^= x << 5; S.seed = x >>> 0; return S.seed / 4294967296;
 }
+/* Optional seed: blank keeps the default generator sequence (unchanged behaviour);
+   otherwise the xorshift32 generator restarts from the chosen seed on every reset. */
+function seedFromText(str) {
+  if (/^\d+$/.test(str)) { const v = Number(str) >>> 0; return v === 0 ? 12345 : v; }
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0) || 12345;
+}
 function reset() {
+  if (S.seedText) S.seed = seedFromText(S.seedText);
   const L = S.L, n = L * L;
   S.s = new Int8Array(n);
   for (let k = 0; k < n; k++) S.s[k] = S.init === "up" ? 1 : S.init === "down" ? -1 : (rnd() < 0.5 ? -1 : 1);
@@ -103,7 +112,7 @@ function drawPlots() {
       for (const sg of [1, -1]) { ctx.beginPath(); ctx.moveTo(ax.X(n0), ax.Y(sg * m0)); ctx.lineTo(ax.X(n1), ax.Y(sg * m0)); ctx.stroke(); }
       ctx.setLineDash([]);
     }
-    ctx.strokeStyle = "rgba(255,255,255,0.25)"; ctx.beginPath(); ctx.moveTo(ax.X(n0), ax.Y(0)); ctx.lineTo(ax.X(n1), ax.Y(0)); ctx.stroke();
+    ctx.strokeStyle = P.color("--canvas-zero", "rgba(255,255,255,0.25)"); ctx.beginPath(); ctx.moveTo(ax.X(n0), ax.Y(0)); ctx.lineTo(ax.X(n1), ax.Y(0)); ctx.stroke();
   });
   plotSeries(enC, "e", -2.1, 0.3, "#60a5fa", (ctx, ax, n0, n1) => {
     ctx.strokeStyle = "rgba(52,211,153,0.7)"; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.2;
@@ -141,6 +150,11 @@ canvas.addEventListener("pointerdown", (ev) => {
 /* controls */
 $("is-play").addEventListener("click", () => { loop.toggle(); updateUI(); });
 $("is-reset").addEventListener("click", () => { reset(); loop.redraw(); });
+if ($("is-apply-seed")) {
+  const apply = () => { S.seedText = $("is-seed").value.trim(); reset(); loop.redraw(); };
+  $("is-apply-seed").addEventListener("click", apply);
+  $("is-seed").addEventListener("keydown", (e) => { if (e.key === "Enter") apply(); });
+}
 $("is-size").addEventListener("change", (e) => { S.L = +e.target.value; reset(); loop.redraw(); });
 $("is-init").addEventListener("change", (e) => { S.init = e.target.value; reset(); loop.redraw(); });
 $("is-T").addEventListener("input", (e) => { S.T = +e.target.value / 100; $("is-T-out").textContent = S.T.toFixed(2); loop.redraw(); });
@@ -152,6 +166,7 @@ P.onResize(() => { layout(); loop.redraw(); });
 onSpeed(); layout(); reset(); loop.start();
 
 /* sanity: average |m| over the last part of a run at low and high T, starting from all up */
+window.__isingS = S;
 window.__sanity = function () {
   const save = { L: S.L, T: S.T, h: S.h, init: S.init, s: S.s, sweeps: S.sweeps, hist: S.hist, last: S.last };
   const run = (T) => {

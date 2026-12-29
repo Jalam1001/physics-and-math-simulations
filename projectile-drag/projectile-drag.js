@@ -141,7 +141,7 @@ function drawRange() {
   let rmax = 1;
   for (const c of S.curves) for (const p of c) rmax = Math.max(rmax, p[1]);
   const ax = P.axes(ctx, S.RW, S.RH, { x0: 0, x1: 90, y0: 0, y1: rmax * 1.1, xlabel: "launch angle (degrees)", ylabel: "range (m)", xticks: [0, 15, 30, 45, 60, 75, 90] });
-  ctx.strokeStyle = "rgba(255,255,255,0.3)"; ctx.setLineDash([3, 4]);
+  ctx.strokeStyle = P.color("--canvas-marker-45", "rgba(255,255,255,0.3)"); ctx.setLineDash([3, 4]);
   ctx.beginPath(); ctx.moveTo(ax.X(45), ax.Y(0)); ctx.lineTo(ax.X(45), ax.Y(rmax * 1.1)); ctx.stroke();
   ctx.setLineDash([]);
   S.curves.forEach((c, m) => {

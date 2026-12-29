@@ -95,7 +95,7 @@ function draw() {
   const ox = S.W / 2, oy = S.H / 2;
   const X = (x) => ox + x * scale, Y = (y) => oy + y * scale;
   // reference circle
-  ctx.strokeStyle = "#1c2947"; ctx.lineWidth = 1;
+  ctx.strokeStyle = P.color("--canvas-guide", "#1c2947"); ctx.lineWidth = 1;
   ctx.beginPath(); ctx.arc(ox, oy, L * scale, 0, Math.PI * 2); ctx.stroke();
   // trails
   if (S.trails) {
@@ -114,7 +114,7 @@ function draw() {
   for (let i = S.pend.length - 1; i >= 0; i--) {
     const p = pos(S.pend[i]);
     const col = P.COLORS[i % P.COLORS.length];
-    ctx.strokeStyle = i === 0 ? "#c9d4ea" : col; ctx.lineWidth = i === 0 ? 3 : 2;
+    ctx.strokeStyle = i === 0 ? P.color("--canvas-rod", "#c9d4ea") : col; ctx.lineWidth = i === 0 ? 3 : 2;
     ctx.globalAlpha = i === 0 ? 1 : 0.85;
     ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(X(p.x1), Y(p.y1)); ctx.lineTo(X(p.x2), Y(p.y2)); ctx.stroke();
     const r1 = 6 + 7 * Math.sqrt(S.m1 / 5), r2 = 6 + 7 * Math.sqrt(S.m2 / 5);
@@ -123,7 +123,7 @@ function draw() {
     ctx.beginPath(); ctx.arc(X(p.x2), Y(p.y2), Math.min(r2, 16), 0, Math.PI * 2); ctx.fill();
     ctx.globalAlpha = 1;
   }
-  ctx.fillStyle = "#e8edf7"; ctx.beginPath(); ctx.arc(ox, oy, 4, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = P.color("--canvas-pivot", "#e8edf7"); ctx.beginPath(); ctx.arc(ox, oy, 4, 0, Math.PI * 2); ctx.fill();
   drawPhase();
 }
 function drawPhase() {

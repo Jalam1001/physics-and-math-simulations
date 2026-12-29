@@ -1,6 +1,7 @@
 /* 1D time-dependent Schrödinger equation, Crank–Nicolson. Units ħ = m = 1. */
 (function () {
 "use strict";
+const TC = (n, f) => (window.CSLTheme ? window.CSLTheme.color(n, f) : f);
 const $ = (id) => document.getElementById(id);
 
 /* ---------------- modes ---------------- */
@@ -258,7 +259,7 @@ function phaseColor(ph, alpha) {
 function draw() {
   const ctx = fitCanvas(canvas, CW, CH);
   const w = CW, h = CH;
-  ctx.fillStyle = "#0d1528"; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = TC("--canvas-bg", "#0d1528"); ctx.fillRect(0, 0, w, h);
   const M = MODES[S.mode];
   const fs = w < 420 ? 11 : 12;
   const m = { l: 40, r: 12, t: 12, b: 30 };
@@ -301,8 +302,8 @@ function draw() {
   }
 
   // axes grid
-  ctx.strokeStyle = "#22304f"; ctx.lineWidth = 1;
-  ctx.fillStyle = "#a3b1cc"; ctx.font = fs + "px system-ui, sans-serif";
+  ctx.strokeStyle = TC("--canvas-grid", "#22304f"); ctx.lineWidth = 1;
+  ctx.fillStyle = TC("--canvas-text", "#a3b1cc"); ctx.font = fs + "px system-ui, sans-serif";
   ctx.textAlign = "center"; ctx.textBaseline = "top";
   const span = M.xmax - M.xmin;
   const tick = niceStep(span / (w < 420 ? 5 : 9));
@@ -312,7 +313,7 @@ function draw() {
     ctx.fillText(String(+xv.toFixed(2)), px, m.t + ph + 5);
   }
   ctx.fillText("x", m.l + pw - 6, m.t + ph + 5 - 0);
-  ctx.strokeStyle = "#3a4c78";
+  ctx.strokeStyle = TC("--canvas-axis", "#3a4c78");
   ctx.strokeRect(m.l + 0.5, m.t + 0.5, pw, ph);
 
   // |ψ|² filled, optionally phase coloured in segments
@@ -357,7 +358,7 @@ function draw() {
   // y label
   ctx.save();
   ctx.translate(12, m.t + ph / 2); ctx.rotate(-Math.PI / 2);
-  ctx.fillStyle = "#a3b1cc"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillStyle = TC("--canvas-text", "#a3b1cc"); ctx.textAlign = "center"; ctx.textBaseline = "middle";
   ctx.fillText("|ψ|²", 0, 0);
   ctx.restore();
 
@@ -374,7 +375,7 @@ function drawLevels() {
   const w = rect.width, h = rect.height;
   if (!w) return;
   const ctx = fitCanvas(levCanvas, w, h);
-  ctx.fillStyle = "#0d1528"; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = TC("--canvas-bg", "#0d1528"); ctx.fillRect(0, 0, w, h);
   const lv = S.levels;
   const Emax = lv[lv.length - 1].E * 1.12;
   const top = 14, bot = h - 22;
@@ -396,10 +397,10 @@ function drawLevels() {
     const l = lv[i];
     const y = Y(l.E);
     const on = active.includes(l.n);
-    ctx.strokeStyle = on ? "#4fd1c5" : "#6b7ea8"; ctx.lineWidth = on ? 3 : 1.6;
+    ctx.strokeStyle = on ? "#4fd1c5" : TC("--canvas-line", "#6b7ea8"); ctx.lineWidth = on ? 3 : 1.6;
     ctx.beginPath(); ctx.moveTo(34, y); ctx.lineTo(w - 52, y); ctx.stroke();
     if (!show[i]) continue;
-    ctx.fillStyle = on ? "#4fd1c5" : "#a3b1cc";
+    ctx.fillStyle = on ? "#4fd1c5" : TC("--canvas-text", "#a3b1cc");
     ctx.textAlign = "right"; ctx.textBaseline = "middle";
     ctx.fillText("n=" + l.n, 30, y);
     ctx.textAlign = "left";
@@ -412,7 +413,7 @@ function drawLevels() {
     ctx.beginPath(); ctx.moveTo(8, y); ctx.lineTo(w - 6, y); ctx.stroke();
     ctx.setLineDash([]);
   }
-  ctx.fillStyle = "#a3b1cc"; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+  ctx.fillStyle = TC("--canvas-text", "#a3b1cc"); ctx.textAlign = "center"; ctx.textBaseline = "bottom";
   ctx.fillText("E", w / 2, h - 4);
 }
 

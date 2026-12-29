@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ising Model · Physics and Math Simulations</title>
+<title>Ising Model · Computational Science Laboratory</title>
 <meta name="description" content="Interactive 2D Ising model simulated with Metropolis Monte Carlo: temperature and magnetic field sliders, phase transition near Tc, live magnetization and energy plots.">
 <meta name="theme-color" content="#0b1020">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234fd1c5'/><text x='32' y='45' font-size='40' text-anchor='middle' font-family='serif' fill='%2306101f'>π</text></svg>">
+<script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/sim.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
 </head>
-<body>
+<body data-sim="ising-model" data-root="../">
 <header class="site"><div class="wrap">
-  <a class="brand" href="../"><span class="logo">π</span> Physics and Math Simulations</a>
+  <a class="brand" href="../"><span class="logo">π</span> Computational Science Laboratory</a>
 </div></header>
 
 <main class="wrap">
@@ -124,6 +125,8 @@
         <div class="opt"><label for="is-T">Temperature T <output id="is-T-out">2.27</output></label><input type="range" id="is-T" min="10" max="500" value="227"><div class="hint">T<sub>c</sub> ≈ 2.269</div></div>
         <div class="opt"><label for="is-h">Field h <output id="is-h-out">0.00</output></label><input type="range" id="is-h" min="-100" max="100" value="0"></div>
         <div class="opt"><label for="is-speed">Speed <output id="is-speed-out">1.0×</output></label><input type="range" id="is-speed" min="0" max="100" value="50"></div>
+        <div class="opt"><label for="is-seed">Random seed (optional, blank = default)</label>
+          <div class="row2"><input type="text" id="is-seed" placeholder="e.g. 42" autocomplete="off"><button class="btn" id="is-apply-seed" style="min-height:46px">Apply seed</button></div></div>
         <div class="opt"><label>Status</label><div class="status" id="is-status">Running…</div></div>
       </div>
     </div>
@@ -139,5 +142,6 @@
 
 <script src="../assets/sim.js"></script>
 <script src="ising-model.js"></script>
+<script src="../assets/meta.js"></script>
 </body>
 </html>

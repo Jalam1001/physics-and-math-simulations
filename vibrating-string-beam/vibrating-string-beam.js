@@ -108,11 +108,11 @@ function layout() {
 }
 
 function drawSupports(ctx, X, y0, x0, x1) {
-  ctx.fillStyle = "#8ea3cc"; ctx.strokeStyle = "#8ea3cc"; ctx.lineWidth = 2;
+  ctx.fillStyle = P.color("--canvas-line", "#8ea3cc"); ctx.strokeStyle = P.color("--canvas-line", "#8ea3cc"); ctx.lineWidth = 2;
   const tri = (x, dir) => { ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x - 9 * dir, y0 + 14); ctx.lineTo(x + 9 * dir, y0 + 14); ctx.closePath(); ctx.stroke(); };
   if (S.system === "cant") {
     ctx.fillRect(x0 - 8, y0 - 50, 8, 100);
-    ctx.strokeStyle = "#5b6d96";
+    ctx.strokeStyle = P.color("--canvas-line", "#5b6d96");
     for (let k = -45; k < 50; k += 9) { ctx.beginPath(); ctx.moveTo(x0 - 8, y0 + k); ctx.lineTo(x0 - 15, y0 + k + 7); ctx.stroke(); }
   } else {
     tri(x0, 1); tri(x1, 1);
@@ -129,7 +129,7 @@ function draw() {
   const amp = (ph / 2 - 8) / Math.max(emax, S.exc === "free" ? 1 : emax);
   const Y = (y) => y0 - y * amp;
   // equilibrium line
-  ctx.strokeStyle = "#22304f"; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+  ctx.strokeStyle = P.color("--canvas-grid", "#22304f"); ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
   ctx.beginPath(); ctx.moveTo(m.l, y0); ctx.lineTo(m.l + pw, y0); ctx.stroke(); ctx.setLineDash([]);
   // envelope
   ctx.strokeStyle = "rgba(79,209,197,0.35)"; ctx.lineWidth = 1.5;
@@ -162,7 +162,7 @@ function draw() {
     ctx.beginPath(); ctx.moveTo(px, py + dir * 8); ctx.lineTo(px - 4, py + dir * 15); ctx.lineTo(px + 4, py + dir * 15); ctx.closePath(); ctx.fill();
   }
   // x labels
-  ctx.fillStyle = "#a3b1cc"; ctx.font = "11px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "top";
+  ctx.fillStyle = P.color("--canvas-text", "#a3b1cc"); ctx.font = "11px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "top";
   ctx.fillText("0", m.l, S.H - 16); ctx.fillText("L", m.l + pw, S.H - 16);
   drawCurve();
 }

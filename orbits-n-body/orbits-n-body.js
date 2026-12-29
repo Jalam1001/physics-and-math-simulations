@@ -178,9 +178,9 @@ function draw() {
   }
   // drag preview
   if (drag) {
-    ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 2;
+    ctx.strokeStyle = P.color("--canvas-drag", "#f8fafc"); ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(drag.x0, drag.y0); ctx.lineTo(drag.x1, drag.y1); ctx.stroke();
-    ctx.fillStyle = "#f8fafc"; ctx.beginPath(); ctx.arc(drag.x0, drag.y0, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = P.color("--canvas-drag", "#f8fafc"); ctx.beginPath(); ctx.arc(drag.x0, drag.y0, 4, 0, Math.PI * 2); ctx.fill();
   }
 }
 function updateUI() {

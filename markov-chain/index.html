@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Markov Chain Simulation · Physics and Math Simulations</title>
+<title>Markov Chain Simulation · Computational Science Laboratory</title>
 <meta name="description" content="Interactive Markov chain simulation: animated state diagram, editable transition matrix, stationary distribution and convergence.">
 <meta name="theme-color" content="#0b1020">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234fd1c5'/><circle cx='20' cy='40' r='9' fill='%2306101f'/><circle cx='44' cy='22' r='9' fill='%2306101f'/><path d='M27 35 L38 27' stroke='%2306101f' stroke-width='4'/></svg>">
+<script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/sim.css">
 <link rel="stylesheet" href="markov-chain.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
 </head>
-<body>
+<body data-sim="markov-chain" data-root="../">
 <header class="site"><div class="wrap">
-  <a class="brand" href="../"><span class="logo">π</span> Physics and Math Simulations</a>
+  <a class="brand" href="../"><span class="logo">π</span> Computational Science Laboratory</a>
 </div></header>
 
 <main class="wrap">
@@ -173,6 +174,13 @@
           </select>
         </div>
         <div class="opt">
+          <label for="mk-seed">Random seed (optional, blank = random)</label>
+          <div class="row2">
+            <input type="text" id="mk-seed" placeholder="e.g. 42" autocomplete="off">
+            <button class="btn" id="mk-apply-seed" style="min-height:46px">Apply seed</button>
+          </div>
+        </div>
+        <div class="opt">
           <label>Status</label>
           <div class="status" id="mk-status">Press Start to begin.</div>
         </div>
@@ -215,5 +223,6 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 </script>
+<script src="../assets/meta.js"></script>
 </body>
 </html>

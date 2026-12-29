@@ -121,7 +121,7 @@ function draw() {
   ctx.drawImage(S.off, 0, 0, S.W, S.W);
   // boundary indicator
   ctx.lineWidth = 4;
-  ctx.strokeStyle = S.bc === "fixed" ? "#93c5fd" : "#8ea3cc";
+  ctx.strokeStyle = S.bc === "fixed" ? P.color("--canvas-bc-fixed", "#93c5fd") : P.color("--canvas-line", "#8ea3cc");
   ctx.strokeRect(2, 2, S.W - 4, S.W - 4);
 }
 function stats() {

@@ -170,7 +170,7 @@ function draw() {
       const px = (S.src[i].x + TANK) / (2 * TANK) * S.W, py = (TANK - S.src[i].y) / (2 * TANK) * S.H;
       ctx.beginPath(); ctx.arc(px, py, 8, 0, Math.PI * 2);
       ctx.fillStyle = i === 0 ? "#f6c453" : "#f472b6"; ctx.fill();
-      ctx.lineWidth = 2; ctx.strokeStyle = "#0b1020"; ctx.stroke();
+      ctx.lineWidth = 2; ctx.strokeStyle = P.color("--canvas-bg", "#0b1020"); ctx.stroke();
     }
   } else {
     // screen line

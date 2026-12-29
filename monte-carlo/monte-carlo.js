@@ -1,6 +1,7 @@
 /* Monte Carlo simulation: pi estimation and hit-or-miss integration. */
 (function () {
 "use strict";
+const TC = (n, f) => (window.CSLTheme ? window.CSLTheme.color(n, f) : f);
 
 /* ---------- utilities ---------- */
 function mulberry32(seed) {
@@ -176,7 +177,7 @@ function drawConvergence(canvas, opts) {
   const rect = canvas.getBoundingClientRect();
   const { ctx, w, h } = fitCanvas(canvas, rect.width, rect.height);
   ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = "#0d1528"; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = TC("--canvas-bg", "#0d1528"); ctx.fillRect(0, 0, w, h);
 
   const fs = w < 380 ? 11 : 12;
   const m = { l: 46, r: 12, t: 12, b: 34 };
@@ -190,7 +191,7 @@ function drawConvergence(canvas, opts) {
   // grid & ticks: x (log)
   ctx.font = fs + "px system-ui, sans-serif";
   ctx.lineWidth = 1;
-  ctx.strokeStyle = "#22304f"; ctx.fillStyle = "#a3b1cc";
+  ctx.strokeStyle = TC("--canvas-grid", "#22304f"); ctx.fillStyle = TC("--canvas-text", "#a3b1cc");
   ctx.textAlign = "center"; ctx.textBaseline = "top";
   const maxPow = Math.ceil(lx1);
   const decades = maxPow - 0;
@@ -258,11 +259,11 @@ function drawConvergence(canvas, opts) {
   ctx.restore();
 
   // border
-  ctx.strokeStyle = "#3a4c78"; ctx.lineWidth = 1;
+  ctx.strokeStyle = TC("--canvas-axis", "#3a4c78"); ctx.lineWidth = 1;
   ctx.strokeRect(m.l + 0.5, m.t + 0.5, pw, ph);
 
   if (!hist.length) {
-    ctx.fillStyle = "#a3b1cc"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillStyle = TC("--canvas-text", "#a3b1cc"); ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.font = (fs + 1) + "px system-ui, sans-serif";
     ctx.fillText("Press Start to see convergence", m.l + pw / 2, m.t + ph * 0.18);
   }
@@ -313,7 +314,7 @@ function piBuildLayer() {
 }
 function piDrawBackground(c) {
   const g = piGeom;
-  c.fillStyle = "#0d1528"; c.fillRect(0, 0, g.size, g.size);
+  c.fillStyle = TC("--canvas-bg", "#0d1528"); c.fillRect(0, 0, g.size, g.size);
   const [x0, y1] = piToPx(0, 0), [x1, y0] = piToPx(1, 1);
   // quarter disk shading
   c.beginPath(); c.moveTo(x0, y1); c.lineTo(x0, y0);
@@ -325,9 +326,9 @@ function piDrawAxes(c) {
   const [x0, y1] = piToPx(0, 0), [x1, y0] = piToPx(1, 1);
   c.lineWidth = 2; c.strokeStyle = "#f6c453";
   c.beginPath(); c.arc(x0, y1, g.side, -Math.PI / 2, 0, false); c.stroke();
-  c.lineWidth = 1.5; c.strokeStyle = "#8ea3cc";
+  c.lineWidth = 1.5; c.strokeStyle = TC("--canvas-line", "#8ea3cc");
   c.strokeRect(x0, y0, g.side, g.side);
-  c.fillStyle = "#a3b1cc"; c.font = "12px system-ui, sans-serif";
+  c.fillStyle = TC("--canvas-text", "#a3b1cc"); c.font = "12px system-ui, sans-serif";
   c.textAlign = "center"; c.textBaseline = "top";
   c.fillText("0", x0, y1 + 5); c.fillText("1", x1, y1 + 5);
   c.textAlign = "right"; c.textBaseline = "middle";
@@ -460,7 +461,7 @@ function intBuildLayer() {
   intLayer.dpr = dpr;
   const c = intLayer.getContext("2d");
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
-  c.fillStyle = "#0d1528"; c.fillRect(0, 0, g.w, g.h);
+  c.fillStyle = TC("--canvas-bg", "#0d1528"); c.fillRect(0, 0, g.w, g.h);
   // shade area under curve
   const F = FUNCS[fnKey];
   c.beginPath();
@@ -477,10 +478,10 @@ function intDrawAxes(c) {
   for (let i = 0; i <= 300; i++) { const x = ia + (ib - ia) * i / 300; const [px, py] = intToPx(x, Math.max(0, F.f(x))); if (i === 0) c.moveTo(px, py); else c.lineTo(px, py); }
   c.strokeStyle = "#f6c453"; c.lineWidth = 2.2; c.stroke();
   // rectangle border
-  c.strokeStyle = "#8ea3cc"; c.lineWidth = 1.5;
+  c.strokeStyle = TC("--canvas-line", "#8ea3cc"); c.lineWidth = 1.5;
   c.strokeRect(g.padL, g.padT, g.pw, g.ph);
   // labels
-  c.fillStyle = "#a3b1cc"; c.font = "12px system-ui, sans-serif";
+  c.fillStyle = TC("--canvas-text", "#a3b1cc"); c.font = "12px system-ui, sans-serif";
   c.textAlign = "center"; c.textBaseline = "top";
   const lab = (v) => Math.abs(v - PI) < 1e-9 ? "π" : Math.abs(v + PI) < 1e-9 ? "−π" : (+v.toFixed(3)).toString();
   c.fillText("a = " + lab(ia), g.padL, g.padT + g.ph + 5);

@@ -1,6 +1,7 @@
 /* Markov chain simulator */
 (function () {
 "use strict";
+const TC = (n, f) => (window.CSLTheme ? window.CSLTheme.color(n, f) : f);
 const $ = (id) => document.getElementById(id);
 const COLORS = ["#4fd1c5", "#f6c453", "#f87171", "#a78bfa", "#60a5fa", "#fb923c", "#f472b6", "#a3e635"];
 const MAX_STATES = 8;
@@ -110,6 +111,7 @@ const S = {
   pi: [], mu: [], muHist: [],      // exact distribution over time
   limitDist: [],
   seedRng: Math.random,
+  seedText: "",
   dirtyDiagram: true, dirtyCharts: true, raf: 0, lastT: 0, acc: 0
 };
 
@@ -151,7 +153,27 @@ function renderStationaryTable() {
 }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 
+/* Optional seed: blank = Math.random (default, unchanged); otherwise a seeded mulberry32 generator. */
+function hashSeed(str) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function applySeed() {
+  S.seedRng = S.seedText === "" ? Math.random : mulberry32(hashSeed(S.seedText));
+}
+
 function reset() {
+  applySeed();
   S.running = false; S.step = 0; S.anim = null; S.acc = 0;
   S.pos = new Array(S.walkers).fill(S.start);
   S.visits = new Array(S.k).fill(0); S.visits[S.start] = S.walkers;
@@ -165,7 +187,7 @@ function reset() {
 
 /* ---------------- dynamics ---------------- */
 function chooseNext(i) {
-  const r = Math.random(); let c = 0;
+  const r = S.seedRng(); let c = 0;
   const row = S.P[i];
   for (let j = 0; j < S.k; j++) { c += row[j]; if (r < c) return j; }
   // numerical fallback
@@ -336,7 +358,7 @@ function drawDiagram(ts) {
   if (!G) return;
   const ctx = fitCanvas(diagram, G.w, G.h);
   ctx.clearRect(0, 0, G.w, G.h);
-  ctx.fillStyle = "#0d1528"; ctx.fillRect(0, 0, G.w, G.h);
+  ctx.fillStyle = TC("--canvas-bg", "#0d1528"); ctx.fillRect(0, 0, G.w, G.h);
   const fs = G.w < 380 ? 11 : 12;
 
   // edges
@@ -368,9 +390,9 @@ function drawDiagram(ts) {
       const txt = p >= 0.9995 ? "1" : (p < 0.1 ? p.toFixed(3) : p.toFixed(2));
       ctx.font = (active ? "bold " : "") + fs + "px system-ui, sans-serif";
       const tw = ctx.measureText(txt).width;
-      ctx.fillStyle = "rgba(13,21,40,0.85)";
+      ctx.fillStyle = TC("--canvas-label-bg", "rgba(13,21,40,0.85)");
       ctx.fillRect(lp[0] - tw / 2 - 3, lp[1] - fs / 2 - 2, tw + 6, fs + 4);
-      ctx.fillStyle = active ? "#f6c453" : "#c9d4ea";
+      ctx.fillStyle = active ? "#f6c453" : TC("--canvas-rod", "#c9d4ea");
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillText(txt, lp[0], lp[1]);
     }
@@ -384,13 +406,13 @@ function drawDiagram(ts) {
     const n = G.nodes[i];
     const isCur = S.walkers === 1 && S.pos[0] === i && !S.anim;
     ctx.beginPath(); ctx.arc(n.x, n.y, G.R, 0, Math.PI * 2);
-    ctx.fillStyle = isCur ? "#4fd1c5" : "#1b2847";
+    ctx.fillStyle = isCur ? "#4fd1c5" : TC("--canvas-node", "#1b2847");
     ctx.fill();
     ctx.lineWidth = S.absorbing.includes(i) ? 3.5 : 2;
-    ctx.strokeStyle = S.absorbing.includes(i) ? "#f87171" : (i === S.start ? "#8ea3cc" : "#3a4c78");
-    if (isCur) ctx.strokeStyle = "#e6fffb";
+    ctx.strokeStyle = S.absorbing.includes(i) ? "#f87171" : (i === S.start ? TC("--canvas-line", "#8ea3cc") : TC("--canvas-axis", "#3a4c78"));
+    if (isCur) ctx.strokeStyle = TC("--canvas-cur-ring", "#e6fffb");
     ctx.stroke();
-    ctx.fillStyle = isCur ? "#06101f" : "#e8edf7";
+    ctx.fillStyle = isCur ? "#06101f" : TC("--canvas-ink", "#e8edf7");
     ctx.font = "600 " + (G.R > 26 ? 13 : 11) + "px system-ui, sans-serif";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     const nm = S.names[i];
@@ -420,13 +442,13 @@ function drawDiagram(ts) {
       }
     } else { const n = G.nodes[S.pos[0]]; x = n.x; y = n.y + G.R * 0.58; }
     const r = Math.max(5, G.R * 0.22);
-    ctx.beginPath(); ctx.arc(x, y, r + 2, 0, Math.PI * 2); ctx.fillStyle = "#0b1020"; ctx.fill();
-    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = "#ffffff"; ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, r + 2, 0, Math.PI * 2); ctx.fillStyle = TC("--canvas-token-ring", "#0b1020"); ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = TC("--canvas-token", "#ffffff"); ctx.fill();
     ctx.lineWidth = 2; ctx.strokeStyle = "#f6c453"; ctx.stroke();
   } else if (S.walkers <= 200) {
     const r = S.walkers <= 50 ? 4 : 3;
     const draw = (x, y) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); };
-    ctx.fillStyle = "rgba(255,255,255,0.85)";
+    ctx.fillStyle = TC("--canvas-walker", "rgba(255,255,255,0.85)");
     if (S.anim) {
       for (const m of S.anim.moves) {
         let x, y;
@@ -457,16 +479,16 @@ function drawDiagram(ts) {
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     if (S.walkers > 1) {
       const tw = ctx.measureText(txt).width;
-      ctx.fillStyle = "rgba(17,26,48,0.82)";
+      ctx.fillStyle = TC("--canvas-label-bg2", "rgba(17,26,48,0.82)");
       ctx.fillRect(n.x - tw / 2 - 3, n.y - 8, tw + 6, 16);
     }
-    ctx.fillStyle = isCur ? "#06101f" : "#e8edf7";
+    ctx.fillStyle = isCur ? "#06101f" : TC("--canvas-ink", "#e8edf7");
     ctx.fillText(txt, n.x, n.y);
   }
   for (const [txt, x, y, col] of countLabels) {
     ctx.font = "bold " + fs + "px system-ui, sans-serif";
     const tw = ctx.measureText(txt).width;
-    ctx.fillStyle = "rgba(13,21,40,0.85)";
+    ctx.fillStyle = TC("--canvas-label-bg", "rgba(13,21,40,0.85)");
     ctx.fillRect(x - tw / 2 - 3, y - fs / 2 - 2, tw + 6, fs + 4);
     ctx.fillStyle = col; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText(txt, x, y);
@@ -495,7 +517,7 @@ function drawBars() {
   const w = rect.width, h = rect.height;
   if (!w) return;
   const ctx = fitCanvas(bars, w, h);
-  ctx.fillStyle = "#0d1528"; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = TC("--canvas-bg", "#0d1528"); ctx.fillRect(0, 0, w, h);
   const T = chartTargets();
   $("mk-bar-title").textContent = T.absorbing ? "Absorption: fraction absorbed vs exact probability" : "Visit fractions vs stationary distribution";
   $("mk-leg-emp").textContent = T.absorbing ? "absorbed fraction" : "simulated";
@@ -504,7 +526,7 @@ function drawBars() {
   const m = { l: 38, r: 10, t: 14, b: 30 };
   const pw = w - m.l - m.r, ph = h - m.t - m.b;
   ctx.font = fs + "px system-ui, sans-serif";
-  ctx.strokeStyle = "#22304f"; ctx.fillStyle = "#a3b1cc"; ctx.lineWidth = 1;
+  ctx.strokeStyle = TC("--canvas-grid", "#22304f"); ctx.fillStyle = TC("--canvas-text", "#a3b1cc"); ctx.lineWidth = 1;
   ctx.textAlign = "right"; ctx.textBaseline = "middle";
   for (let v = 0; v <= 1.0001; v += 0.25) {
     const y = m.t + (1 - v) * ph;
@@ -529,19 +551,19 @@ function drawBars() {
       ctx.strokeStyle = "#f6c453"; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(cx - bw - 6, y2); ctx.lineTo(cx + bw + 6, y2); ctx.stroke();
     }
-    ctx.fillStyle = "#e8edf7"; ctx.font = (fs - 1) + "px ui-monospace, monospace";
+    ctx.fillStyle = TC("--canvas-ink", "#e8edf7"); ctx.font = (fs - 1) + "px ui-monospace, monospace";
     ctx.textAlign = "center"; ctx.textBaseline = "bottom";
     const topY = Math.min(y1, T.exactOk && T.exact ? m.t + (1 - T.exact[i]) * ph : y1);
     ctx.fillText(e.toFixed(3), cx - bw / 2 - 2, topY - 2);
-    ctx.fillStyle = "#c9d4ea"; ctx.font = fs + "px system-ui, sans-serif";
+    ctx.fillStyle = TC("--canvas-rod", "#c9d4ea"); ctx.font = fs + "px system-ui, sans-serif";
     ctx.textBaseline = "top";
     const lab = T.labels[i];
     ctx.fillText(lab.length > 8 && gw < 80 ? lab.replace("Page ", "") : lab, cx, m.t + ph + 6);
   }
-  ctx.strokeStyle = "#3a4c78"; ctx.lineWidth = 1;
+  ctx.strokeStyle = TC("--canvas-axis", "#3a4c78"); ctx.lineWidth = 1;
   ctx.strokeRect(m.l + 0.5, m.t + 0.5, pw, ph);
   if (T.absorbing && !T.exactOk) {
-    ctx.fillStyle = "#a3b1cc"; ctx.textAlign = "center";
+    ctx.fillStyle = TC("--canvas-text", "#a3b1cc"); ctx.textAlign = "center";
     ctx.fillText("Exact absorption probabilities unavailable", m.l + pw / 2, m.t + 12);
   }
 }
@@ -550,7 +572,7 @@ function drawLines() {
   const w = rect.width, h = rect.height;
   if (!w) return;
   const ctx = fitCanvas(lines, w, h);
-  ctx.fillStyle = "#0d1528"; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = TC("--canvas-bg", "#0d1528"); ctx.fillRect(0, 0, w, h);
   const fs = w < 380 ? 11 : 12;
   const m = { l: 38, r: 10, t: 12, b: 30 };
   const pw = w - m.l - m.r, ph = h - m.t - m.b;
@@ -559,7 +581,7 @@ function drawLines() {
   const X = (n) => m.l + (n / nMax) * pw;
   const Y = (v) => m.t + (1 - v) * ph;
   ctx.font = fs + "px system-ui, sans-serif"; ctx.lineWidth = 1;
-  ctx.strokeStyle = "#22304f"; ctx.fillStyle = "#a3b1cc";
+  ctx.strokeStyle = TC("--canvas-grid", "#22304f"); ctx.fillStyle = TC("--canvas-text", "#a3b1cc");
   ctx.textAlign = "right"; ctx.textBaseline = "middle";
   for (let v = 0; v <= 1.0001; v += 0.25) {
     const y = Y(v);
@@ -604,7 +626,7 @@ function drawLines() {
       ctx.beginPath(); ctx.arc(X(S.step), Y(last[i]), 3.2, 0, Math.PI * 2); ctx.fill();
     }
   }
-  ctx.strokeStyle = "#3a4c78"; ctx.lineWidth = 1;
+  ctx.strokeStyle = TC("--canvas-axis", "#3a4c78"); ctx.lineWidth = 1;
   ctx.strokeRect(m.l + 0.5, m.t + 0.5, pw, ph);
 
   // legend
@@ -740,6 +762,10 @@ $("mk-step100").addEventListener("click", () => {
   updateUI(); schedule();
 });
 $("mk-reset").addEventListener("click", () => reset());
+if ($("mk-apply-seed")) {
+  $("mk-apply-seed").addEventListener("click", () => { S.seedText = $("mk-seed").value.trim(); reset(); });
+  $("mk-seed").addEventListener("keydown", (e) => { if (e.key === "Enter") { S.seedText = $("mk-seed").value.trim(); reset(); } });
+}
 function onSpeed() {
   const v = +$("mk-speed").value;
   S.speed = 0.3 * Math.pow(200 / 0.3, v / 100); // 0.3 .. 200 steps per second
