@@ -105,3 +105,14 @@ The hub page groups the cards by topic.
 ## Deployment
 
 GitHub Pages serves the main branch from the repository root.
+
+## Computational Science Laboratory (Phase B structure)
+
+The site is being reorganized as the Computational Science Laboratory. The header now shows that name. The existing hub page and all simulation URLs are unchanged.
+
+- Five category pages: [Physics and Mathematics](physics-mathematics/), [Complex Systems](complex-systems/), [Game Theory](game-theory/), [Information Theory](information-theory/), [Reinforcement Learning](reinforcement-learning/). The last three are planned.
+- Metadata in `data/` (`categories.json`, `simulations.json`, `concepts.json`) drives breadcrumbs, the Experiment, References and Connections sections, and the category pages (`assets/meta.js`).
+- Light and dark mode follow the device setting, with a header toggle that is remembered (`assets/theme.js`).
+- Markov chain and Ising model have optional random seed controls.
+- License: MIT (see `LICENSE`).
+- Architecture and instructions for adding simulations: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Regression tests: [tests/](tests/).
