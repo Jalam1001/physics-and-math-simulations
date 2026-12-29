@@ -16,9 +16,10 @@ function apply(theme, notify) {
   if (meta) meta.setAttribute("content", theme === "light" ? "#f5f7fb" : "#0b1020");
   var btn = document.getElementById("theme-toggle");
   if (btn) {
-    btn.textContent = theme === "light" ? "☾ Dark" : "☀ Light";
+    btn.textContent = theme === "light" ? "☾" : "☀";
     btn.setAttribute("aria-label", theme === "light" ? "Switch to dark mode" : "Switch to light mode");
     btn.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
+    btn.title = theme === "light" ? "Switch to dark mode" : "Switch to light mode";
   }
   if (notify) {
     document.dispatchEvent(new CustomEvent("csl-themechange", { detail: { theme: theme } }));
@@ -50,7 +51,31 @@ if (mq) {
 }
 window.addEventListener("storage", function (e) { if (e.key === KEY) apply(effective(), true); });
 
+/* Series colours (lines, markers, bodies). Dark theme keeps the original colours; light theme uses darker
+   shades of the same hues so lines and markers stay readable on the light plot background. */
+const SERIES = {
+  "#4fd1c5": "--plot-teal", "#f6c453": "--plot-gold", "#f87171": "--plot-red", "#a78bfa": "--plot-purple",
+  "#60a5fa": "--plot-blue", "#fb923c": "--plot-orange", "#f472b6": "--plot-pink", "#a3e635": "--plot-lime",
+  "#34d399": "--plot-green", "#f59e0b": "--plot-amber", "#fbbf24": "--plot-yellow", "#22d3ee": "--plot-cyan",
+  "#94a3b8": "--plot-slate", "#e5e7eb": "--plot-moon", "#c4b5fd": "--plot-lavender"
+};
+function series (c) {
+  if (typeof c !== "string") return c;
+  const m = /^(#[0-9a-fA-F]{6})([0-9a-fA-F]{2})?$/.exec(c.trim());
+  if (!m) return c;
+  const v = SERIES[m[1].toLowerCase()];
+  if (!v) return c;
+  const themed = CSLTheme.color(v, m[1]);
+  return m[2] && /^#[0-9a-fA-F]{6}$/.test(themed) ? themed + m[2] : themed;
+};
+function seriesVar (c) {
+  const v = SERIES[String(c).trim().toLowerCase()];
+  return v ? "var(" + v + ")" : c;
+};
+
 window.CSLTheme = {
+  series: series,
+  seriesVar: seriesVar,
   current: effective,
   /* Read a CSS custom property (used by canvas drawing so colours follow the theme). */
   color: function (name, fallback) {

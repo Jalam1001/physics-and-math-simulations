@@ -30,6 +30,9 @@ canvas.touch-none{touch-action:none}
   --canvas-zero:rgba(255,255,255,0.25); --canvas-marker-45:rgba(255,255,255,0.3);
   --canvas-pivot:#e8edf7; --canvas-drag:#f8fafc; --canvas-token:#ffffff; --canvas-token-ring:#0b1020;
   --canvas-cur-ring:#e6fffb; --canvas-walker:rgba(255,255,255,0.85); --canvas-bc-fixed:#93c5fd;
+  --plot-teal:#4fd1c5; --plot-gold:#f6c453; --plot-red:#f87171; --plot-purple:#a78bfa; --plot-blue:#60a5fa;
+  --plot-orange:#fb923c; --plot-pink:#f472b6; --plot-lime:#a3e635; --plot-green:#34d399; --plot-amber:#f59e0b;
+  --plot-yellow:#fbbf24; --plot-cyan:#22d3ee; --plot-slate:#94a3b8; --plot-moon:#e5e7eb; --plot-lavender:#c4b5fd;
 }
 :root[data-theme="light"]{
   color-scheme: light;
@@ -43,10 +46,17 @@ canvas.touch-none{touch-action:none}
   --canvas-zero:rgba(15,23,42,0.3); --canvas-marker-45:rgba(15,23,42,0.35);
   --canvas-pivot:#0f172a; --canvas-drag:#0f172a; --canvas-token:#0f172a; --canvas-token-ring:#ffffff;
   --canvas-cur-ring:#0f766e; --canvas-walker:rgba(15,23,42,0.85); --canvas-bc-fixed:#1d4ed8;
+  --plot-teal:#0f766e; --plot-gold:#a16207; --plot-red:#b91c1c; --plot-purple:#6d28d9; --plot-blue:#1d4ed8;
+  --plot-orange:#c2410c; --plot-pink:#be185d; --plot-lime:#4d7c0f; --plot-green:#047857; --plot-amber:#b45309;
+  --plot-yellow:#a16207; --plot-cyan:#0e7490; --plot-slate:#475569; --plot-moon:#64748b; --plot-lavender:#6d28d9;
 }
 body{background-image:radial-gradient(1200px 500px at 50% -200px,var(--bg-glow) 0%,transparent 70%);}
-header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.theme-toggle{min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:.95rem;font-weight:600;cursor:pointer}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap}
+header.site .brand{min-width:0;flex:1 1 auto}
+.theme-toggle{flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:1.25rem;line-height:1;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:420px){header.site .brand{font-size:.98rem;gap:8px}}
+.btnrow.one{grid-template-columns:1fr;max-width:520px}
+.opts.spaced{margin-bottom:12px}
 .theme-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* ---------- Metadata-driven navigation ---------- */
