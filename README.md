@@ -202,7 +202,7 @@ GitHub Pages serves the `main` branch from the repository root.
 
 ## Rollback
 
-The tag [`v1.0-pre-refactor`](https://github.com/Jalam1001/physics-and-math-simulations/releases/tag/v1.0-pre-refactor) marks the site as it was before the refactoring, and the branch `archive/pre-refactor` keeps the same history. To inspect it: `git checkout v1.0-pre-refactor`. The release after verification is tagged `v2.0-computational-science-lab`.
+The tag [`v1.0-pre-refactor`](https://github.com/Jalam1001/physics-and-math-simulations/releases/tag/v1.0-pre-refactor) marks the site as it was before the refactoring, and the branch `archive/pre-refactor` keeps the same history. To inspect it: `git checkout v1.0-pre-refactor`. The completed refactoring is tagged `v2.0-computational-science-lab`.
 
 ## Documentation
 
