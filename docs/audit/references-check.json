@@ -1,0 +1,260 @@
+[
+ {
+  "url": "https://en.wikipedia.org/wiki/Monte_Carlo_method",
+  "status": 200,
+  "title": "Monte Carlo method - Wikipedia",
+  "final": "https://en.wikipedia.org/wiki/Monte_Carlo_method"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Law_of_large_numbers",
+  "status": 200,
+  "title": "Law of large numbers - Wikipedia",
+  "final": "https://en.wikipedia.org/wiki/Law_of_large_numbers"
+ },
+ {
+  "url": "https://mathworld.wolfram.com/MonteCarloMethod.html",
+  "status": 200,
+  "title": "Monte Carlo Method -- from Wolfram MathWorld",
+  "final": "https://mathworld.wolfram.com/MonteCarloMethod.html"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Markov_chain",
+  "status": 200,
+  "title": "Markov chain - Wikipedia",
+  "final": "https://en.wikipedia.org/wiki/Markov_chain"
+ },
+ {
+  "url": "https://mathworld.wolfram.com/MarkovChain.html",
+  "status": 200,
+  "title": "Markov Chain -- from Wolfram MathWorld",
+  "final": "https://mathworld.wolfram.com/MarkovChain.html"
+ },
+ {
+  "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/",
+  "status": 200,
+  "title": "Linear Algebra | Mathematics | MIT OpenCourseWare",
+  "final": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation",
+  "status": 200,
+  "title": "Schr\u00f6dinger equation - Wikipedia",
+  "final": "https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Quantum_tunnelling",
+  "status": 200,
+  "title": "Quantum tunnelling - Wikipedia",
+  "final": "https://en.wikipedia.org/wiki/Quantum_tunnelling"
+ },
+ {
+  "url": "https://mathworld.wolfram.com/SchroedingerEquation.html",
+  "status": 200,
+  "title": "Schr&ouml;dinger Equation -- from Wolfram MathWorld",
+  "final": "https://mathworld.wolfram.com/SchroedingerEquation.html"
+ },
+ {
+  "url": "https://openstax.org/books/university-physics-volume-3/pages/7-6-the-quantum-tunneling-of-particles-through-potential-barriers",
+  "status": 200,
+  "title": "7.6 The Quantum Tunneling of Particles through Potential Barriers - University Physics Volume 3 | Op",
+  "final": "https://openstax.org/books/university-physics-volume-3/pages/7-6-the-quantum-tunneling-of-particles-through-potential-barriers"
+ },
+ {
+  "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/",
+  "status": 200,
+  "title": "Quantum Physics I | Physics | MIT OpenCourseWare",
+  "final": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/"
+ },
+ {
+  "url": "https://phet.colorado.edu/en/simulations/quantum-tunneling",
+  "status": 200,
+  "title": "Quantum Tunneling and Wave Packets | Tunneling \u2022 Quantum Particles | PhET Simulations",
+  "final": "https://phet.colorado.edu/en/simulations/quantum-tunneling"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Double_pendulum",
+  "status": 200,
+  "title": "Double pendulum - Wikipedia",
+  "final": "https://en.wikipedia.org/wiki/Double_pendulum"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Chaos_theory",
+  "status": 200,
+  "title": "Chaos theory - Wikipedia",
+  "final": "https://en.wikipedia.org/wiki/Chaos_theory"
+ },
+ {
+  "url": "https://plato.stanford.edu/entries/chaos/",
+  "status": 200,
+  "title": "Chaos (Stanford Encyclopedia of Philosophy)",
+  "final": "https://plato.stanford.edu/entries/chaos/"
+ },
+ {
+  "url": "https://phet.colorado.edu/en/simulations/pendulum-lab",
+  "status": 200,
+  "title": "Pendulum Lab | Conservation of Energy \u2022 Period \u2022 Pendulum | PhET Simulations",
+  "final": "https://phet.colorado.edu/en/simulations/pendulum-lab"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Standing_wave",
+  "status": 200,
+  "title": "Standing wave - Wikipedia",
+  "final": "https://en.wikipedia.org/wiki/Standing_wave"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Vibrating_string",
+  "status": 200,
+  "title": "String vibration - Wikipedia",
+  "final": "https://en.wikipedia.org/wiki/Vibrating_string"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Euler%E2%80%93Bernoulli_beam_theory",
+  "status": 200,
+  "title": "Euler\u2013Bernoulli beam theory - Wikipedia",
+  "final": "https://en.wikipedia.org/wiki/Euler%E2%80%93Bernoulli_beam_theory"
+ },
+ {
+  "url": "https://mathworld.wolfram.com/WaveEquation1-Dimensional.html",
+  "status": 200,
+  "title": "Wave Equation--1-Dimensional -- from Wolfram MathWorld",
+  "final": "https://mathworld.wolfram.com/WaveEquation1-Dimensional.html"
+ },
+ {
+  "url": "https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance",
+  "status": 200,
+  "title": "16.6 Standing Waves and Resonance - University Physics Volume 1 | OpenStax",
+  "final": "https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Young%27s_interference_experiment",
+  "status": 200,
+  "title": "Young's interference experiment - Wikipedia",
+  "final": "https://en.wikipedia.org/wiki/Young%27s_interference_experiment"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Diffraction",
+  "status": 200,
+  "title": "Diffraction - Wikipedia",
+  "final": "https://en.wikipedia.org/wiki/Diffraction"
+ },
+ {
+  "url": "https://phet.colorado.edu/en/simulations/wave-interference",
+  "status": 200,
+  "title": "Wave Interference | Interference \u2022 Double Slit \u2022 Diffraction | PhET Simulations",
+  "final": "https://phet.colorado.edu/en/simulations/wave-interference"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Heat_equation",
+  "status": 200,
+  "title": "Heat equation - Wikipedia",
+  "final": "https://en.wikipedia.org/wiki/Heat_equation"
+ },
+ {
+  "url": "https://mathworld.wolfram.com/HeatConductionEquation.html",
+  "status": 200,
+  "title": "Heat Conduction Equation -- from Wolfram MathWorld",
+  "final": "https://mathworld.wolfram.com/HeatConductionEquation.html"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Ising_model",
+  "status": 200,
+  "title": "Ising model - Wikipedia",
+  "final": "https://en.wikipedia.org/wiki/Ising_model"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Metropolis%E2%80%93Hastings_algorithm",
+  "status": 200,
+  "title": "Metropolis\u2013Hastings algorithm - Wikipedia",
+  "final": "https://en.wikipedia.org/wiki/Metropolis%E2%80%93Hastings_algorithm"
+ },
+ {
+  "url": "https://mathworld.wolfram.com/IsingModel.html",
+  "status": 200,
+  "title": "Ising Model -- from Wolfram MathWorld",
+  "final": "https://mathworld.wolfram.com/IsingModel.html"
+ },
+ {
+  "url": "https://plato.stanford.edu/entries/statphys-statmech/",
+  "status": 200,
+  "title": "Philosophy of Statistical Mechanics (Stanford Encyclopedia of Philosophy)",
+  "final": "https://plato.stanford.edu/entries/statphys-statmech/"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Kepler%27s_laws_of_planetary_motion",
+  "status": 200,
+  "title": "Kepler's laws of planetary motion - Wikipedia",
+  "final": "https://en.wikipedia.org/wiki/Kepler%27s_laws_of_planetary_motion"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/N-body_problem",
+  "status": 200,
+  "title": "n-body problem - Wikipedia",
+  "final": "https://en.wikipedia.org/wiki/N-body_problem"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Three-body_problem",
+  "status": 200,
+  "title": "Three-body problem - Wikipedia",
+  "final": "https://en.wikipedia.org/wiki/Three-body_problem"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Gravity_assist",
+  "status": 200,
+  "title": "Gravity assist - Wikipedia",
+  "final": "https://en.wikipedia.org/wiki/Gravity_assist"
+ },
+ {
+  "url": "https://arxiv.org/abs/math/0011268",
+  "status": 200,
+  "title": "[math/0011268] A remarkable periodic solution of the three-body problem in the case of equal masses",
+  "final": "https://arxiv.org/abs/math/0011268"
+ },
+ {
+  "url": "https://mathworld.wolfram.com/n-BodyProblem.html",
+  "status": 200,
+  "title": "n-Body Problem -- from Wolfram MathWorld",
+  "final": "https://mathworld.wolfram.com/n-BodyProblem.html"
+ },
+ {
+  "url": "https://openstax.org/books/university-physics-volume-1/pages/13-5-keplers-laws-of-planetary-motion",
+  "status": 200,
+  "title": "13.5 Kepler's Laws of Planetary Motion - University Physics Volume 1 | OpenStax",
+  "final": "https://openstax.org/books/university-physics-volume-1/pages/13-5-keplers-laws-of-planetary-motion"
+ },
+ {
+  "url": "https://phet.colorado.edu/en/simulations/gravity-and-orbits",
+  "status": 200,
+  "title": "Gravity and Orbits | Gravitational Force \u2022 Circular Motion \u2022 Astronomy | PhET Simulations",
+  "final": "https://phet.colorado.edu/en/simulations/gravity-and-orbits"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Projectile_motion",
+  "status": 200,
+  "title": "Projectile motion - Wikipedia",
+  "final": "https://en.wikipedia.org/wiki/Projectile_motion"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Drag_(physics)",
+  "status": 200,
+  "title": "Drag (physics) - Wikipedia",
+  "final": "https://en.wikipedia.org/wiki/Drag_(physics)"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Terminal_velocity",
+  "status": 200,
+  "title": "Terminal velocity - Wikipedia",
+  "final": "https://en.wikipedia.org/wiki/Terminal_velocity"
+ },
+ {
+  "url": "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion",
+  "status": 200,
+  "title": "4.3 Projectile Motion - University Physics Volume 1 | OpenStax",
+  "final": "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion"
+ },
+ {
+  "url": "https://phet.colorado.edu/en/simulations/projectile-motion",
+  "status": 200,
+  "title": "Projectile Motion | Kinematics \u2022 Vectors \u2022 Projectile Motion | PhET Simulations",
+  "final": "https://phet.colorado.edu/en/simulations/projectile-motion"
+ }
+]

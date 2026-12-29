@@ -1,0 +1,13 @@
+200 https://jalam1001.github.io/physics-and-math-simulations/
+200 https://jalam1001.github.io/physics-and-math-simulations/monte-carlo/
+200 https://jalam1001.github.io/physics-and-math-simulations/markov-chain/
+200 https://jalam1001.github.io/physics-and-math-simulations/schrodinger/
+200 https://jalam1001.github.io/physics-and-math-simulations/double-pendulum/
+200 https://jalam1001.github.io/physics-and-math-simulations/vibrating-string-beam/
+200 https://jalam1001.github.io/physics-and-math-simulations/wave-interference/
+200 https://jalam1001.github.io/physics-and-math-simulations/heat-diffusion/
+200 https://jalam1001.github.io/physics-and-math-simulations/ising-model/
+200 https://jalam1001.github.io/physics-and-math-simulations/orbits-n-body/
+200 https://jalam1001.github.io/physics-and-math-simulations/projectile-drag/
+200 https://jalam1001.github.io/physics-and-math-simulations/assets/sim.js
+200 https://jalam1001.github.io/physics-and-math-simulations/assets/hub.js
