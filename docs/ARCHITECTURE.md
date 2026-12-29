@@ -23,7 +23,9 @@ This document describes the structure introduced in Phase B (structural refactor
 │   ├── sim.js                     window.PAMS helpers (canvas DPR, axes, loop, KaTeX init, theme colours)
 │   ├── theme.js                   Light/dark mode: system preference + persisted toggle
 │   ├── meta.js                    Breadcrumbs, Experiment, References, Connections, category pages
-│   └── hub.js                     Current hub card list (Phase C will replace it with metadata rendering)
+│   ├── landing.js                 Landing page: category cards and the All simulations browser
+│   ├── motifs.js                  SVG motifs for category cards
+│   └── hub.js                     Old hub card list, no longer loaded
 ├── tests/                         Regression harness, comparison script, baseline and results
 ├── docs/                          Phase A audit and this document
 ├── LICENSE                        MIT License, copyright (c) 2026 Javed Alam

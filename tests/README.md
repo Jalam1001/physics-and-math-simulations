@@ -8,3 +8,7 @@ Requires Python Playwright with Chromium.
 
 The last argument of baseline.py is the theme: dark, light or both. Use the live URL instead of localhost to check the deployed site.
 `baseline-pre-refactor.json` is the Phase A baseline recorded before the refactoring.
+
+Landing page checks (Phase C): category counts against `data/simulations.json`, filters, search, concept links, planned lists, internal links, overflow at 320/390/768/1280 in both themes.
+
+    python3 tests/landing.py http://localhost:18765/
