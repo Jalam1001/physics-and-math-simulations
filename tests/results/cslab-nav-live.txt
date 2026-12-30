@@ -1,0 +1,726 @@
+PASS crawl: 18 internal pages and 30 internal assets reachable from the landing page, all 200 []
+PASS crawl: 78 static fragment links point to existing ids []
+PASS crawl: every category and simulation page is reachable from the landing page (missing: [])
+PASS crawl: no unexpected internal pages (extra: [])
+PASS original public URLs return 200: [('/', 200), ('monte-carlo/', 200), ('markov-chain/', 200), ('schrodinger/', 200), ('double-pendulum/', 200), ('vibrating-string-beam/', 200), ('wave-interference/', 200), ('heat-diffusion/', 200), ('ising-model/', 200), ('orbits-n-body/', 200), ('projectile-drag/', 200)]
+INFO assets/hub.js status 404
+PASS dark 320px index: loads 200, console clean []
+PASS dark 320px index: no horizontal overflow
+PASS dark 320px index: theme dark
+PASS dark 320px index: navigation and controls >= 44 px []
+PASS dark 320px index: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 320px physics-mathematics/: loads 200, console clean []
+PASS dark 320px physics-mathematics/: no horizontal overflow
+PASS dark 320px physics-mathematics/: theme dark
+PASS dark 320px physics-mathematics/: navigation and controls >= 44 px []
+PASS dark 320px physics-mathematics/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 320px complex-systems/: loads 200, console clean []
+PASS dark 320px complex-systems/: no horizontal overflow
+PASS dark 320px complex-systems/: theme dark
+PASS dark 320px complex-systems/: navigation and controls >= 44 px []
+PASS dark 320px complex-systems/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 320px game-theory/: loads 200, console clean []
+PASS dark 320px game-theory/: no horizontal overflow
+PASS dark 320px game-theory/: theme dark
+PASS dark 320px game-theory/: navigation and controls >= 44 px []
+PASS dark 320px game-theory/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 320px information-theory/: loads 200, console clean []
+PASS dark 320px information-theory/: no horizontal overflow
+PASS dark 320px information-theory/: theme dark
+PASS dark 320px information-theory/: navigation and controls >= 44 px []
+PASS dark 320px information-theory/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 320px reinforcement-learning/: loads 200, console clean []
+PASS dark 320px reinforcement-learning/: no horizontal overflow
+PASS dark 320px reinforcement-learning/: theme dark
+PASS dark 320px reinforcement-learning/: navigation and controls >= 44 px []
+PASS dark 320px reinforcement-learning/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 320px monte-carlo/: loads 200, console clean []
+PASS dark 320px monte-carlo/: no horizontal overflow
+PASS dark 320px monte-carlo/: theme dark
+PASS dark 320px monte-carlo/: navigation and controls >= 44 px []
+PASS dark 320px monte-carlo/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 320px markov-chain/: loads 200, console clean []
+PASS dark 320px markov-chain/: no horizontal overflow
+PASS dark 320px markov-chain/: theme dark
+PASS dark 320px markov-chain/: navigation and controls >= 44 px []
+PASS dark 320px markov-chain/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 320px schrodinger/: loads 200, console clean []
+PASS dark 320px schrodinger/: no horizontal overflow
+PASS dark 320px schrodinger/: theme dark
+PASS dark 320px schrodinger/: navigation and controls >= 44 px []
+PASS dark 320px schrodinger/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 320px double-pendulum/: loads 200, console clean []
+PASS dark 320px double-pendulum/: no horizontal overflow
+PASS dark 320px double-pendulum/: theme dark
+PASS dark 320px double-pendulum/: navigation and controls >= 44 px []
+PASS dark 320px double-pendulum/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 320px vibrating-string-beam/: loads 200, console clean []
+PASS dark 320px vibrating-string-beam/: no horizontal overflow
+PASS dark 320px vibrating-string-beam/: theme dark
+PASS dark 320px vibrating-string-beam/: navigation and controls >= 44 px []
+PASS dark 320px vibrating-string-beam/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 320px wave-interference/: loads 200, console clean []
+PASS dark 320px wave-interference/: no horizontal overflow
+PASS dark 320px wave-interference/: theme dark
+PASS dark 320px wave-interference/: navigation and controls >= 44 px []
+PASS dark 320px wave-interference/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 320px heat-diffusion/: loads 200, console clean []
+PASS dark 320px heat-diffusion/: no horizontal overflow
+PASS dark 320px heat-diffusion/: theme dark
+PASS dark 320px heat-diffusion/: navigation and controls >= 44 px []
+PASS dark 320px heat-diffusion/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 320px ising-model/: loads 200, console clean []
+PASS dark 320px ising-model/: no horizontal overflow
+PASS dark 320px ising-model/: theme dark
+PASS dark 320px ising-model/: navigation and controls >= 44 px []
+PASS dark 320px ising-model/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 320px orbits-n-body/: loads 200, console clean []
+PASS dark 320px orbits-n-body/: no horizontal overflow
+PASS dark 320px orbits-n-body/: theme dark
+PASS dark 320px orbits-n-body/: navigation and controls >= 44 px []
+PASS dark 320px orbits-n-body/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 320px projectile-drag/: loads 200, console clean []
+PASS dark 320px projectile-drag/: no horizontal overflow
+PASS dark 320px projectile-drag/: theme dark
+PASS dark 320px projectile-drag/: navigation and controls >= 44 px []
+PASS dark 320px projectile-drag/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 320px complex-systems-lab/: loads 200, console clean []
+PASS dark 320px complex-systems-lab/: no horizontal overflow
+PASS dark 320px complex-systems-lab/: theme dark
+PASS dark 320px complex-systems-lab/: navigation and controls >= 44 px []
+PASS dark 320px complex-systems-lab/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 390px index: loads 200, console clean []
+PASS dark 390px index: no horizontal overflow
+PASS dark 390px index: theme dark
+PASS dark 390px index: navigation and controls >= 44 px []
+PASS dark 390px index: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 390px physics-mathematics/: loads 200, console clean []
+PASS dark 390px physics-mathematics/: no horizontal overflow
+PASS dark 390px physics-mathematics/: theme dark
+PASS dark 390px physics-mathematics/: navigation and controls >= 44 px []
+PASS dark 390px physics-mathematics/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 390px complex-systems/: loads 200, console clean []
+PASS dark 390px complex-systems/: no horizontal overflow
+PASS dark 390px complex-systems/: theme dark
+PASS dark 390px complex-systems/: navigation and controls >= 44 px []
+PASS dark 390px complex-systems/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 390px game-theory/: loads 200, console clean []
+PASS dark 390px game-theory/: no horizontal overflow
+PASS dark 390px game-theory/: theme dark
+PASS dark 390px game-theory/: navigation and controls >= 44 px []
+PASS dark 390px game-theory/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 390px information-theory/: loads 200, console clean []
+PASS dark 390px information-theory/: no horizontal overflow
+PASS dark 390px information-theory/: theme dark
+PASS dark 390px information-theory/: navigation and controls >= 44 px []
+PASS dark 390px information-theory/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 390px reinforcement-learning/: loads 200, console clean []
+PASS dark 390px reinforcement-learning/: no horizontal overflow
+PASS dark 390px reinforcement-learning/: theme dark
+PASS dark 390px reinforcement-learning/: navigation and controls >= 44 px []
+PASS dark 390px reinforcement-learning/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 390px monte-carlo/: loads 200, console clean []
+PASS dark 390px monte-carlo/: no horizontal overflow
+PASS dark 390px monte-carlo/: theme dark
+PASS dark 390px monte-carlo/: navigation and controls >= 44 px []
+PASS dark 390px monte-carlo/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 390px markov-chain/: loads 200, console clean []
+PASS dark 390px markov-chain/: no horizontal overflow
+PASS dark 390px markov-chain/: theme dark
+PASS dark 390px markov-chain/: navigation and controls >= 44 px []
+PASS dark 390px markov-chain/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 390px schrodinger/: loads 200, console clean []
+PASS dark 390px schrodinger/: no horizontal overflow
+PASS dark 390px schrodinger/: theme dark
+PASS dark 390px schrodinger/: navigation and controls >= 44 px []
+PASS dark 390px schrodinger/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 390px double-pendulum/: loads 200, console clean []
+PASS dark 390px double-pendulum/: no horizontal overflow
+PASS dark 390px double-pendulum/: theme dark
+PASS dark 390px double-pendulum/: navigation and controls >= 44 px []
+PASS dark 390px double-pendulum/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 390px vibrating-string-beam/: loads 200, console clean []
+PASS dark 390px vibrating-string-beam/: no horizontal overflow
+PASS dark 390px vibrating-string-beam/: theme dark
+PASS dark 390px vibrating-string-beam/: navigation and controls >= 44 px []
+PASS dark 390px vibrating-string-beam/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 390px wave-interference/: loads 200, console clean []
+PASS dark 390px wave-interference/: no horizontal overflow
+PASS dark 390px wave-interference/: theme dark
+PASS dark 390px wave-interference/: navigation and controls >= 44 px []
+PASS dark 390px wave-interference/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 390px heat-diffusion/: loads 200, console clean []
+PASS dark 390px heat-diffusion/: no horizontal overflow
+PASS dark 390px heat-diffusion/: theme dark
+PASS dark 390px heat-diffusion/: navigation and controls >= 44 px []
+PASS dark 390px heat-diffusion/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 390px ising-model/: loads 200, console clean []
+PASS dark 390px ising-model/: no horizontal overflow
+PASS dark 390px ising-model/: theme dark
+PASS dark 390px ising-model/: navigation and controls >= 44 px []
+PASS dark 390px ising-model/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 390px orbits-n-body/: loads 200, console clean []
+PASS dark 390px orbits-n-body/: no horizontal overflow
+PASS dark 390px orbits-n-body/: theme dark
+PASS dark 390px orbits-n-body/: navigation and controls >= 44 px []
+PASS dark 390px orbits-n-body/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 390px projectile-drag/: loads 200, console clean []
+PASS dark 390px projectile-drag/: no horizontal overflow
+PASS dark 390px projectile-drag/: theme dark
+PASS dark 390px projectile-drag/: navigation and controls >= 44 px []
+PASS dark 390px projectile-drag/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 390px complex-systems-lab/: loads 200, console clean []
+PASS dark 390px complex-systems-lab/: no horizontal overflow
+PASS dark 390px complex-systems-lab/: theme dark
+PASS dark 390px complex-systems-lab/: navigation and controls >= 44 px []
+PASS dark 390px complex-systems-lab/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 768px index: loads 200, console clean []
+PASS dark 768px index: no horizontal overflow
+PASS dark 768px index: theme dark
+PASS dark 768px index: navigation and controls >= 44 px []
+PASS dark 768px index: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 768px physics-mathematics/: loads 200, console clean []
+PASS dark 768px physics-mathematics/: no horizontal overflow
+PASS dark 768px physics-mathematics/: theme dark
+PASS dark 768px physics-mathematics/: navigation and controls >= 44 px []
+PASS dark 768px physics-mathematics/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 768px complex-systems/: loads 200, console clean []
+PASS dark 768px complex-systems/: no horizontal overflow
+PASS dark 768px complex-systems/: theme dark
+PASS dark 768px complex-systems/: navigation and controls >= 44 px []
+PASS dark 768px complex-systems/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 768px game-theory/: loads 200, console clean []
+PASS dark 768px game-theory/: no horizontal overflow
+PASS dark 768px game-theory/: theme dark
+PASS dark 768px game-theory/: navigation and controls >= 44 px []
+PASS dark 768px game-theory/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 768px information-theory/: loads 200, console clean []
+PASS dark 768px information-theory/: no horizontal overflow
+PASS dark 768px information-theory/: theme dark
+PASS dark 768px information-theory/: navigation and controls >= 44 px []
+PASS dark 768px information-theory/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 768px reinforcement-learning/: loads 200, console clean []
+PASS dark 768px reinforcement-learning/: no horizontal overflow
+PASS dark 768px reinforcement-learning/: theme dark
+PASS dark 768px reinforcement-learning/: navigation and controls >= 44 px []
+PASS dark 768px reinforcement-learning/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 768px monte-carlo/: loads 200, console clean []
+PASS dark 768px monte-carlo/: no horizontal overflow
+PASS dark 768px monte-carlo/: theme dark
+PASS dark 768px monte-carlo/: navigation and controls >= 44 px []
+PASS dark 768px monte-carlo/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 768px markov-chain/: loads 200, console clean []
+PASS dark 768px markov-chain/: no horizontal overflow
+PASS dark 768px markov-chain/: theme dark
+PASS dark 768px markov-chain/: navigation and controls >= 44 px []
+PASS dark 768px markov-chain/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 768px schrodinger/: loads 200, console clean []
+PASS dark 768px schrodinger/: no horizontal overflow
+PASS dark 768px schrodinger/: theme dark
+PASS dark 768px schrodinger/: navigation and controls >= 44 px []
+PASS dark 768px schrodinger/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 768px double-pendulum/: loads 200, console clean []
+PASS dark 768px double-pendulum/: no horizontal overflow
+PASS dark 768px double-pendulum/: theme dark
+PASS dark 768px double-pendulum/: navigation and controls >= 44 px []
+PASS dark 768px double-pendulum/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 768px vibrating-string-beam/: loads 200, console clean []
+PASS dark 768px vibrating-string-beam/: no horizontal overflow
+PASS dark 768px vibrating-string-beam/: theme dark
+PASS dark 768px vibrating-string-beam/: navigation and controls >= 44 px []
+PASS dark 768px vibrating-string-beam/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 768px wave-interference/: loads 200, console clean []
+PASS dark 768px wave-interference/: no horizontal overflow
+PASS dark 768px wave-interference/: theme dark
+PASS dark 768px wave-interference/: navigation and controls >= 44 px []
+PASS dark 768px wave-interference/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 768px heat-diffusion/: loads 200, console clean []
+PASS dark 768px heat-diffusion/: no horizontal overflow
+PASS dark 768px heat-diffusion/: theme dark
+PASS dark 768px heat-diffusion/: navigation and controls >= 44 px []
+PASS dark 768px heat-diffusion/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 768px ising-model/: loads 200, console clean []
+PASS dark 768px ising-model/: no horizontal overflow
+PASS dark 768px ising-model/: theme dark
+PASS dark 768px ising-model/: navigation and controls >= 44 px []
+PASS dark 768px ising-model/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 768px orbits-n-body/: loads 200, console clean []
+PASS dark 768px orbits-n-body/: no horizontal overflow
+PASS dark 768px orbits-n-body/: theme dark
+PASS dark 768px orbits-n-body/: navigation and controls >= 44 px []
+PASS dark 768px orbits-n-body/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 768px projectile-drag/: loads 200, console clean []
+PASS dark 768px projectile-drag/: no horizontal overflow
+PASS dark 768px projectile-drag/: theme dark
+PASS dark 768px projectile-drag/: navigation and controls >= 44 px []
+PASS dark 768px projectile-drag/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 768px complex-systems-lab/: loads 200, console clean []
+PASS dark 768px complex-systems-lab/: no horizontal overflow
+PASS dark 768px complex-systems-lab/: theme dark
+PASS dark 768px complex-systems-lab/: navigation and controls >= 44 px []
+PASS dark 768px complex-systems-lab/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 1280px index: loads 200, console clean []
+PASS dark 1280px index: no horizontal overflow
+PASS dark 1280px index: theme dark
+PASS dark 1280px index: navigation and controls >= 44 px []
+PASS dark 1280px index: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 1280px physics-mathematics/: loads 200, console clean []
+PASS dark 1280px physics-mathematics/: no horizontal overflow
+PASS dark 1280px physics-mathematics/: theme dark
+PASS dark 1280px physics-mathematics/: navigation and controls >= 44 px []
+PASS dark 1280px physics-mathematics/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 1280px complex-systems/: loads 200, console clean []
+PASS dark 1280px complex-systems/: no horizontal overflow
+PASS dark 1280px complex-systems/: theme dark
+PASS dark 1280px complex-systems/: navigation and controls >= 44 px []
+PASS dark 1280px complex-systems/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 1280px game-theory/: loads 200, console clean []
+PASS dark 1280px game-theory/: no horizontal overflow
+PASS dark 1280px game-theory/: theme dark
+PASS dark 1280px game-theory/: navigation and controls >= 44 px []
+PASS dark 1280px game-theory/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 1280px information-theory/: loads 200, console clean []
+PASS dark 1280px information-theory/: no horizontal overflow
+PASS dark 1280px information-theory/: theme dark
+PASS dark 1280px information-theory/: navigation and controls >= 44 px []
+PASS dark 1280px information-theory/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 1280px reinforcement-learning/: loads 200, console clean []
+PASS dark 1280px reinforcement-learning/: no horizontal overflow
+PASS dark 1280px reinforcement-learning/: theme dark
+PASS dark 1280px reinforcement-learning/: navigation and controls >= 44 px []
+PASS dark 1280px reinforcement-learning/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 1280px monte-carlo/: loads 200, console clean []
+PASS dark 1280px monte-carlo/: no horizontal overflow
+PASS dark 1280px monte-carlo/: theme dark
+PASS dark 1280px monte-carlo/: navigation and controls >= 44 px []
+PASS dark 1280px monte-carlo/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 1280px markov-chain/: loads 200, console clean []
+PASS dark 1280px markov-chain/: no horizontal overflow
+PASS dark 1280px markov-chain/: theme dark
+PASS dark 1280px markov-chain/: navigation and controls >= 44 px []
+PASS dark 1280px markov-chain/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 1280px schrodinger/: loads 200, console clean []
+PASS dark 1280px schrodinger/: no horizontal overflow
+PASS dark 1280px schrodinger/: theme dark
+PASS dark 1280px schrodinger/: navigation and controls >= 44 px []
+PASS dark 1280px schrodinger/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 1280px double-pendulum/: loads 200, console clean []
+PASS dark 1280px double-pendulum/: no horizontal overflow
+PASS dark 1280px double-pendulum/: theme dark
+PASS dark 1280px double-pendulum/: navigation and controls >= 44 px []
+PASS dark 1280px double-pendulum/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 1280px vibrating-string-beam/: loads 200, console clean []
+PASS dark 1280px vibrating-string-beam/: no horizontal overflow
+PASS dark 1280px vibrating-string-beam/: theme dark
+PASS dark 1280px vibrating-string-beam/: navigation and controls >= 44 px []
+PASS dark 1280px vibrating-string-beam/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 1280px wave-interference/: loads 200, console clean []
+PASS dark 1280px wave-interference/: no horizontal overflow
+PASS dark 1280px wave-interference/: theme dark
+PASS dark 1280px wave-interference/: navigation and controls >= 44 px []
+PASS dark 1280px wave-interference/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 1280px heat-diffusion/: loads 200, console clean []
+PASS dark 1280px heat-diffusion/: no horizontal overflow
+PASS dark 1280px heat-diffusion/: theme dark
+PASS dark 1280px heat-diffusion/: navigation and controls >= 44 px []
+PASS dark 1280px heat-diffusion/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 1280px ising-model/: loads 200, console clean []
+PASS dark 1280px ising-model/: no horizontal overflow
+PASS dark 1280px ising-model/: theme dark
+PASS dark 1280px ising-model/: navigation and controls >= 44 px []
+PASS dark 1280px ising-model/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 1280px orbits-n-body/: loads 200, console clean []
+PASS dark 1280px orbits-n-body/: no horizontal overflow
+PASS dark 1280px orbits-n-body/: theme dark
+PASS dark 1280px orbits-n-body/: navigation and controls >= 44 px []
+PASS dark 1280px orbits-n-body/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 1280px projectile-drag/: loads 200, console clean []
+PASS dark 1280px projectile-drag/: no horizontal overflow
+PASS dark 1280px projectile-drag/: theme dark
+PASS dark 1280px projectile-drag/: navigation and controls >= 44 px []
+PASS dark 1280px projectile-drag/: readable font sizes (body 17 px, text under 12 px: [])
+PASS dark 1280px complex-systems-lab/: loads 200, console clean []
+PASS dark 1280px complex-systems-lab/: no horizontal overflow
+PASS dark 1280px complex-systems-lab/: theme dark
+PASS dark 1280px complex-systems-lab/: navigation and controls >= 44 px []
+PASS dark 1280px complex-systems-lab/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 320px index: loads 200, console clean []
+PASS light 320px index: no horizontal overflow
+PASS light 320px index: theme light
+PASS light 320px index: navigation and controls >= 44 px []
+PASS light 320px index: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 320px physics-mathematics/: loads 200, console clean []
+PASS light 320px physics-mathematics/: no horizontal overflow
+PASS light 320px physics-mathematics/: theme light
+PASS light 320px physics-mathematics/: navigation and controls >= 44 px []
+PASS light 320px physics-mathematics/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 320px complex-systems/: loads 200, console clean []
+PASS light 320px complex-systems/: no horizontal overflow
+PASS light 320px complex-systems/: theme light
+PASS light 320px complex-systems/: navigation and controls >= 44 px []
+PASS light 320px complex-systems/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 320px game-theory/: loads 200, console clean []
+PASS light 320px game-theory/: no horizontal overflow
+PASS light 320px game-theory/: theme light
+PASS light 320px game-theory/: navigation and controls >= 44 px []
+PASS light 320px game-theory/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 320px information-theory/: loads 200, console clean []
+PASS light 320px information-theory/: no horizontal overflow
+PASS light 320px information-theory/: theme light
+PASS light 320px information-theory/: navigation and controls >= 44 px []
+PASS light 320px information-theory/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 320px reinforcement-learning/: loads 200, console clean []
+PASS light 320px reinforcement-learning/: no horizontal overflow
+PASS light 320px reinforcement-learning/: theme light
+PASS light 320px reinforcement-learning/: navigation and controls >= 44 px []
+PASS light 320px reinforcement-learning/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 320px monte-carlo/: loads 200, console clean []
+PASS light 320px monte-carlo/: no horizontal overflow
+PASS light 320px monte-carlo/: theme light
+PASS light 320px monte-carlo/: navigation and controls >= 44 px []
+PASS light 320px monte-carlo/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 320px markov-chain/: loads 200, console clean []
+PASS light 320px markov-chain/: no horizontal overflow
+PASS light 320px markov-chain/: theme light
+PASS light 320px markov-chain/: navigation and controls >= 44 px []
+PASS light 320px markov-chain/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 320px schrodinger/: loads 200, console clean []
+PASS light 320px schrodinger/: no horizontal overflow
+PASS light 320px schrodinger/: theme light
+PASS light 320px schrodinger/: navigation and controls >= 44 px []
+PASS light 320px schrodinger/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 320px double-pendulum/: loads 200, console clean []
+PASS light 320px double-pendulum/: no horizontal overflow
+PASS light 320px double-pendulum/: theme light
+PASS light 320px double-pendulum/: navigation and controls >= 44 px []
+PASS light 320px double-pendulum/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 320px vibrating-string-beam/: loads 200, console clean []
+PASS light 320px vibrating-string-beam/: no horizontal overflow
+PASS light 320px vibrating-string-beam/: theme light
+PASS light 320px vibrating-string-beam/: navigation and controls >= 44 px []
+PASS light 320px vibrating-string-beam/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 320px wave-interference/: loads 200, console clean []
+PASS light 320px wave-interference/: no horizontal overflow
+PASS light 320px wave-interference/: theme light
+PASS light 320px wave-interference/: navigation and controls >= 44 px []
+PASS light 320px wave-interference/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 320px heat-diffusion/: loads 200, console clean []
+PASS light 320px heat-diffusion/: no horizontal overflow
+PASS light 320px heat-diffusion/: theme light
+PASS light 320px heat-diffusion/: navigation and controls >= 44 px []
+PASS light 320px heat-diffusion/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 320px ising-model/: loads 200, console clean []
+PASS light 320px ising-model/: no horizontal overflow
+PASS light 320px ising-model/: theme light
+PASS light 320px ising-model/: navigation and controls >= 44 px []
+PASS light 320px ising-model/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 320px orbits-n-body/: loads 200, console clean []
+PASS light 320px orbits-n-body/: no horizontal overflow
+PASS light 320px orbits-n-body/: theme light
+PASS light 320px orbits-n-body/: navigation and controls >= 44 px []
+PASS light 320px orbits-n-body/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 320px projectile-drag/: loads 200, console clean []
+PASS light 320px projectile-drag/: no horizontal overflow
+PASS light 320px projectile-drag/: theme light
+PASS light 320px projectile-drag/: navigation and controls >= 44 px []
+PASS light 320px projectile-drag/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 320px complex-systems-lab/: loads 200, console clean []
+PASS light 320px complex-systems-lab/: no horizontal overflow
+PASS light 320px complex-systems-lab/: theme light
+PASS light 320px complex-systems-lab/: navigation and controls >= 44 px []
+PASS light 320px complex-systems-lab/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 390px index: loads 200, console clean []
+PASS light 390px index: no horizontal overflow
+PASS light 390px index: theme light
+PASS light 390px index: navigation and controls >= 44 px []
+PASS light 390px index: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 390px physics-mathematics/: loads 200, console clean []
+PASS light 390px physics-mathematics/: no horizontal overflow
+PASS light 390px physics-mathematics/: theme light
+PASS light 390px physics-mathematics/: navigation and controls >= 44 px []
+PASS light 390px physics-mathematics/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 390px complex-systems/: loads 200, console clean []
+PASS light 390px complex-systems/: no horizontal overflow
+PASS light 390px complex-systems/: theme light
+PASS light 390px complex-systems/: navigation and controls >= 44 px []
+PASS light 390px complex-systems/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 390px game-theory/: loads 200, console clean []
+PASS light 390px game-theory/: no horizontal overflow
+PASS light 390px game-theory/: theme light
+PASS light 390px game-theory/: navigation and controls >= 44 px []
+PASS light 390px game-theory/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 390px information-theory/: loads 200, console clean []
+PASS light 390px information-theory/: no horizontal overflow
+PASS light 390px information-theory/: theme light
+PASS light 390px information-theory/: navigation and controls >= 44 px []
+PASS light 390px information-theory/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 390px reinforcement-learning/: loads 200, console clean []
+PASS light 390px reinforcement-learning/: no horizontal overflow
+PASS light 390px reinforcement-learning/: theme light
+PASS light 390px reinforcement-learning/: navigation and controls >= 44 px []
+PASS light 390px reinforcement-learning/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 390px monte-carlo/: loads 200, console clean []
+PASS light 390px monte-carlo/: no horizontal overflow
+PASS light 390px monte-carlo/: theme light
+PASS light 390px monte-carlo/: navigation and controls >= 44 px []
+PASS light 390px monte-carlo/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 390px markov-chain/: loads 200, console clean []
+PASS light 390px markov-chain/: no horizontal overflow
+PASS light 390px markov-chain/: theme light
+PASS light 390px markov-chain/: navigation and controls >= 44 px []
+PASS light 390px markov-chain/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 390px schrodinger/: loads 200, console clean []
+PASS light 390px schrodinger/: no horizontal overflow
+PASS light 390px schrodinger/: theme light
+PASS light 390px schrodinger/: navigation and controls >= 44 px []
+PASS light 390px schrodinger/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 390px double-pendulum/: loads 200, console clean []
+PASS light 390px double-pendulum/: no horizontal overflow
+PASS light 390px double-pendulum/: theme light
+PASS light 390px double-pendulum/: navigation and controls >= 44 px []
+PASS light 390px double-pendulum/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 390px vibrating-string-beam/: loads 200, console clean []
+PASS light 390px vibrating-string-beam/: no horizontal overflow
+PASS light 390px vibrating-string-beam/: theme light
+PASS light 390px vibrating-string-beam/: navigation and controls >= 44 px []
+PASS light 390px vibrating-string-beam/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 390px wave-interference/: loads 200, console clean []
+PASS light 390px wave-interference/: no horizontal overflow
+PASS light 390px wave-interference/: theme light
+PASS light 390px wave-interference/: navigation and controls >= 44 px []
+PASS light 390px wave-interference/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 390px heat-diffusion/: loads 200, console clean []
+PASS light 390px heat-diffusion/: no horizontal overflow
+PASS light 390px heat-diffusion/: theme light
+PASS light 390px heat-diffusion/: navigation and controls >= 44 px []
+PASS light 390px heat-diffusion/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 390px ising-model/: loads 200, console clean []
+PASS light 390px ising-model/: no horizontal overflow
+PASS light 390px ising-model/: theme light
+PASS light 390px ising-model/: navigation and controls >= 44 px []
+PASS light 390px ising-model/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 390px orbits-n-body/: loads 200, console clean []
+PASS light 390px orbits-n-body/: no horizontal overflow
+PASS light 390px orbits-n-body/: theme light
+PASS light 390px orbits-n-body/: navigation and controls >= 44 px []
+PASS light 390px orbits-n-body/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 390px projectile-drag/: loads 200, console clean []
+PASS light 390px projectile-drag/: no horizontal overflow
+PASS light 390px projectile-drag/: theme light
+PASS light 390px projectile-drag/: navigation and controls >= 44 px []
+PASS light 390px projectile-drag/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 390px complex-systems-lab/: loads 200, console clean []
+PASS light 390px complex-systems-lab/: no horizontal overflow
+PASS light 390px complex-systems-lab/: theme light
+PASS light 390px complex-systems-lab/: navigation and controls >= 44 px []
+PASS light 390px complex-systems-lab/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 768px index: loads 200, console clean []
+PASS light 768px index: no horizontal overflow
+PASS light 768px index: theme light
+PASS light 768px index: navigation and controls >= 44 px []
+PASS light 768px index: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 768px physics-mathematics/: loads 200, console clean []
+PASS light 768px physics-mathematics/: no horizontal overflow
+PASS light 768px physics-mathematics/: theme light
+PASS light 768px physics-mathematics/: navigation and controls >= 44 px []
+PASS light 768px physics-mathematics/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 768px complex-systems/: loads 200, console clean []
+PASS light 768px complex-systems/: no horizontal overflow
+PASS light 768px complex-systems/: theme light
+PASS light 768px complex-systems/: navigation and controls >= 44 px []
+PASS light 768px complex-systems/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 768px game-theory/: loads 200, console clean []
+PASS light 768px game-theory/: no horizontal overflow
+PASS light 768px game-theory/: theme light
+PASS light 768px game-theory/: navigation and controls >= 44 px []
+PASS light 768px game-theory/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 768px information-theory/: loads 200, console clean []
+PASS light 768px information-theory/: no horizontal overflow
+PASS light 768px information-theory/: theme light
+PASS light 768px information-theory/: navigation and controls >= 44 px []
+PASS light 768px information-theory/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 768px reinforcement-learning/: loads 200, console clean []
+PASS light 768px reinforcement-learning/: no horizontal overflow
+PASS light 768px reinforcement-learning/: theme light
+PASS light 768px reinforcement-learning/: navigation and controls >= 44 px []
+PASS light 768px reinforcement-learning/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 768px monte-carlo/: loads 200, console clean []
+PASS light 768px monte-carlo/: no horizontal overflow
+PASS light 768px monte-carlo/: theme light
+PASS light 768px monte-carlo/: navigation and controls >= 44 px []
+PASS light 768px monte-carlo/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 768px markov-chain/: loads 200, console clean []
+PASS light 768px markov-chain/: no horizontal overflow
+PASS light 768px markov-chain/: theme light
+PASS light 768px markov-chain/: navigation and controls >= 44 px []
+PASS light 768px markov-chain/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 768px schrodinger/: loads 200, console clean []
+PASS light 768px schrodinger/: no horizontal overflow
+PASS light 768px schrodinger/: theme light
+PASS light 768px schrodinger/: navigation and controls >= 44 px []
+PASS light 768px schrodinger/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 768px double-pendulum/: loads 200, console clean []
+PASS light 768px double-pendulum/: no horizontal overflow
+PASS light 768px double-pendulum/: theme light
+PASS light 768px double-pendulum/: navigation and controls >= 44 px []
+PASS light 768px double-pendulum/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 768px vibrating-string-beam/: loads 200, console clean []
+PASS light 768px vibrating-string-beam/: no horizontal overflow
+PASS light 768px vibrating-string-beam/: theme light
+PASS light 768px vibrating-string-beam/: navigation and controls >= 44 px []
+PASS light 768px vibrating-string-beam/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 768px wave-interference/: loads 200, console clean []
+PASS light 768px wave-interference/: no horizontal overflow
+PASS light 768px wave-interference/: theme light
+PASS light 768px wave-interference/: navigation and controls >= 44 px []
+PASS light 768px wave-interference/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 768px heat-diffusion/: loads 200, console clean []
+PASS light 768px heat-diffusion/: no horizontal overflow
+PASS light 768px heat-diffusion/: theme light
+PASS light 768px heat-diffusion/: navigation and controls >= 44 px []
+PASS light 768px heat-diffusion/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 768px ising-model/: loads 200, console clean []
+PASS light 768px ising-model/: no horizontal overflow
+PASS light 768px ising-model/: theme light
+PASS light 768px ising-model/: navigation and controls >= 44 px []
+PASS light 768px ising-model/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 768px orbits-n-body/: loads 200, console clean []
+PASS light 768px orbits-n-body/: no horizontal overflow
+PASS light 768px orbits-n-body/: theme light
+PASS light 768px orbits-n-body/: navigation and controls >= 44 px []
+PASS light 768px orbits-n-body/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 768px projectile-drag/: loads 200, console clean []
+PASS light 768px projectile-drag/: no horizontal overflow
+PASS light 768px projectile-drag/: theme light
+PASS light 768px projectile-drag/: navigation and controls >= 44 px []
+PASS light 768px projectile-drag/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 768px complex-systems-lab/: loads 200, console clean []
+PASS light 768px complex-systems-lab/: no horizontal overflow
+PASS light 768px complex-systems-lab/: theme light
+PASS light 768px complex-systems-lab/: navigation and controls >= 44 px []
+PASS light 768px complex-systems-lab/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 1280px index: loads 200, console clean []
+PASS light 1280px index: no horizontal overflow
+PASS light 1280px index: theme light
+PASS light 1280px index: navigation and controls >= 44 px []
+PASS light 1280px index: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 1280px physics-mathematics/: loads 200, console clean []
+PASS light 1280px physics-mathematics/: no horizontal overflow
+PASS light 1280px physics-mathematics/: theme light
+PASS light 1280px physics-mathematics/: navigation and controls >= 44 px []
+PASS light 1280px physics-mathematics/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 1280px complex-systems/: loads 200, console clean []
+PASS light 1280px complex-systems/: no horizontal overflow
+PASS light 1280px complex-systems/: theme light
+PASS light 1280px complex-systems/: navigation and controls >= 44 px []
+PASS light 1280px complex-systems/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 1280px game-theory/: loads 200, console clean []
+PASS light 1280px game-theory/: no horizontal overflow
+PASS light 1280px game-theory/: theme light
+PASS light 1280px game-theory/: navigation and controls >= 44 px []
+PASS light 1280px game-theory/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 1280px information-theory/: loads 200, console clean []
+PASS light 1280px information-theory/: no horizontal overflow
+PASS light 1280px information-theory/: theme light
+PASS light 1280px information-theory/: navigation and controls >= 44 px []
+PASS light 1280px information-theory/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 1280px reinforcement-learning/: loads 200, console clean []
+PASS light 1280px reinforcement-learning/: no horizontal overflow
+PASS light 1280px reinforcement-learning/: theme light
+PASS light 1280px reinforcement-learning/: navigation and controls >= 44 px []
+PASS light 1280px reinforcement-learning/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 1280px monte-carlo/: loads 200, console clean []
+PASS light 1280px monte-carlo/: no horizontal overflow
+PASS light 1280px monte-carlo/: theme light
+PASS light 1280px monte-carlo/: navigation and controls >= 44 px []
+PASS light 1280px monte-carlo/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 1280px markov-chain/: loads 200, console clean []
+PASS light 1280px markov-chain/: no horizontal overflow
+PASS light 1280px markov-chain/: theme light
+PASS light 1280px markov-chain/: navigation and controls >= 44 px []
+PASS light 1280px markov-chain/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 1280px schrodinger/: loads 200, console clean []
+PASS light 1280px schrodinger/: no horizontal overflow
+PASS light 1280px schrodinger/: theme light
+PASS light 1280px schrodinger/: navigation and controls >= 44 px []
+PASS light 1280px schrodinger/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 1280px double-pendulum/: loads 200, console clean []
+PASS light 1280px double-pendulum/: no horizontal overflow
+PASS light 1280px double-pendulum/: theme light
+PASS light 1280px double-pendulum/: navigation and controls >= 44 px []
+PASS light 1280px double-pendulum/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 1280px vibrating-string-beam/: loads 200, console clean []
+PASS light 1280px vibrating-string-beam/: no horizontal overflow
+PASS light 1280px vibrating-string-beam/: theme light
+PASS light 1280px vibrating-string-beam/: navigation and controls >= 44 px []
+PASS light 1280px vibrating-string-beam/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 1280px wave-interference/: loads 200, console clean []
+PASS light 1280px wave-interference/: no horizontal overflow
+PASS light 1280px wave-interference/: theme light
+PASS light 1280px wave-interference/: navigation and controls >= 44 px []
+PASS light 1280px wave-interference/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 1280px heat-diffusion/: loads 200, console clean []
+PASS light 1280px heat-diffusion/: no horizontal overflow
+PASS light 1280px heat-diffusion/: theme light
+PASS light 1280px heat-diffusion/: navigation and controls >= 44 px []
+PASS light 1280px heat-diffusion/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 1280px ising-model/: loads 200, console clean []
+PASS light 1280px ising-model/: no horizontal overflow
+PASS light 1280px ising-model/: theme light
+PASS light 1280px ising-model/: navigation and controls >= 44 px []
+PASS light 1280px ising-model/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 1280px orbits-n-body/: loads 200, console clean []
+PASS light 1280px orbits-n-body/: no horizontal overflow
+PASS light 1280px orbits-n-body/: theme light
+PASS light 1280px orbits-n-body/: navigation and controls >= 44 px []
+PASS light 1280px orbits-n-body/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 1280px projectile-drag/: loads 200, console clean []
+PASS light 1280px projectile-drag/: no horizontal overflow
+PASS light 1280px projectile-drag/: theme light
+PASS light 1280px projectile-drag/: navigation and controls >= 44 px []
+PASS light 1280px projectile-drag/: readable font sizes (body 17 px, text under 12 px: [])
+PASS light 1280px complex-systems-lab/: loads 200, console clean []
+PASS light 1280px complex-systems-lab/: no horizontal overflow
+PASS light 1280px complex-systems-lab/: theme light
+PASS light 1280px complex-systems-lab/: navigation and controls >= 44 px []
+PASS light 1280px complex-systems-lab/: readable font sizes (body 17 px, text under 12 px: [])
+PASS journey dark: landing category card opens C.01 (https://jalam1001.github.io/physics-and-math-simulations/physics-mathematics/)
+PASS journey dark: category card opens Double Pendulum (https://jalam1001.github.io/physics-and-math-simulations/double-pendulum/)
+PASS journey dark: simulation breadcrumb [['Computational Science Laboratory', '../'], ['C.01 Physics and Mathematics', '../physics-mathematics/']]
+PASS journey dark: Connections section present
+PASS journey dark: concept chip opens the filtered browser (https://jalam1001.github.io/physics-and-math-simulations/?concept=chaos#all-simulations, pressed ['All categories', 'Chaos'], results ['Double Pendulum', 'Complex Systems Laboratory'])
+PASS journey dark: back returns to the simulation (https://jalam1001.github.io/physics-and-math-simulations/double-pendulum/)
+PASS journey dark: breadcrumb returns to the category
+PASS journey dark: footer link returns to the landing page (https://jalam1001.github.io/physics-and-math-simulations/)
+PASS journey dark: header brand links to the landing page
+PASS journey dark: Ising model Connections links to cross-listed C.01
+PASS journey dark: cross-link opens C.01 (https://jalam1001.github.io/physics-and-math-simulations/physics-mathematics/)
+PASS journey dark: related-simulation card opens https://jalam1001.github.io/physics-and-math-simulations/orbits-n-body/
+PASS journey dark: 4 related simulation cards in Connections
+PASS journey dark: table-of-contents link jumps to Connections (https://jalam1001.github.io/physics-and-math-simulations/double-pendulum/#connections)
+PASS journey dark: category concept chip opens the concept filter (https://jalam1001.github.io/physics-and-math-simulations/?concept=emergence#all-simulations)
+PASS journey dark: Other categories link opens a category (https://jalam1001.github.io/physics-and-math-simulations/complex-systems/)
+PASS journey dark: no console errors []
+PASS journey light: landing category card opens C.01 (https://jalam1001.github.io/physics-and-math-simulations/physics-mathematics/)
+PASS journey light: category card opens Double Pendulum (https://jalam1001.github.io/physics-and-math-simulations/double-pendulum/)
+PASS journey light: simulation breadcrumb [['Computational Science Laboratory', '../'], ['C.01 Physics and Mathematics', '../physics-mathematics/']]
+PASS journey light: Connections section present
+PASS journey light: concept chip opens the filtered browser (https://jalam1001.github.io/physics-and-math-simulations/?concept=chaos#all-simulations, pressed ['All categories', 'Chaos'], results ['Double Pendulum', 'Complex Systems Laboratory'])
+PASS journey light: back returns to the simulation (https://jalam1001.github.io/physics-and-math-simulations/double-pendulum/)
+PASS journey light: breadcrumb returns to the category
+PASS journey light: footer link returns to the landing page (https://jalam1001.github.io/physics-and-math-simulations/)
+PASS journey light: header brand links to the landing page
+PASS journey light: Ising model Connections links to cross-listed C.01
+PASS journey light: cross-link opens C.01 (https://jalam1001.github.io/physics-and-math-simulations/physics-mathematics/)
+PASS journey light: related-simulation card opens https://jalam1001.github.io/physics-and-math-simulations/orbits-n-body/
+PASS journey light: 4 related simulation cards in Connections
+PASS journey light: table-of-contents link jumps to Connections (https://jalam1001.github.io/physics-and-math-simulations/double-pendulum/#connections)
+PASS journey light: category concept chip opens the concept filter (https://jalam1001.github.io/physics-and-math-simulations/?concept=emergence#all-simulations)
+PASS journey light: Other categories link opens a category (https://jalam1001.github.io/physics-and-math-simulations/complex-systems/)
+PASS journey light: no console errors []
+PASS anchors: table-of-contents and in-page links on all simulation pages resolve []
+PASS concept links: 19 concept ids linked from simulation and category pages, all defined []
+PASS concept links: every linked concept shows at least one simulation []
+
+722 passed, 0 failed
+ALL NAVIGATION CHECKS PASSED

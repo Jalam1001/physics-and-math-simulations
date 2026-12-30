@@ -1,0 +1,23 @@
+monte-carlo match 
+markov-chain match 
+schrodinger match 
+double-pendulum DIFF ['energyDrift: 4.792323445241614e-10 -> 4.792841322974609e-10', 'separation_deg: 59.86942655956772 -> 58.557034353115405']
+vibrating-string-beam match 
+wave-interference match 
+heat-diffusion match 
+ising-model match 
+orbits-n-body match 
+projectile-drag match 
+monte-carlo@light match 
+markov-chain@light match 
+schrodinger@light match 
+double-pendulum@light match 
+vibrating-string-beam@light match 
+wave-interference@light match 
+heat-diffusion@light match 
+ising-model@light match 
+orbits-n-body@light match 
+projectile-drag@light match 
+PROBLEMS:
+  double-pendulum: energyDrift: 4.792323445241614e-10 -> 4.792841322974609e-10
+  double-pendulum: separation_deg: 59.86942655956772 -> 58.557034353115405

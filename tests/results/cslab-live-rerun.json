@@ -1,0 +1,2007 @@
+{
+  "label": "run",
+  "base_url": "https://jalam1001.github.io/physics-and-math-simulations/",
+  "generated": "2026-12-29T20:24:06",
+  "math_random": "seeded mulberry32 (seed 20261229) installed before page scripts",
+  "pages": {
+    "hub": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/",
+        "http_status": 200,
+        "theme": "dark",
+        "cards": [],
+        "topic_groups": [],
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/",
+        "http_status": 200,
+        "theme": "dark",
+        "cards": [],
+        "topic_groups": [],
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "monte-carlo": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/monte-carlo/",
+        "http_status": 200,
+        "theme": "dark",
+        "katex_elements": 59,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3What it does",
+          "4Interactive simulation",
+          "5Experiment",
+          "6References",
+          "7Connections"
+        ],
+        "animation": {
+          "readout": "pi-n",
+          "before": "0",
+          "after_2.5s": "5,655",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "#pi-start"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "observables": {
+          "seed": "baseline",
+          "pi_N": 100000,
+          "pi_hits": 78670,
+          "pi_estimate": 3.1468,
+          "pi_repeat_hits_equal": true,
+          "integral_default_fn": "sin",
+          "integral_N": 100000,
+          "integral_hits": 60687,
+          "integral_exact": 2
+        },
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/monte-carlo/",
+        "http_status": 200,
+        "theme": "dark",
+        "katex_elements": 59,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3What it does",
+          "4Interactive simulation",
+          "5Experiment",
+          "6References",
+          "7Connections"
+        ],
+        "animation": {
+          "readout": "pi-n",
+          "before": "0",
+          "after_2.5s": "5,655",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "#pi-start"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "markov-chain": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/markov-chain/",
+        "http_status": 200,
+        "theme": "dark",
+        "katex_elements": 49,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3What it does",
+          "4Interactive simulation",
+          "5Experiment",
+          "6References",
+          "7Connections"
+        ],
+        "animation": {
+          "readout": "mk-step",
+          "before": "0",
+          "after_2.5s": "7",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "#mk-run"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "observables": {
+          "weather": {
+            "pi": [
+              0.456522,
+              0.282609,
+              0.26087
+            ],
+            "limit": [
+              0.456522,
+              0.282609,
+              0.26087
+            ],
+            "absorbing": false
+          },
+          "two": {
+            "pi": [
+              0.714286,
+              0.285714
+            ],
+            "limit": [
+              0.714286,
+              0.285714
+            ],
+            "absorbing": false
+          },
+          "web": {
+            "pi": [
+              0.372527,
+              0.195824,
+              0.394149,
+              0.0375
+            ],
+            "limit": [
+              0.372527,
+              0.195824,
+              0.394149,
+              0.0375
+            ],
+            "absorbing": false
+          },
+          "ruin": {
+            "pi": [
+              0.5,
+              0,
+              0,
+              0,
+              0.5
+            ],
+            "limit": [
+              0.5,
+              0,
+              0,
+              0,
+              0.5
+            ],
+            "absorbing": true
+          },
+          "weather_seeded_run": {
+            "steps": 3000,
+            "visit_fractions": [
+              0.4565,
+              0.2826,
+              0.261
+            ],
+            "tv_readout": 0.0001
+          }
+        },
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/markov-chain/",
+        "http_status": 200,
+        "theme": "dark",
+        "katex_elements": 49,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3What it does",
+          "4Interactive simulation",
+          "5Experiment",
+          "6References",
+          "7Connections"
+        ],
+        "animation": {
+          "readout": "mk-step",
+          "before": "0",
+          "after_2.5s": "6",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "#mk-run"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "schrodinger": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/schrodinger/",
+        "http_status": 200,
+        "theme": "dark",
+        "katex_elements": 82,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "sq-time",
+          "before": "0.00",
+          "after_2.5s": "7.50",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "#sq-play"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "observables": {
+          "barrier": {
+            "t": 7.65,
+            "norm": 1,
+            "transmitted": 0.07924,
+            "reflected": 0.89706,
+            "V0": 5,
+            "bw": 1.0050000000000001,
+            "k0": 2.5,
+            "theoryT_at_E": 0.07382
+          },
+          "well_eigenstate": {
+            "t": 7.5,
+            "norm": 1,
+            "meanX": 5,
+            "E": 0.04918,
+            "E1_exact": 0.04935,
+            "meanX_start": 5.0
+          },
+          "free_packet": {
+            "t": 7.5,
+            "norm": 1
+          }
+        },
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/schrodinger/",
+        "http_status": 200,
+        "theme": "dark",
+        "katex_elements": 82,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "sq-time",
+          "before": "0.00",
+          "after_2.5s": "7.30",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "#sq-play"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "double-pendulum": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/double-pendulum/",
+        "http_status": 200,
+        "theme": "dark",
+        "katex_elements": 18,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "dp-time",
+          "before": "0.00",
+          "after_2.5s": "2.55",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "#dp-play"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "observables": {
+          "t": 10.06,
+          "energyDrift": 4.792841322974609e-10,
+          "separation_deg": 58.557034353115405,
+          "pendulums": 3,
+          "E_readout": "4.8e-10"
+        },
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/double-pendulum/",
+        "http_status": 200,
+        "theme": "dark",
+        "katex_elements": 18,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "dp-time",
+          "before": "0.00",
+          "after_2.5s": "2.55",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "#dp-play"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "vibrating-string-beam": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/vibrating-string-beam/",
+        "http_status": 200,
+        "theme": "dark",
+        "katex_elements": 38,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "vb-time",
+          "before": "0.71",
+          "after_2.5s": "2.22",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "auto"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "observables": {
+          "string": {
+            "freqs_relative": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "ampAtF1": 0.166618,
+            "ampMid": 0.004217,
+            "ampAtF2": 0.057891
+          },
+          "ss": {
+            "freqs_relative": [
+              1,
+              4,
+              9,
+              16,
+              25
+            ],
+            "ampAtF1": 0.165838,
+            "ampMid": 0.000816,
+            "ampAtF2": 0.014387
+          },
+          "cant": {
+            "freqs_relative": [
+              1,
+              6.267,
+              17.547,
+              34.386,
+              56.843
+            ],
+            "ampAtF1": 0.004728,
+            "ampMid": 0.000283,
+            "ampAtF2": 0.001788
+          }
+        },
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/vibrating-string-beam/",
+        "http_status": 200,
+        "theme": "dark",
+        "katex_elements": 38,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "vb-time",
+          "before": "0.71",
+          "after_2.5s": "2.21",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "auto"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "wave-interference": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/wave-interference/",
+        "http_status": 200,
+        "theme": "dark",
+        "katex_elements": 17,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "wi-lam",
+          "before": "1.04",
+          "after_2.5s": "1.04",
+          "readout_changed": false,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "auto"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "observables": {
+          "double": {
+            "correlation": 0.999927,
+            "lambda": 1.04
+          },
+          "single": {
+            "correlation": 1,
+            "lambda": 1.04
+          }
+        },
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/wave-interference/",
+        "http_status": 200,
+        "theme": "dark",
+        "katex_elements": 17,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "wi-lam",
+          "before": "1.04",
+          "after_2.5s": "1.04",
+          "readout_changed": false,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "auto"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "heat-diffusion": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/heat-diffusion/",
+        "http_status": 200,
+        "theme": "dark",
+        "katex_elements": 21,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "hd-time",
+          "before": "99.36",
+          "after_2.5s": "316.80",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "auto"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "observables": {
+          "spot_insulated": {
+            "t": 318.24,
+            "preset": "spot",
+            "min": 0.1,
+            "max": 5.35,
+            "avg": 1.57,
+            "nonFinite": 0,
+            "r": 0.24,
+            "heat_sum": 22619.47
+          },
+          "plates": {
+            "t": 129.6,
+            "preset": "plates",
+            "min": -100,
+            "max": 100,
+            "avg": 0,
+            "nonFinite": 0,
+            "r": 0.24
+          },
+          "spot_fixed_edges": {
+            "t": 131.04,
+            "preset": "spot",
+            "min": 0,
+            "max": 12.06,
+            "avg": 1.57,
+            "nonFinite": 0,
+            "r": 0.24,
+            "heat_sum": 22578.17,
+            "bc": "fixed"
+          }
+        },
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/heat-diffusion/",
+        "http_status": 200,
+        "theme": "dark",
+        "katex_elements": 21,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "hd-time",
+          "before": "103.68",
+          "after_2.5s": "321.12",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "auto"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "ising-model": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/ising-model/",
+        "http_status": 200,
+        "theme": "dark",
+        "katex_elements": 38,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "is-sweeps",
+          "before": "136",
+          "after_2.5s": "438",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "auto"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "observables": {
+          "Tc": 2.2692,
+          "absM_T1_5": 0.987,
+          "absM_T3_5": 0.063,
+          "exactM_T1_5": 0.986
+        },
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/ising-model/",
+        "http_status": 200,
+        "theme": "dark",
+        "katex_elements": 38,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "is-sweeps",
+          "before": "136",
+          "after_2.5s": "438",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "auto"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "orbits-n-body": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/orbits-n-body/",
+        "http_status": 200,
+        "theme": "dark",
+        "katex_elements": 18,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "ob-time",
+          "before": "1.17",
+          "after_2.5s": "3.68",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "auto"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "observables": {
+          "eightEnergyDrift": "5.89e-7",
+          "eightReturnDistance": 0,
+          "ellipseEnergyDrift": "2.95e-5",
+          "eight_live_drift_readout": "2.5e-7"
+        },
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/orbits-n-body/",
+        "http_status": 200,
+        "theme": "dark",
+        "katex_elements": 18,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "ob-time",
+          "before": "1.18",
+          "after_2.5s": "3.70",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "auto"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "projectile-drag": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/projectile-drag/",
+        "http_status": 200,
+        "theme": "dark",
+        "katex_elements": 26,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "pj-time",
+          "before": "1.42 s",
+          "after_2.5s": "4.35 s",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "auto"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "observables": {
+          "vacuumRange": 91.743,
+          "vacuumExact": 91.743,
+          "optVacuum": 45,
+          "optLinear": 40,
+          "optQuadratic": 39,
+          "rangeLinear": 63.1,
+          "rangeQuadratic": 41.55,
+          "t": 4.36
+        },
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/projectile-drag/",
+        "http_status": 200,
+        "theme": "dark",
+        "katex_elements": 26,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "pj-time",
+          "before": "1.40 s",
+          "after_2.5s": "4.35 s",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "auto"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "physics-mathematics": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/physics-mathematics/",
+        "http_status": 200,
+        "theme": "dark",
+        "cards": [
+          "Monte Carlo Simulation",
+          "Markov Chain Simulation",
+          "Schrödinger Equation Simulation",
+          "Double Pendulum",
+          "Vibrating String and Beam",
+          "Wave Interference",
+          "Heat Diffusion",
+          "Orbits and the N-Body Problem",
+          "Projectile Motion with Drag",
+          "Ising Model"
+        ],
+        "status": "ACTIVE",
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/physics-mathematics/",
+        "http_status": 200,
+        "theme": "dark",
+        "cards": [
+          "Monte Carlo Simulation",
+          "Markov Chain Simulation",
+          "Schrödinger Equation Simulation",
+          "Double Pendulum",
+          "Vibrating String and Beam",
+          "Wave Interference",
+          "Heat Diffusion",
+          "Orbits and the N-Body Problem",
+          "Projectile Motion with Drag",
+          "Ising Model"
+        ],
+        "status": "ACTIVE",
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "complex-systems": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/complex-systems/",
+        "http_status": 200,
+        "theme": "dark",
+        "cards": [
+          "Ising Model",
+          "Complex Systems Laboratory",
+          "Monte Carlo Simulation",
+          "Markov Chain Simulation",
+          "Double Pendulum",
+          "Heat Diffusion",
+          "Orbits and the N-Body Problem"
+        ],
+        "status": "ACTIVE",
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/complex-systems/",
+        "http_status": 200,
+        "theme": "dark",
+        "cards": [
+          "Ising Model",
+          "Complex Systems Laboratory",
+          "Monte Carlo Simulation",
+          "Markov Chain Simulation",
+          "Double Pendulum",
+          "Heat Diffusion",
+          "Orbits and the N-Body Problem"
+        ],
+        "status": "ACTIVE",
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "game-theory": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/game-theory/",
+        "http_status": 200,
+        "theme": "dark",
+        "cards": [],
+        "status": "PLANNED",
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/game-theory/",
+        "http_status": 200,
+        "theme": "dark",
+        "cards": [],
+        "status": "PLANNED",
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "information-theory": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/information-theory/",
+        "http_status": 200,
+        "theme": "dark",
+        "cards": [
+          "Markov Chain Simulation"
+        ],
+        "status": "PLANNED",
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/information-theory/",
+        "http_status": 200,
+        "theme": "dark",
+        "cards": [
+          "Markov Chain Simulation"
+        ],
+        "status": "PLANNED",
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "reinforcement-learning": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/reinforcement-learning/",
+        "http_status": 200,
+        "theme": "dark",
+        "cards": [
+          "Markov Chain Simulation"
+        ],
+        "status": "PLANNED",
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/reinforcement-learning/",
+        "http_status": 200,
+        "theme": "dark",
+        "cards": [
+          "Markov Chain Simulation"
+        ],
+        "status": "PLANNED",
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "hub@light": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/",
+        "http_status": 200,
+        "theme": "light",
+        "cards": [],
+        "topic_groups": [],
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/",
+        "http_status": 200,
+        "theme": "light",
+        "cards": [],
+        "topic_groups": [],
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "monte-carlo@light": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/monte-carlo/",
+        "http_status": 200,
+        "theme": "light",
+        "katex_elements": 59,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3What it does",
+          "4Interactive simulation",
+          "5Experiment",
+          "6References",
+          "7Connections"
+        ],
+        "animation": {
+          "readout": "pi-n",
+          "before": "0",
+          "after_2.5s": "5,655",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "#pi-start"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "observables": {
+          "seed": "baseline",
+          "pi_N": 100000,
+          "pi_hits": 78670,
+          "pi_estimate": 3.1468,
+          "pi_repeat_hits_equal": true,
+          "integral_default_fn": "sin",
+          "integral_N": 100000,
+          "integral_hits": 60687,
+          "integral_exact": 2
+        },
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/monte-carlo/",
+        "http_status": 200,
+        "theme": "light",
+        "katex_elements": 59,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3What it does",
+          "4Interactive simulation",
+          "5Experiment",
+          "6References",
+          "7Connections"
+        ],
+        "animation": {
+          "readout": "pi-n",
+          "before": "0",
+          "after_2.5s": "5,694",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "#pi-start"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "markov-chain@light": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/markov-chain/",
+        "http_status": 200,
+        "theme": "light",
+        "katex_elements": 49,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3What it does",
+          "4Interactive simulation",
+          "5Experiment",
+          "6References",
+          "7Connections"
+        ],
+        "animation": {
+          "readout": "mk-step",
+          "before": "0",
+          "after_2.5s": "6",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "#mk-run"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "observables": {
+          "weather": {
+            "pi": [
+              0.456522,
+              0.282609,
+              0.26087
+            ],
+            "limit": [
+              0.456522,
+              0.282609,
+              0.26087
+            ],
+            "absorbing": false
+          },
+          "two": {
+            "pi": [
+              0.714286,
+              0.285714
+            ],
+            "limit": [
+              0.714286,
+              0.285714
+            ],
+            "absorbing": false
+          },
+          "web": {
+            "pi": [
+              0.372527,
+              0.195824,
+              0.394149,
+              0.0375
+            ],
+            "limit": [
+              0.372527,
+              0.195824,
+              0.394149,
+              0.0375
+            ],
+            "absorbing": false
+          },
+          "ruin": {
+            "pi": [
+              0.5,
+              0,
+              0,
+              0,
+              0.5
+            ],
+            "limit": [
+              0.5,
+              0,
+              0,
+              0,
+              0.5
+            ],
+            "absorbing": true
+          },
+          "weather_seeded_run": {
+            "steps": 3000,
+            "visit_fractions": [
+              0.4565,
+              0.2826,
+              0.261
+            ],
+            "tv_readout": 0.0001
+          }
+        },
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/markov-chain/",
+        "http_status": 200,
+        "theme": "light",
+        "katex_elements": 49,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3What it does",
+          "4Interactive simulation",
+          "5Experiment",
+          "6References",
+          "7Connections"
+        ],
+        "animation": {
+          "readout": "mk-step",
+          "before": "0",
+          "after_2.5s": "6",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "#mk-run"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "schrodinger@light": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/schrodinger/",
+        "http_status": 200,
+        "theme": "light",
+        "katex_elements": 82,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "sq-time",
+          "before": "0.00",
+          "after_2.5s": "7.50",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "#sq-play"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "observables": {
+          "barrier": {
+            "t": 7.65,
+            "norm": 1,
+            "transmitted": 0.07924,
+            "reflected": 0.89706,
+            "V0": 5,
+            "bw": 1.0050000000000001,
+            "k0": 2.5,
+            "theoryT_at_E": 0.07382
+          },
+          "well_eigenstate": {
+            "t": 7.5,
+            "norm": 1,
+            "meanX": 5,
+            "E": 0.04918,
+            "E1_exact": 0.04935,
+            "meanX_start": 5.0
+          },
+          "free_packet": {
+            "t": 7.5,
+            "norm": 1
+          }
+        },
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/schrodinger/",
+        "http_status": 200,
+        "theme": "light",
+        "katex_elements": 82,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "sq-time",
+          "before": "0.00",
+          "after_2.5s": "7.45",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "#sq-play"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "double-pendulum@light": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/double-pendulum/",
+        "http_status": 200,
+        "theme": "light",
+        "katex_elements": 18,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "dp-time",
+          "before": "0.00",
+          "after_2.5s": "2.55",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "#dp-play"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "observables": {
+          "t": 10.05,
+          "energyDrift": 4.792323445241614e-10,
+          "separation_deg": 59.86942655956772,
+          "pendulums": 3,
+          "E_readout": "4.8e-10"
+        },
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/double-pendulum/",
+        "http_status": 200,
+        "theme": "light",
+        "katex_elements": 18,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "dp-time",
+          "before": "0.00",
+          "after_2.5s": "2.55",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "#dp-play"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "vibrating-string-beam@light": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/vibrating-string-beam/",
+        "http_status": 200,
+        "theme": "light",
+        "katex_elements": 38,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "vb-time",
+          "before": "0.67",
+          "after_2.5s": "2.17",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "auto"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "observables": {
+          "string": {
+            "freqs_relative": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "ampAtF1": 0.166618,
+            "ampMid": 0.004217,
+            "ampAtF2": 0.057891
+          },
+          "ss": {
+            "freqs_relative": [
+              1,
+              4,
+              9,
+              16,
+              25
+            ],
+            "ampAtF1": 0.165838,
+            "ampMid": 0.000816,
+            "ampAtF2": 0.014387
+          },
+          "cant": {
+            "freqs_relative": [
+              1,
+              6.267,
+              17.547,
+              34.386,
+              56.843
+            ],
+            "ampAtF1": 0.004728,
+            "ampMid": 0.000283,
+            "ampAtF2": 0.001788
+          }
+        },
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/vibrating-string-beam/",
+        "http_status": 200,
+        "theme": "light",
+        "katex_elements": 38,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "vb-time",
+          "before": "0.70",
+          "after_2.5s": "2.21",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "auto"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "wave-interference@light": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/wave-interference/",
+        "http_status": 200,
+        "theme": "light",
+        "katex_elements": 17,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "wi-lam",
+          "before": "1.04",
+          "after_2.5s": "1.04",
+          "readout_changed": false,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "auto"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "observables": {
+          "double": {
+            "correlation": 0.999927,
+            "lambda": 1.04
+          },
+          "single": {
+            "correlation": 1,
+            "lambda": 1.04
+          }
+        },
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/wave-interference/",
+        "http_status": 200,
+        "theme": "light",
+        "katex_elements": 17,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "wi-lam",
+          "before": "1.04",
+          "after_2.5s": "1.04",
+          "readout_changed": false,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "auto"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "heat-diffusion@light": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/heat-diffusion/",
+        "http_status": 200,
+        "theme": "light",
+        "katex_elements": 21,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "hd-time",
+          "before": "97.92",
+          "after_2.5s": "315.36",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "auto"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "observables": {
+          "spot_insulated": {
+            "t": 316.8,
+            "preset": "spot",
+            "min": 0.1,
+            "max": 5.37,
+            "avg": 1.57,
+            "nonFinite": 0,
+            "r": 0.24,
+            "heat_sum": 22619.47
+          },
+          "plates": {
+            "t": 129.6,
+            "preset": "plates",
+            "min": -100,
+            "max": 100,
+            "avg": 0,
+            "nonFinite": 0,
+            "r": 0.24
+          },
+          "spot_fixed_edges": {
+            "t": 129.6,
+            "preset": "spot",
+            "min": 0,
+            "max": 12.18,
+            "avg": 1.57,
+            "nonFinite": 0,
+            "r": 0.24,
+            "heat_sum": 22578.17,
+            "bc": "fixed"
+          }
+        },
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/heat-diffusion/",
+        "http_status": 200,
+        "theme": "light",
+        "katex_elements": 21,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "hd-time",
+          "before": "96.48",
+          "after_2.5s": "312.48",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "auto"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "ising-model@light": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/ising-model/",
+        "http_status": 200,
+        "theme": "light",
+        "katex_elements": 38,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "is-sweeps",
+          "before": "136",
+          "after_2.5s": "438",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "auto"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "observables": {
+          "Tc": 2.2692,
+          "absM_T1_5": 0.987,
+          "absM_T3_5": 0.063,
+          "exactM_T1_5": 0.986
+        },
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/ising-model/",
+        "http_status": 200,
+        "theme": "light",
+        "katex_elements": 38,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "is-sweeps",
+          "before": "134",
+          "after_2.5s": "436",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "auto"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "orbits-n-body@light": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/orbits-n-body/",
+        "http_status": 200,
+        "theme": "light",
+        "katex_elements": 18,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "ob-time",
+          "before": "1.15",
+          "after_2.5s": "3.67",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "auto"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "observables": {
+          "eightEnergyDrift": "5.89e-7",
+          "eightReturnDistance": 0,
+          "ellipseEnergyDrift": "2.95e-5",
+          "eight_live_drift_readout": "2.9e-7"
+        },
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/orbits-n-body/",
+        "http_status": 200,
+        "theme": "light",
+        "katex_elements": 18,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "ob-time",
+          "before": "1.17",
+          "after_2.5s": "3.68",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "auto"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "projectile-drag@light": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/projectile-drag/",
+        "http_status": 200,
+        "theme": "light",
+        "katex_elements": 26,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "pj-time",
+          "before": "1.46 s",
+          "after_2.5s": "4.36 s",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "auto"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "observables": {
+          "vacuumRange": 91.743,
+          "vacuumExact": 91.743,
+          "optVacuum": 45,
+          "optLinear": 40,
+          "optQuadratic": 39,
+          "rangeLinear": 63.1,
+          "rangeQuadratic": 41.55,
+          "t": 4.36
+        },
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/projectile-drag/",
+        "http_status": 200,
+        "theme": "light",
+        "katex_elements": 26,
+        "sections": [
+          "1Description",
+          "2Theory",
+          "3Solutions",
+          "4What it does",
+          "5Interactive simulation",
+          "6Experiment",
+          "7References",
+          "8Connections"
+        ],
+        "animation": {
+          "readout": "pj-time",
+          "before": "1.40 s",
+          "after_2.5s": "4.35 s",
+          "readout_changed": true,
+          "canvas_changed": true,
+          "advanced": true,
+          "started_by": "auto"
+        },
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "physics-mathematics@light": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/physics-mathematics/",
+        "http_status": 200,
+        "theme": "light",
+        "cards": [
+          "Monte Carlo Simulation",
+          "Markov Chain Simulation",
+          "Schrödinger Equation Simulation",
+          "Double Pendulum",
+          "Vibrating String and Beam",
+          "Wave Interference",
+          "Heat Diffusion",
+          "Orbits and the N-Body Problem",
+          "Projectile Motion with Drag",
+          "Ising Model"
+        ],
+        "status": "ACTIVE",
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/physics-mathematics/",
+        "http_status": 200,
+        "theme": "light",
+        "cards": [
+          "Monte Carlo Simulation",
+          "Markov Chain Simulation",
+          "Schrödinger Equation Simulation",
+          "Double Pendulum",
+          "Vibrating String and Beam",
+          "Wave Interference",
+          "Heat Diffusion",
+          "Orbits and the N-Body Problem",
+          "Projectile Motion with Drag",
+          "Ising Model"
+        ],
+        "status": "ACTIVE",
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "complex-systems@light": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/complex-systems/",
+        "http_status": 200,
+        "theme": "light",
+        "cards": [
+          "Ising Model",
+          "Complex Systems Laboratory",
+          "Monte Carlo Simulation",
+          "Markov Chain Simulation",
+          "Double Pendulum",
+          "Heat Diffusion",
+          "Orbits and the N-Body Problem"
+        ],
+        "status": "ACTIVE",
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/complex-systems/",
+        "http_status": 200,
+        "theme": "light",
+        "cards": [
+          "Ising Model",
+          "Complex Systems Laboratory",
+          "Monte Carlo Simulation",
+          "Markov Chain Simulation",
+          "Double Pendulum",
+          "Heat Diffusion",
+          "Orbits and the N-Body Problem"
+        ],
+        "status": "ACTIVE",
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "game-theory@light": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/game-theory/",
+        "http_status": 200,
+        "theme": "light",
+        "cards": [],
+        "status": "PLANNED",
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/game-theory/",
+        "http_status": 200,
+        "theme": "light",
+        "cards": [],
+        "status": "PLANNED",
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "information-theory@light": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/information-theory/",
+        "http_status": 200,
+        "theme": "light",
+        "cards": [
+          "Markov Chain Simulation"
+        ],
+        "status": "PLANNED",
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/information-theory/",
+        "http_status": 200,
+        "theme": "light",
+        "cards": [
+          "Markov Chain Simulation"
+        ],
+        "status": "PLANNED",
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    },
+    "reinforcement-learning@light": {
+      "phone": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/reinforcement-learning/",
+        "http_status": 200,
+        "theme": "light",
+        "cards": [
+          "Markov Chain Simulation"
+        ],
+        "status": "PLANNED",
+        "horizontal_overflow": false,
+        "scroll_width": 390,
+        "console_errors": [],
+        "failed_requests": []
+      },
+      "desktop": {
+        "url": "https://jalam1001.github.io/physics-and-math-simulations/reinforcement-learning/",
+        "http_status": 200,
+        "theme": "light",
+        "cards": [
+          "Markov Chain Simulation"
+        ],
+        "status": "PLANNED",
+        "horizontal_overflow": false,
+        "scroll_width": 1280,
+        "console_errors": [],
+        "failed_requests": []
+      }
+    }
+  },
+  "themes": [
+    "dark",
+    "light"
+  ],
+  "browser": "159.0.8154.6"
+}
