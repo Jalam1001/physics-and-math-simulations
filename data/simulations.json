@@ -492,5 +492,72 @@
       }
     ],
     "summary": "Vacuum parabola compared with linear and quadratic air drag (RK4), with a range-versus-angle plot showing the optimum launch angle dropping below 45°."
+  },
+  {
+    "id": "complex-systems-lab",
+    "title": "Complex Systems Laboratory",
+    "primary": "C.02",
+    "crossLinks": [],
+    "concepts": [
+      "emergence",
+      "nonlinearity",
+      "chaos",
+      "criticality",
+      "phase-transitions",
+      "synchronization",
+      "collective-intelligence",
+      "stochastic-processes",
+      "networks",
+      "feedback"
+    ],
+    "related": [
+      "ising-model",
+      "double-pendulum",
+      "heat-diffusion",
+      "markov-chain"
+    ],
+    "thumb": "complex-systems-lab",
+    "experiments": [
+      "Game of Life: load the Glider and step four times; its shape returns one cell further along the diagonal.",
+      "Elementary cellular automata: compare Rule 30, Rule 90 and Rule 110 and describe the random, fractal and interacting patterns.",
+      "Forest fire and percolation: reset at tree densities 0.45, 0.59 and 0.75 and note how often the fire crosses the forest near the threshold of about 0.593.",
+      "Kuramoto synchronization: raise the coupling K slowly from 0 and watch the order parameter r climb towards 1.",
+      "Logistic map: move r from 2.8 to 3.2, 3.5 and 3.9 and compare a fixed point, cycles and chaos on the bifurcation diagram."
+    ],
+    "path": "complex-systems-lab/",
+    "status": "live",
+    "references": [
+      {
+        "title": "NetLogo Models Library",
+        "url": "https://ccl.northwestern.edu/netlogo/models/",
+        "source": "Northwestern University CCL"
+      },
+      {
+        "title": "Elementary Cellular Automaton",
+        "url": "https://mathworld.wolfram.com/ElementaryCellularAutomaton.html",
+        "source": "Wolfram MathWorld"
+      },
+      {
+        "title": "Self-organized criticality: an explanation of 1/f noise (Bak, Tang and Wiesenfeld, 1987)",
+        "url": "https://doi.org/10.1103/PhysRevLett.59.381",
+        "source": "Physical Review Letters"
+      },
+      {
+        "title": "Boids: Flocks, Herds, and Schools",
+        "url": "https://www.red3d.com/cwr/boids/",
+        "source": "Craig Reynolds"
+      },
+      {
+        "title": "Collective dynamics of 'small-world' networks (Watts and Strogatz, 1998)",
+        "url": "https://doi.org/10.1038/30918",
+        "source": "Nature"
+      },
+      {
+        "title": "Simple mathematical models with very complicated dynamics (May, 1976)",
+        "url": "https://doi.org/10.1038/261459a0",
+        "source": "Nature"
+      }
+    ],
+    "summary": "Twelve complex-systems models in one laboratory: Game of Life, elementary cellular automata, Langton's ant, sandpile, forest fire and percolation, Turing patterns, boids, Kuramoto, Schelling, SIR on networks, small-world and scale-free networks, and the logistic map."
   }
 ]

@@ -1,0 +1,23 @@
+monte-carlo match 
+markov-chain match 
+schrodinger match 
+double-pendulum match 
+vibrating-string-beam match 
+wave-interference match 
+heat-diffusion DIFF ['spot_fixed_edges.heat_sum: 22578.17 -> 22580.74']
+ising-model match 
+orbits-n-body match 
+projectile-drag match 
+monte-carlo@light match 
+markov-chain@light match 
+schrodinger@light match 
+double-pendulum@light match 
+vibrating-string-beam@light match 
+wave-interference@light match 
+heat-diffusion@light DIFF ['spot_fixed_edges.heat_sum: 22578.17 -> 22580.74']
+ising-model@light match 
+orbits-n-body@light match 
+projectile-drag@light match 
+PROBLEMS:
+  heat-diffusion: spot_fixed_edges.heat_sum: 22578.17 -> 22580.74
+  heat-diffusion light: spot_fixed_edges.heat_sum: 22578.17 -> 22580.74

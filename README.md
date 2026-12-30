@@ -17,7 +17,7 @@ The landing page shows five category cards and, below them, an **All simulations
 | Code | Category | Page | Status | Description |
 |---|---|---|---|---|
 | C.01 | Physics and Mathematics | [physics-mathematics/](physics-mathematics/) | Active (9 simulations) | Classical and quantum mechanics, waves, heat and the mathematical methods used to model them, explored through interactive computational experiments. |
-| C.02 | Complex Systems | [complex-systems/](complex-systems/) | Active (1 simulation, 12 planned) | How simple rules and interactions produce collective behaviour: emergence, chaos, criticality and stochastic dynamics. |
+| C.02 | Complex Systems | [complex-systems/](complex-systems/) | Active (2 simulations: Ising model and the 12-model Complex Systems Laboratory) | How simple rules and interactions produce collective behaviour: emergence, chaos, criticality and stochastic dynamics. |
 | C.03 | Game Theory | [game-theory/](game-theory/) | Planned | Strategic interaction, cooperation, competition and equilibrium, studied with computational models. |
 | C.04 | Information Theory | [information-theory/](information-theory/) | Planned | Entropy, coding, communication and the measurement of information. |
 | C.05 | Reinforcement Learning | [reinforcement-learning/](reinforcement-learning/) | Planned | Agents that learn to act by trial and error, reward and feedback. |
@@ -48,7 +48,9 @@ Each simulation has one primary category and may be cross-linked from other cate
 |---|---|---|---|
 | Ising Model | [ising-model/](ising-model/) | C.01 | Two-dimensional Ising model simulated with Metropolis Monte Carlo: watch the order–disorder transition near Tc ≈ 2.269, with temperature and field sliders and live magnetization and energy plots. |
 
-Planned for the next project (not yet available): Game of Life, elementary cellular automata, Langton's ant, sandpile model, forest fire and percolation, Turing patterns, boids, Kuramoto model, Schelling segregation, SIR epidemics on networks, small-world and scale-free networks, logistic map.
+| Complex Systems Laboratory | [complex-systems-lab/](complex-systems-lab/) | | Twelve models behind one model selector and a shared Canvas interface: Game of Life ([standalone page](complex-systems-lab/game-of-life.html)), elementary cellular automata, Langton's ant, sandpile, forest fire and percolation, Turing patterns, boids, Kuramoto, Schelling, SIR on networks, small-world and scale-free networks, logistic map. |
+
+The laboratory was supplied as two files and integrated without changing its engines (see [complex-systems-lab/INTEGRATION.md](complex-systems-lab/INTEGRATION.md) and [validation.txt](complex-systems-lab/validation.txt)). Each model can be linked directly with `complex-systems-lab/?model=<slug>`, where the slug is one of `game-of-life`, `elementary-ca`, `langtons-ant`, `sandpile`, `forest-fire`, `turing-patterns`, `boids`, `kuramoto`, `schelling`, `sir-network`, `networks`, `logistic-map`. The C.02 category page lists all twelve as available, from `labModels` in `data/categories.json`. Known limits: random models other than Game of Life are not seeded, network rewiring is a simplified Watts–Strogatz-style model, there is no GPU acceleration, and the model canvases keep a dark background in both themes.
 
 ### C.03 Game Theory, C.04 Information Theory, C.05 Reinforcement Learning
 
@@ -60,6 +62,8 @@ Planned. These categories have their own pages, marked as planned, and will be f
 index.html                  Landing page: category cards and the All simulations browser
 physics-mathematics/        C.01 category page
 complex-systems/            C.02 category page
+complex-systems-lab/        Complex Systems Laboratory: 12 models (index.html) + Game of Life page
+tools/build_static.js       Pre-renders category pages and landing content from data/*.json; stamps ?v= cache-busting
 game-theory/                C.03 category page (planned)
 information-theory/         C.04 category page (planned)
 reinforcement-learning/     C.05 category page (planned)
@@ -163,7 +167,7 @@ Pages follow the device setting (`prefers-color-scheme`). The header toggle swit
 3. **Write the sections** in the standard order: Description, Theory, Solutions (if relevant), What it does, Interactive simulation. Update the table of contents. Experiment, References and Connections are appended by `meta.js`.
 4. **Use the shared helpers.** Use `PAMS.fitCanvas`, `PAMS.createLoop` and the other helpers, and read canvas colours with `PAMS.color("--canvas-…", fallback)` or `CSLTheme.series(…)` so both themes work. Keep controls at least 44 px and the drawing light enough for a low-cost Android phone.
 5. **Add metadata.** Add one entry to `data/simulations.json` with `id`, `title`, `path`, `primary` category, `crossLinks`, `concepts`, `summary`, `related`, `experiments`, `references` and `status: "live"`. Add any new concept to `data/concepts.json`. If this is the first live simulation in a planned category, set that category's `status` to `"active"` in `data/categories.json`. The landing page, browser, category pages and counts update from the data.
-6. **Link it without JavaScript.** Add the page to the `<noscript>` list in `index.html`.
+6. **Pre-render and bump the version.** Bump `VERSION` in `tools/build_static.js` and run `node tools/build_static.js`. It writes the landing cards, the All simulations list and the category pages statically from the data, so they work without JavaScript, and stamps `?v=<VERSION>` on shared CSS/JS references so phones do not mix cached old files with new pages. `node tools/build_static.js --check` fails if a page is out of date.
 7. **Test.** Add the simulation to `tests/baseline.py` and record its observables. Then run the checks below locally, including phone widths in both themes, and check the browser console.
 8. **Check script tags.** Make sure no closing script tag is escaped:
    ~~~
@@ -187,11 +191,13 @@ python3 tests/baseline.py http://localhost:18765/ tests/results/run.json run bot
 python3 tests/compare.py tests/baseline-pre-refactor.json tests/results/run.json
 python3 tests/landing.py http://localhost:18765/
 python3 tests/navigation.py http://localhost:18765/
+python3 tests/complex_lab.py http://localhost:18765/
 ~~~
 
 - `baseline.py` loads every page at phone 390×844 and desktop 1280×800, in dark, light or both themes, and records HTTP status, console errors, failed requests, overflow, KaTeX count, animation progress and scientific observables. `Math.random` is seeded before page scripts run.
 - `compare.py` checks the observables against `tests/baseline-pre-refactor.json`, the baseline recorded before the refactoring.
 - `landing.py` checks the landing page: card counts against the data, filters, search, concept links, planned lists, links, overflow at 320/390/768/1280 in both themes.
+- `complex_lab.py` checks the Complex Systems Laboratory (all 12 models switch and run, sliders, references, deep links, Game of Life page, navigation) at 390×844 and 1280×900 in both themes, and loads the landing page and the five category pages with JavaScript disabled to confirm the pre-rendered content is there.
 - `navigation.py` crawls all internal links from the landing page (status, anchors, orphans), checks the original public URLs, touch-target sizes, font sizes and a tap-through journey on a phone.
 
 Use the live URL instead of localhost to check the deployed site. See [tests/README.md](tests/README.md).

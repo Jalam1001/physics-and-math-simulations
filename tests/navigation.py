@@ -93,12 +93,16 @@ for u, t in frag_links:
 check(not anchor_bad, f"crawl: {anchor_n} static fragment links point to existing ids {anchor_bad}")
 
 expected_pages = {BASE} | {BASE + c["slug"] + "/" for c in cats} | {BASE + s["path"] for s in sims}
+# pages linked from a category's labModels list (C.02: the Game of Life page inside complex-systems-lab/)
+expected_pages |= {BASE + m["path"].split("?")[0] for c in cats for m in (c.get("labModels") or {}).get("items", [])}
 missing = sorted(expected_pages - set(pages))
 extra = sorted(set(pages) - expected_pages)
 check(not missing, f"crawl: every category and simulation page is reachable from the landing page (missing: {missing})")
 check(not extra, f"crawl: no unexpected internal pages (extra: {extra})")
 
-original = [""] + [s["path"] for s in sims]
+# the 11 public URLs that existed before the refactoring (landing + 10 simulations)
+original = ["", "monte-carlo/", "markov-chain/", "schrodinger/", "double-pendulum/", "vibrating-string-beam/", "wave-interference/",
+            "heat-diffusion/", "ising-model/", "orbits-n-body/", "projectile-drag/"]
 orig = [(p or "/", fetch(BASE + p)[0]) for p in original]
 check(len(original) == 11 and all(s == 200 for _, s in orig), f"original public URLs return 200: {orig}")
 
@@ -188,7 +192,7 @@ with sync_playwright() as p:
         pg.wait_for_timeout(400)
         pressed = pg.eval_on_selector_all('.chip-btn[aria-pressed="true"]', "els => els.map(e => e.textContent.trim())")
         results = pg.eval_on_selector_all(".sim-result h3", "els => els.map(e => e.textContent.trim())")
-        check("concept=chaos" in pg.url and "Chaos" in pressed and results == ["Double Pendulum"],
+        check("concept=chaos" in pg.url and "Chaos" in pressed and results == [s["title"] for s in sims if "chaos" in (s.get("concepts") or [])],
               f"{T}: concept chip opens the filtered browser ({pg.url}, pressed {pressed}, results {results})")
         pg.go_back()
         pg.wait_for_load_state("networkidle")

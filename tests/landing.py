@@ -118,9 +118,11 @@ with sync_playwright() as p:
                 check(not ov, f"{tag}: {c['slug']} no horizontal overflow")
                 check(not errs, f"{tag}: {c['slug']} console clean {errs}")
                 if c["id"] == "C.02":
-                    planned = pg.evaluate("[...document.querySelectorAll('#cat-planned li')].map(li => li.firstChild.textContent)")
-                    links = pg.locator("#cat-planned a").count()
-                    check(planned == c.get("comingNext", []) and len(planned) == 12 and links == 0, f"{tag}: C.02 planned list {len(planned)} items, {links} links")
+                    # after the lab integration the 12 C.02 models are available (linked), not planned
+                    planned = pg.locator("#cat-planned li").count()
+                    models = pg.evaluate("[...document.querySelectorAll('#cat-models li a')].map(a => [a.textContent, a.getAttribute('href')])")
+                    want = [[m["title"], "../" + m["path"]] for m in c["labModels"]["items"]]
+                    check(planned == 0 and models == want and len(models) == 12, f"{tag}: C.02 lists {len(models)} available lab models, {planned} planned")
                 chips = pg.evaluate("[...document.querySelectorAll('#cat-concepts a.chip')].map(a => a.getAttribute('href'))")
                 if chips:
                     check(all("concept=" in h for h in chips), f"{tag}: {c['slug']} concept chips link to filter")

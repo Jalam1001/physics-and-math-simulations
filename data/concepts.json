@@ -78,5 +78,20 @@
     "id": "conservation-laws",
     "label": "Conservation laws",
     "description": "Quantities such as energy, probability or angular momentum that stay constant."
+  },
+  {
+    "id": "synchronization",
+    "label": "Synchronization",
+    "description": "Coupled units, such as oscillators or agents, falling into a common rhythm or direction."
+  },
+  {
+    "id": "collective-intelligence",
+    "label": "Collective intelligence",
+    "description": "Group-level behaviour, such as flocking or self-organized structure, that no single agent plans or controls."
+  },
+  {
+    "id": "networks",
+    "label": "Networks",
+    "description": "Nodes joined by links, where the pattern of connections shapes spreading, reach and robustness."
   }
 ]
