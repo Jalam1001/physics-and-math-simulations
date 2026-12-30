@@ -1,0 +1,536 @@
+PASS dark 320px: title
+PASS dark 320px: subtitle
+PASS dark 320px: theme applied (dark)
+PASS dark 320px: landing no horizontal overflow
+PASS dark 320px: old topic grouping removed
+PASS dark 320px: five category cards
+PASS dark 320px: C.01 counts primary 9/9, cross 1/1
+PASS dark 320px: C.01 status Active
+PASS dark 320px: C.01 motif
+PASS dark 320px: C.02 counts primary 2/2, cross 5/5
+PASS dark 320px: C.02 status Active
+PASS dark 320px: C.02 motif
+PASS dark 320px: C.03 counts primary 0/0, cross 0/0
+PASS dark 320px: C.03 status Planned
+PASS dark 320px: C.03 motif
+PASS dark 320px: C.04 counts primary 0/0, cross 1/1
+PASS dark 320px: C.04 status Planned
+PASS dark 320px: C.04 motif
+PASS dark 320px: C.05 counts primary 0/0, cross 1/1
+PASS dark 320px: C.05 status Planned
+PASS dark 320px: C.05 motif
+PASS dark 320px: browser lists 11 of 11 simulations
+PASS dark 320px: landing console clean []
+PASS dark 320px: physics-mathematics no horizontal overflow
+PASS dark 320px: physics-mathematics console clean []
+PASS dark 320px: physics-mathematics concept chips link to filter
+PASS dark 320px: complex-systems no horizontal overflow
+PASS dark 320px: complex-systems console clean []
+PASS dark 320px: C.02 lists 12 available lab models, 0 planned
+PASS dark 320px: complex-systems concept chips link to filter
+PASS dark 320px: game-theory no horizontal overflow
+PASS dark 320px: game-theory console clean []
+PASS dark 320px: information-theory no horizontal overflow
+PASS dark 320px: information-theory console clean []
+PASS dark 320px: information-theory concept chips link to filter
+PASS dark 320px: reinforcement-learning no horizontal overflow
+PASS dark 320px: reinforcement-learning console clean []
+PASS dark 320px: reinforcement-learning concept chips link to filter
+PASS dark 320px: monte-carlo no horizontal overflow
+PASS dark 320px: monte-carlo console clean []
+PASS dark 320px: markov-chain no horizontal overflow
+PASS dark 320px: markov-chain console clean []
+PASS dark 320px: schrodinger no horizontal overflow
+PASS dark 320px: schrodinger console clean []
+PASS dark 320px: double-pendulum no horizontal overflow
+PASS dark 320px: double-pendulum console clean []
+PASS dark 320px: vibrating-string-beam no horizontal overflow
+PASS dark 320px: vibrating-string-beam console clean []
+PASS dark 320px: wave-interference no horizontal overflow
+PASS dark 320px: wave-interference console clean []
+PASS dark 320px: heat-diffusion no horizontal overflow
+PASS dark 320px: heat-diffusion console clean []
+PASS dark 320px: ising-model no horizontal overflow
+PASS dark 320px: ising-model console clean []
+PASS dark 320px: orbits-n-body no horizontal overflow
+PASS dark 320px: orbits-n-body console clean []
+PASS dark 320px: projectile-drag no horizontal overflow
+PASS dark 320px: projectile-drag console clean []
+PASS dark 320px: complex-systems-lab no horizontal overflow
+PASS dark 320px: complex-systems-lab console clean []
+PASS dark 390px: title
+PASS dark 390px: subtitle
+PASS dark 390px: theme applied (dark)
+PASS dark 390px: landing no horizontal overflow
+PASS dark 390px: old topic grouping removed
+PASS dark 390px: five category cards
+PASS dark 390px: C.01 counts primary 9/9, cross 1/1
+PASS dark 390px: C.01 status Active
+PASS dark 390px: C.01 motif
+PASS dark 390px: C.02 counts primary 2/2, cross 5/5
+PASS dark 390px: C.02 status Active
+PASS dark 390px: C.02 motif
+PASS dark 390px: C.03 counts primary 0/0, cross 0/0
+PASS dark 390px: C.03 status Planned
+PASS dark 390px: C.03 motif
+PASS dark 390px: C.04 counts primary 0/0, cross 1/1
+PASS dark 390px: C.04 status Planned
+PASS dark 390px: C.04 motif
+PASS dark 390px: C.05 counts primary 0/0, cross 1/1
+PASS dark 390px: C.05 status Planned
+PASS dark 390px: C.05 motif
+PASS dark 390px: browser lists 11 of 11 simulations
+PASS dark 390px: landing console clean []
+PASS dark 390px: concept=chaos -> ['Double Pendulum', 'Complex Systems Laboratory']
+PASS dark 390px: chaos chip pressed
+PASS dark 390px: C.02 + chaos -> ['Double Pendulum', 'Complex Systems Laboratory']
+PASS dark 390px: URL reflects filters (http://localhost:18765/?category=C.02&concept=chaos)
+PASS dark 390px: clear filters restores all
+PASS dark 390px: search ising -> ['Ising Model']
+PASS dark 390px: empty search shows no-results message
+PASS dark 390px: hash #concept=entropy -> ['Heat Diffusion', 'Markov Chain Simulation']
+PASS dark 390px: physics-mathematics no horizontal overflow
+PASS dark 390px: physics-mathematics console clean []
+PASS dark 390px: physics-mathematics concept chips link to filter
+PASS dark 390px: complex-systems no horizontal overflow
+PASS dark 390px: complex-systems console clean []
+PASS dark 390px: C.02 lists 12 available lab models, 0 planned
+PASS dark 390px: complex-systems concept chips link to filter
+PASS dark 390px: game-theory no horizontal overflow
+PASS dark 390px: game-theory console clean []
+PASS dark 390px: information-theory no horizontal overflow
+PASS dark 390px: information-theory console clean []
+PASS dark 390px: information-theory concept chips link to filter
+PASS dark 390px: reinforcement-learning no horizontal overflow
+PASS dark 390px: reinforcement-learning console clean []
+PASS dark 390px: reinforcement-learning concept chips link to filter
+PASS dark 390px: monte-carlo no horizontal overflow
+PASS dark 390px: monte-carlo console clean []
+PASS dark 390px: monte-carlo concept chips are filter links ['A:../?concept=stochastic-processes#all-simulations', 'A:../?concept=numerical-methods#all-simulations']
+PASS dark 390px: markov-chain no horizontal overflow
+PASS dark 390px: markov-chain console clean []
+PASS dark 390px: markov-chain concept chips are filter links ['A:../?concept=stochastic-processes#all-simulations', 'A:../?concept=entropy#all-simulations']
+PASS dark 390px: schrodinger no horizontal overflow
+PASS dark 390px: schrodinger console clean []
+PASS dark 390px: schrodinger concept chips are filter links ['A:../?concept=quantum#all-simulations', 'A:../?concept=waves#all-simulations', 'A:../?concept=conservation-laws#all-simulations']
+PASS dark 390px: double-pendulum no horizontal overflow
+PASS dark 390px: double-pendulum console clean []
+PASS dark 390px: double-pendulum concept chips are filter links ['A:../?concept=chaos#all-simulations', 'A:../?concept=nonlinearity#all-simulations', 'A:../?concept=conservation-laws#all-simulations']
+PASS dark 390px: vibrating-string-beam no horizontal overflow
+PASS dark 390px: vibrating-string-beam console clean []
+PASS dark 390px: vibrating-string-beam concept chips are filter links ['A:../?concept=waves#all-simulations', 'A:../?concept=resonance#all-simulations']
+PASS dark 390px: wave-interference no horizontal overflow
+PASS dark 390px: wave-interference console clean []
+PASS dark 390px: wave-interference concept chips are filter links ['A:../?concept=waves#all-simulations']
+PASS dark 390px: heat-diffusion no horizontal overflow
+PASS dark 390px: heat-diffusion console clean []
+PASS dark 390px: heat-diffusion concept chips are filter links ['A:../?concept=diffusion#all-simulations', 'A:../?concept=numerical-methods#all-simulations', 'A:../?concept=entropy#all-simulations']
+PASS dark 390px: ising-model no horizontal overflow
+PASS dark 390px: ising-model console clean []
+PASS dark 390px: ising-model concept chips are filter links ['A:../?concept=emergence#all-simulations', 'A:../?concept=criticality#all-simulations', 'A:../?concept=phase-transitions#all-simulations', 'A:../?concept=stochastic-processes#all-simulations']
+PASS dark 390px: orbits-n-body no horizontal overflow
+PASS dark 390px: orbits-n-body console clean []
+PASS dark 390px: orbits-n-body concept chips are filter links ['A:../?concept=gravitation#all-simulations', 'A:../?concept=conservation-laws#all-simulations', 'A:../?concept=nonlinearity#all-simulations']
+PASS dark 390px: projectile-drag no horizontal overflow
+PASS dark 390px: projectile-drag console clean []
+PASS dark 390px: projectile-drag concept chips are filter links ['A:../?concept=nonlinearity#all-simulations', 'A:../?concept=optimization#all-simulations', 'A:../?concept=numerical-methods#all-simulations']
+PASS dark 390px: complex-systems-lab no horizontal overflow
+PASS dark 390px: complex-systems-lab console clean []
+PASS dark 390px: complex-systems-lab concept chips are filter links ['A:../?concept=emergence#all-simulations', 'A:../?concept=nonlinearity#all-simulations', 'A:../?concept=chaos#all-simulations', 'A:../?concept=criticality#all-simulations', 'A:../?concept=phase-transitions#all-simulations', 'A:../?concept=synchronization#all-simulations', 'A:../?concept=collective-intelligence#all-simulations', 'A:../?concept=stochastic-processes#all-simulations', 'A:../?concept=networks#all-simulations', 'A:../?concept=feedback#all-simulations']
+PASS dark 768px: title
+PASS dark 768px: subtitle
+PASS dark 768px: theme applied (dark)
+PASS dark 768px: landing no horizontal overflow
+PASS dark 768px: old topic grouping removed
+PASS dark 768px: five category cards
+PASS dark 768px: C.01 counts primary 9/9, cross 1/1
+PASS dark 768px: C.01 status Active
+PASS dark 768px: C.01 motif
+PASS dark 768px: C.02 counts primary 2/2, cross 5/5
+PASS dark 768px: C.02 status Active
+PASS dark 768px: C.02 motif
+PASS dark 768px: C.03 counts primary 0/0, cross 0/0
+PASS dark 768px: C.03 status Planned
+PASS dark 768px: C.03 motif
+PASS dark 768px: C.04 counts primary 0/0, cross 1/1
+PASS dark 768px: C.04 status Planned
+PASS dark 768px: C.04 motif
+PASS dark 768px: C.05 counts primary 0/0, cross 1/1
+PASS dark 768px: C.05 status Planned
+PASS dark 768px: C.05 motif
+PASS dark 768px: browser lists 11 of 11 simulations
+PASS dark 768px: landing console clean []
+PASS dark 768px: physics-mathematics no horizontal overflow
+PASS dark 768px: physics-mathematics console clean []
+PASS dark 768px: physics-mathematics concept chips link to filter
+PASS dark 768px: complex-systems no horizontal overflow
+PASS dark 768px: complex-systems console clean []
+PASS dark 768px: C.02 lists 12 available lab models, 0 planned
+PASS dark 768px: complex-systems concept chips link to filter
+PASS dark 768px: game-theory no horizontal overflow
+PASS dark 768px: game-theory console clean []
+PASS dark 768px: information-theory no horizontal overflow
+PASS dark 768px: information-theory console clean []
+PASS dark 768px: information-theory concept chips link to filter
+PASS dark 768px: reinforcement-learning no horizontal overflow
+PASS dark 768px: reinforcement-learning console clean []
+PASS dark 768px: reinforcement-learning concept chips link to filter
+PASS dark 768px: monte-carlo no horizontal overflow
+PASS dark 768px: monte-carlo console clean []
+PASS dark 768px: markov-chain no horizontal overflow
+PASS dark 768px: markov-chain console clean []
+PASS dark 768px: schrodinger no horizontal overflow
+PASS dark 768px: schrodinger console clean []
+PASS dark 768px: double-pendulum no horizontal overflow
+PASS dark 768px: double-pendulum console clean []
+PASS dark 768px: vibrating-string-beam no horizontal overflow
+PASS dark 768px: vibrating-string-beam console clean []
+PASS dark 768px: wave-interference no horizontal overflow
+PASS dark 768px: wave-interference console clean []
+PASS dark 768px: heat-diffusion no horizontal overflow
+PASS dark 768px: heat-diffusion console clean []
+PASS dark 768px: ising-model no horizontal overflow
+PASS dark 768px: ising-model console clean []
+PASS dark 768px: orbits-n-body no horizontal overflow
+PASS dark 768px: orbits-n-body console clean []
+PASS dark 768px: projectile-drag no horizontal overflow
+PASS dark 768px: projectile-drag console clean []
+PASS dark 768px: complex-systems-lab no horizontal overflow
+PASS dark 768px: complex-systems-lab console clean []
+PASS dark 1280px: title
+PASS dark 1280px: subtitle
+PASS dark 1280px: theme applied (dark)
+PASS dark 1280px: landing no horizontal overflow
+PASS dark 1280px: old topic grouping removed
+PASS dark 1280px: five category cards
+PASS dark 1280px: C.01 counts primary 9/9, cross 1/1
+PASS dark 1280px: C.01 status Active
+PASS dark 1280px: C.01 motif
+PASS dark 1280px: C.02 counts primary 2/2, cross 5/5
+PASS dark 1280px: C.02 status Active
+PASS dark 1280px: C.02 motif
+PASS dark 1280px: C.03 counts primary 0/0, cross 0/0
+PASS dark 1280px: C.03 status Planned
+PASS dark 1280px: C.03 motif
+PASS dark 1280px: C.04 counts primary 0/0, cross 1/1
+PASS dark 1280px: C.04 status Planned
+PASS dark 1280px: C.04 motif
+PASS dark 1280px: C.05 counts primary 0/0, cross 1/1
+PASS dark 1280px: C.05 status Planned
+PASS dark 1280px: C.05 motif
+PASS dark 1280px: browser lists 11 of 11 simulations
+PASS dark 1280px: landing console clean []
+PASS dark 1280px: concept=chaos -> ['Double Pendulum', 'Complex Systems Laboratory']
+PASS dark 1280px: chaos chip pressed
+PASS dark 1280px: C.02 + chaos -> ['Double Pendulum', 'Complex Systems Laboratory']
+PASS dark 1280px: URL reflects filters (http://localhost:18765/?category=C.02&concept=chaos)
+PASS dark 1280px: clear filters restores all
+PASS dark 1280px: search ising -> ['Ising Model']
+PASS dark 1280px: empty search shows no-results message
+PASS dark 1280px: hash #concept=entropy -> ['Heat Diffusion', 'Markov Chain Simulation']
+PASS dark 1280px: physics-mathematics no horizontal overflow
+PASS dark 1280px: physics-mathematics console clean []
+PASS dark 1280px: physics-mathematics concept chips link to filter
+PASS dark 1280px: complex-systems no horizontal overflow
+PASS dark 1280px: complex-systems console clean []
+PASS dark 1280px: C.02 lists 12 available lab models, 0 planned
+PASS dark 1280px: complex-systems concept chips link to filter
+PASS dark 1280px: game-theory no horizontal overflow
+PASS dark 1280px: game-theory console clean []
+PASS dark 1280px: information-theory no horizontal overflow
+PASS dark 1280px: information-theory console clean []
+PASS dark 1280px: information-theory concept chips link to filter
+PASS dark 1280px: reinforcement-learning no horizontal overflow
+PASS dark 1280px: reinforcement-learning console clean []
+PASS dark 1280px: reinforcement-learning concept chips link to filter
+PASS dark 1280px: monte-carlo no horizontal overflow
+PASS dark 1280px: monte-carlo console clean []
+PASS dark 1280px: markov-chain no horizontal overflow
+PASS dark 1280px: markov-chain console clean []
+PASS dark 1280px: schrodinger no horizontal overflow
+PASS dark 1280px: schrodinger console clean []
+PASS dark 1280px: double-pendulum no horizontal overflow
+PASS dark 1280px: double-pendulum console clean []
+PASS dark 1280px: vibrating-string-beam no horizontal overflow
+PASS dark 1280px: vibrating-string-beam console clean []
+PASS dark 1280px: wave-interference no horizontal overflow
+PASS dark 1280px: wave-interference console clean []
+PASS dark 1280px: heat-diffusion no horizontal overflow
+PASS dark 1280px: heat-diffusion console clean []
+PASS dark 1280px: ising-model no horizontal overflow
+PASS dark 1280px: ising-model console clean []
+PASS dark 1280px: orbits-n-body no horizontal overflow
+PASS dark 1280px: orbits-n-body console clean []
+PASS dark 1280px: projectile-drag no horizontal overflow
+PASS dark 1280px: projectile-drag console clean []
+PASS dark 1280px: complex-systems-lab no horizontal overflow
+PASS dark 1280px: complex-systems-lab console clean []
+PASS light 320px: title
+PASS light 320px: subtitle
+PASS light 320px: theme applied (light)
+PASS light 320px: landing no horizontal overflow
+PASS light 320px: old topic grouping removed
+PASS light 320px: five category cards
+PASS light 320px: C.01 counts primary 9/9, cross 1/1
+PASS light 320px: C.01 status Active
+PASS light 320px: C.01 motif
+PASS light 320px: C.02 counts primary 2/2, cross 5/5
+PASS light 320px: C.02 status Active
+PASS light 320px: C.02 motif
+PASS light 320px: C.03 counts primary 0/0, cross 0/0
+PASS light 320px: C.03 status Planned
+PASS light 320px: C.03 motif
+PASS light 320px: C.04 counts primary 0/0, cross 1/1
+PASS light 320px: C.04 status Planned
+PASS light 320px: C.04 motif
+PASS light 320px: C.05 counts primary 0/0, cross 1/1
+PASS light 320px: C.05 status Planned
+PASS light 320px: C.05 motif
+PASS light 320px: browser lists 11 of 11 simulations
+PASS light 320px: landing console clean []
+PASS light 320px: physics-mathematics no horizontal overflow
+PASS light 320px: physics-mathematics console clean []
+PASS light 320px: physics-mathematics concept chips link to filter
+PASS light 320px: complex-systems no horizontal overflow
+PASS light 320px: complex-systems console clean []
+PASS light 320px: C.02 lists 12 available lab models, 0 planned
+PASS light 320px: complex-systems concept chips link to filter
+PASS light 320px: game-theory no horizontal overflow
+PASS light 320px: game-theory console clean []
+PASS light 320px: information-theory no horizontal overflow
+PASS light 320px: information-theory console clean []
+PASS light 320px: information-theory concept chips link to filter
+PASS light 320px: reinforcement-learning no horizontal overflow
+PASS light 320px: reinforcement-learning console clean []
+PASS light 320px: reinforcement-learning concept chips link to filter
+PASS light 320px: monte-carlo no horizontal overflow
+PASS light 320px: monte-carlo console clean []
+PASS light 320px: markov-chain no horizontal overflow
+PASS light 320px: markov-chain console clean []
+PASS light 320px: schrodinger no horizontal overflow
+PASS light 320px: schrodinger console clean []
+PASS light 320px: double-pendulum no horizontal overflow
+PASS light 320px: double-pendulum console clean []
+PASS light 320px: vibrating-string-beam no horizontal overflow
+PASS light 320px: vibrating-string-beam console clean []
+PASS light 320px: wave-interference no horizontal overflow
+PASS light 320px: wave-interference console clean []
+PASS light 320px: heat-diffusion no horizontal overflow
+PASS light 320px: heat-diffusion console clean []
+PASS light 320px: ising-model no horizontal overflow
+PASS light 320px: ising-model console clean []
+PASS light 320px: orbits-n-body no horizontal overflow
+PASS light 320px: orbits-n-body console clean []
+PASS light 320px: projectile-drag no horizontal overflow
+PASS light 320px: projectile-drag console clean []
+PASS light 320px: complex-systems-lab no horizontal overflow
+PASS light 320px: complex-systems-lab console clean []
+PASS light 390px: title
+PASS light 390px: subtitle
+PASS light 390px: theme applied (light)
+PASS light 390px: landing no horizontal overflow
+PASS light 390px: old topic grouping removed
+PASS light 390px: five category cards
+PASS light 390px: C.01 counts primary 9/9, cross 1/1
+PASS light 390px: C.01 status Active
+PASS light 390px: C.01 motif
+PASS light 390px: C.02 counts primary 2/2, cross 5/5
+PASS light 390px: C.02 status Active
+PASS light 390px: C.02 motif
+PASS light 390px: C.03 counts primary 0/0, cross 0/0
+PASS light 390px: C.03 status Planned
+PASS light 390px: C.03 motif
+PASS light 390px: C.04 counts primary 0/0, cross 1/1
+PASS light 390px: C.04 status Planned
+PASS light 390px: C.04 motif
+PASS light 390px: C.05 counts primary 0/0, cross 1/1
+PASS light 390px: C.05 status Planned
+PASS light 390px: C.05 motif
+PASS light 390px: browser lists 11 of 11 simulations
+PASS light 390px: landing console clean []
+PASS light 390px: concept=chaos -> ['Double Pendulum', 'Complex Systems Laboratory']
+PASS light 390px: chaos chip pressed
+PASS light 390px: C.02 + chaos -> ['Double Pendulum', 'Complex Systems Laboratory']
+PASS light 390px: URL reflects filters (http://localhost:18765/?category=C.02&concept=chaos)
+PASS light 390px: clear filters restores all
+PASS light 390px: search ising -> ['Ising Model']
+PASS light 390px: empty search shows no-results message
+PASS light 390px: hash #concept=entropy -> ['Heat Diffusion', 'Markov Chain Simulation']
+PASS light 390px: physics-mathematics no horizontal overflow
+PASS light 390px: physics-mathematics console clean []
+PASS light 390px: physics-mathematics concept chips link to filter
+PASS light 390px: complex-systems no horizontal overflow
+PASS light 390px: complex-systems console clean []
+PASS light 390px: C.02 lists 12 available lab models, 0 planned
+PASS light 390px: complex-systems concept chips link to filter
+PASS light 390px: game-theory no horizontal overflow
+PASS light 390px: game-theory console clean []
+PASS light 390px: information-theory no horizontal overflow
+PASS light 390px: information-theory console clean []
+PASS light 390px: information-theory concept chips link to filter
+PASS light 390px: reinforcement-learning no horizontal overflow
+PASS light 390px: reinforcement-learning console clean []
+PASS light 390px: reinforcement-learning concept chips link to filter
+PASS light 390px: monte-carlo no horizontal overflow
+PASS light 390px: monte-carlo console clean []
+PASS light 390px: monte-carlo concept chips are filter links ['A:../?concept=stochastic-processes#all-simulations', 'A:../?concept=numerical-methods#all-simulations']
+PASS light 390px: markov-chain no horizontal overflow
+PASS light 390px: markov-chain console clean []
+PASS light 390px: markov-chain concept chips are filter links ['A:../?concept=stochastic-processes#all-simulations', 'A:../?concept=entropy#all-simulations']
+PASS light 390px: schrodinger no horizontal overflow
+PASS light 390px: schrodinger console clean []
+PASS light 390px: schrodinger concept chips are filter links ['A:../?concept=quantum#all-simulations', 'A:../?concept=waves#all-simulations', 'A:../?concept=conservation-laws#all-simulations']
+PASS light 390px: double-pendulum no horizontal overflow
+PASS light 390px: double-pendulum console clean []
+PASS light 390px: double-pendulum concept chips are filter links ['A:../?concept=chaos#all-simulations', 'A:../?concept=nonlinearity#all-simulations', 'A:../?concept=conservation-laws#all-simulations']
+PASS light 390px: vibrating-string-beam no horizontal overflow
+PASS light 390px: vibrating-string-beam console clean []
+PASS light 390px: vibrating-string-beam concept chips are filter links ['A:../?concept=waves#all-simulations', 'A:../?concept=resonance#all-simulations']
+PASS light 390px: wave-interference no horizontal overflow
+PASS light 390px: wave-interference console clean []
+PASS light 390px: wave-interference concept chips are filter links ['A:../?concept=waves#all-simulations']
+PASS light 390px: heat-diffusion no horizontal overflow
+PASS light 390px: heat-diffusion console clean []
+PASS light 390px: heat-diffusion concept chips are filter links ['A:../?concept=diffusion#all-simulations', 'A:../?concept=numerical-methods#all-simulations', 'A:../?concept=entropy#all-simulations']
+PASS light 390px: ising-model no horizontal overflow
+PASS light 390px: ising-model console clean []
+PASS light 390px: ising-model concept chips are filter links ['A:../?concept=emergence#all-simulations', 'A:../?concept=criticality#all-simulations', 'A:../?concept=phase-transitions#all-simulations', 'A:../?concept=stochastic-processes#all-simulations']
+PASS light 390px: orbits-n-body no horizontal overflow
+PASS light 390px: orbits-n-body console clean []
+PASS light 390px: orbits-n-body concept chips are filter links ['A:../?concept=gravitation#all-simulations', 'A:../?concept=conservation-laws#all-simulations', 'A:../?concept=nonlinearity#all-simulations']
+PASS light 390px: projectile-drag no horizontal overflow
+PASS light 390px: projectile-drag console clean []
+PASS light 390px: projectile-drag concept chips are filter links ['A:../?concept=nonlinearity#all-simulations', 'A:../?concept=optimization#all-simulations', 'A:../?concept=numerical-methods#all-simulations']
+PASS light 390px: complex-systems-lab no horizontal overflow
+PASS light 390px: complex-systems-lab console clean []
+PASS light 390px: complex-systems-lab concept chips are filter links ['A:../?concept=emergence#all-simulations', 'A:../?concept=nonlinearity#all-simulations', 'A:../?concept=chaos#all-simulations', 'A:../?concept=criticality#all-simulations', 'A:../?concept=phase-transitions#all-simulations', 'A:../?concept=synchronization#all-simulations', 'A:../?concept=collective-intelligence#all-simulations', 'A:../?concept=stochastic-processes#all-simulations', 'A:../?concept=networks#all-simulations', 'A:../?concept=feedback#all-simulations']
+PASS light 768px: title
+PASS light 768px: subtitle
+PASS light 768px: theme applied (light)
+PASS light 768px: landing no horizontal overflow
+PASS light 768px: old topic grouping removed
+PASS light 768px: five category cards
+PASS light 768px: C.01 counts primary 9/9, cross 1/1
+PASS light 768px: C.01 status Active
+PASS light 768px: C.01 motif
+PASS light 768px: C.02 counts primary 2/2, cross 5/5
+PASS light 768px: C.02 status Active
+PASS light 768px: C.02 motif
+PASS light 768px: C.03 counts primary 0/0, cross 0/0
+PASS light 768px: C.03 status Planned
+PASS light 768px: C.03 motif
+PASS light 768px: C.04 counts primary 0/0, cross 1/1
+PASS light 768px: C.04 status Planned
+PASS light 768px: C.04 motif
+PASS light 768px: C.05 counts primary 0/0, cross 1/1
+PASS light 768px: C.05 status Planned
+PASS light 768px: C.05 motif
+PASS light 768px: browser lists 11 of 11 simulations
+PASS light 768px: landing console clean []
+PASS light 768px: physics-mathematics no horizontal overflow
+PASS light 768px: physics-mathematics console clean []
+PASS light 768px: physics-mathematics concept chips link to filter
+PASS light 768px: complex-systems no horizontal overflow
+PASS light 768px: complex-systems console clean []
+PASS light 768px: C.02 lists 12 available lab models, 0 planned
+PASS light 768px: complex-systems concept chips link to filter
+PASS light 768px: game-theory no horizontal overflow
+PASS light 768px: game-theory console clean []
+PASS light 768px: information-theory no horizontal overflow
+PASS light 768px: information-theory console clean []
+PASS light 768px: information-theory concept chips link to filter
+PASS light 768px: reinforcement-learning no horizontal overflow
+PASS light 768px: reinforcement-learning console clean []
+PASS light 768px: reinforcement-learning concept chips link to filter
+PASS light 768px: monte-carlo no horizontal overflow
+PASS light 768px: monte-carlo console clean []
+PASS light 768px: markov-chain no horizontal overflow
+PASS light 768px: markov-chain console clean []
+PASS light 768px: schrodinger no horizontal overflow
+PASS light 768px: schrodinger console clean []
+PASS light 768px: double-pendulum no horizontal overflow
+PASS light 768px: double-pendulum console clean []
+PASS light 768px: vibrating-string-beam no horizontal overflow
+PASS light 768px: vibrating-string-beam console clean []
+PASS light 768px: wave-interference no horizontal overflow
+PASS light 768px: wave-interference console clean []
+PASS light 768px: heat-diffusion no horizontal overflow
+PASS light 768px: heat-diffusion console clean []
+PASS light 768px: ising-model no horizontal overflow
+PASS light 768px: ising-model console clean []
+PASS light 768px: orbits-n-body no horizontal overflow
+PASS light 768px: orbits-n-body console clean []
+PASS light 768px: projectile-drag no horizontal overflow
+PASS light 768px: projectile-drag console clean []
+PASS light 768px: complex-systems-lab no horizontal overflow
+PASS light 768px: complex-systems-lab console clean []
+PASS light 1280px: title
+PASS light 1280px: subtitle
+PASS light 1280px: theme applied (light)
+PASS light 1280px: landing no horizontal overflow
+PASS light 1280px: old topic grouping removed
+PASS light 1280px: five category cards
+PASS light 1280px: C.01 counts primary 9/9, cross 1/1
+PASS light 1280px: C.01 status Active
+PASS light 1280px: C.01 motif
+PASS light 1280px: C.02 counts primary 2/2, cross 5/5
+PASS light 1280px: C.02 status Active
+PASS light 1280px: C.02 motif
+PASS light 1280px: C.03 counts primary 0/0, cross 0/0
+PASS light 1280px: C.03 status Planned
+PASS light 1280px: C.03 motif
+PASS light 1280px: C.04 counts primary 0/0, cross 1/1
+PASS light 1280px: C.04 status Planned
+PASS light 1280px: C.04 motif
+PASS light 1280px: C.05 counts primary 0/0, cross 1/1
+PASS light 1280px: C.05 status Planned
+PASS light 1280px: C.05 motif
+PASS light 1280px: browser lists 11 of 11 simulations
+PASS light 1280px: landing console clean []
+PASS light 1280px: concept=chaos -> ['Double Pendulum', 'Complex Systems Laboratory']
+PASS light 1280px: chaos chip pressed
+PASS light 1280px: C.02 + chaos -> ['Double Pendulum', 'Complex Systems Laboratory']
+PASS light 1280px: URL reflects filters (http://localhost:18765/?category=C.02&concept=chaos)
+PASS light 1280px: clear filters restores all
+PASS light 1280px: search ising -> ['Ising Model']
+PASS light 1280px: empty search shows no-results message
+PASS light 1280px: hash #concept=entropy -> ['Heat Diffusion', 'Markov Chain Simulation']
+PASS light 1280px: physics-mathematics no horizontal overflow
+PASS light 1280px: physics-mathematics console clean []
+PASS light 1280px: physics-mathematics concept chips link to filter
+PASS light 1280px: complex-systems no horizontal overflow
+PASS light 1280px: complex-systems console clean []
+PASS light 1280px: C.02 lists 12 available lab models, 0 planned
+PASS light 1280px: complex-systems concept chips link to filter
+PASS light 1280px: game-theory no horizontal overflow
+PASS light 1280px: game-theory console clean []
+PASS light 1280px: information-theory no horizontal overflow
+PASS light 1280px: information-theory console clean []
+PASS light 1280px: information-theory concept chips link to filter
+PASS light 1280px: reinforcement-learning no horizontal overflow
+PASS light 1280px: reinforcement-learning console clean []
+PASS light 1280px: reinforcement-learning concept chips link to filter
+PASS light 1280px: monte-carlo no horizontal overflow
+PASS light 1280px: monte-carlo console clean []
+PASS light 1280px: markov-chain no horizontal overflow
+PASS light 1280px: markov-chain console clean []
+PASS light 1280px: schrodinger no horizontal overflow
+PASS light 1280px: schrodinger console clean []
+PASS light 1280px: double-pendulum no horizontal overflow
+PASS light 1280px: double-pendulum console clean []
+PASS light 1280px: vibrating-string-beam no horizontal overflow
+PASS light 1280px: vibrating-string-beam console clean []
+PASS light 1280px: wave-interference no horizontal overflow
+PASS light 1280px: wave-interference console clean []
+PASS light 1280px: heat-diffusion no horizontal overflow
+PASS light 1280px: heat-diffusion console clean []
+PASS light 1280px: ising-model no horizontal overflow
+PASS light 1280px: ising-model console clean []
+PASS light 1280px: orbits-n-body no horizontal overflow
+PASS light 1280px: orbits-n-body console clean []
+PASS light 1280px: projectile-drag no horizontal overflow
+PASS light 1280px: projectile-drag console clean []
+PASS light 1280px: complex-systems-lab no horizontal overflow
+PASS light 1280px: complex-systems-lab console clean []
+PASS internal links resolve 200 (48 checked) []
+ALL LANDING CHECKS PASSED

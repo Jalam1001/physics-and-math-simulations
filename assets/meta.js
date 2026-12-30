@@ -3,14 +3,18 @@
    Pages opt in with <body data-sim="<id>"> or <body data-category="<slug>">. */
 (function () {
 "use strict";
+/* Category pages are pre-rendered by tools/build_static.js, so if anything below fails (old browser, cached
+   script, blocked fetch) the static content stays visible. Written in ES5 for older Android browsers. */
+var V = "20261229b";
+try {
 var body = document.body;
 var simId = body.getAttribute("data-sim");
 var catSlug = body.getAttribute("data-category");
-if (!simId && !catSlug) return;
+if ((!simId && !catSlug) || !window.fetch || !window.Promise) return;
 var ROOT = body.getAttribute("data-root") || (simId ? "../" : "../");
 
 function getJSON(name) {
-  return fetch(ROOT + "data/" + name + ".json").then(function (r) { if (!r.ok) throw new Error(name + " " + r.status); return r.json(); });
+  return fetch(ROOT + "data/" + name + ".json?v=" + V).then(function (r) { if (!r.ok) throw new Error(name + " " + r.status); return r.json(); });
 }
 function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function link(href, text, cls) { var a = el("a", cls, text); a.href = href; return a; }
@@ -20,8 +24,10 @@ function inCategory(s, id) { return s.primary === id || (s.crossLinks || []).ind
 
 Promise.all([getJSON("categories"), getJSON("simulations"), getJSON("concepts")]).then(function (d) {
   var cats = d[0], sims = d[1], concepts = d[2];
-  if (simId) renderSim(cats, sims, concepts);
-  if (catSlug) renderCategory(cats, sims, concepts);
+  try {
+    if (simId) renderSim(cats, sims, concepts);
+    if (catSlug) renderCategory(cats, sims, concepts);
+  } catch (err) { if (window.console && console.warn) console.warn("Metadata rendering stopped:", err && err.message); }
 }).catch(function (e) {
   // metadata is an enhancement; the page itself keeps working without it
   if (window.console && console.warn) console.warn("Metadata not loaded:", e.message);
@@ -158,6 +164,7 @@ function renderCategory(cats, sims, concepts) {
   if (statusEl) statusEl.textContent = cat.status === "planned" ? "Planned" : "Active";
   var pGrid = document.getElementById("cat-primary");
   if (pGrid) {
+    pGrid.textContent = "";
     if (primary.length) primary.forEach(function (s) { pGrid.appendChild(simCard(s, cats)); });
     else {
       var p = el("p", "planned-note", cat.status === "planned" ? (cat.comingNextNote || "Planned: simulations for this category will be added in a later project.") : "No simulations yet.");
@@ -167,12 +174,15 @@ function renderCategory(cats, sims, concepts) {
   var cSec = document.getElementById("cat-cross-section");
   var cGrid = document.getElementById("cat-cross");
   if (cSec && cGrid) {
+    cGrid.textContent = "";
+    cSec.hidden = false;
     if (cross.length) cross.forEach(function (s) { var c = catById(cats, s.primary); cGrid.appendChild(simCard(s, cats, "Cross-linked · primary " + (c ? c.id : ""))); });
     else cSec.hidden = true;
   }
   // concepts used by the listed simulations
   var cList = document.getElementById("cat-concepts");
   if (cList) {
+    cList.textContent = "";
     var ids = [];
     primary.concat(cross).forEach(function (s) { (s.concepts || []).forEach(function (c) { if (ids.indexOf(c) < 0) ids.push(c); }); });
     if (!ids.length) { var sec = document.getElementById("cat-concepts-section"); if (sec) sec.hidden = true; }
@@ -188,6 +198,7 @@ function renderCategory(cats, sims, concepts) {
   var pSec = document.getElementById("cat-planned-section");
   var pList = document.getElementById("cat-planned");
   if (pSec && pList) {
+    pList.textContent = "";
     var coming = cat.comingNext || [];
     if (coming.length) {
       pSec.hidden = false;
@@ -202,12 +213,36 @@ function renderCategory(cats, sims, concepts) {
     } else pSec.hidden = true;
   }
 
+  // models available through a laboratory page (C.02: Complex Systems Laboratory)
+  var mSec = document.getElementById("cat-models-section");
+  var mList = document.getElementById("cat-models");
+  if (mSec && mList) {
+    mList.textContent = "";
+    var lm = cat.labModels;
+    if (lm && lm.items && lm.items.length) {
+      mSec.hidden = false;
+      var mTitle = document.getElementById("cat-models-title");
+      if (mTitle && lm.title) mTitle.textContent = lm.title;
+      var mNote = document.getElementById("cat-models-note");
+      if (mNote) mNote.textContent = lm.note || "";
+      lm.items.forEach(function (it) {
+        var li = el("li", "model-item");
+        li.setAttribute("data-model", it.slug);
+        li.appendChild(link(ROOT + it.path, it.title));
+        li.appendChild(el("span", "available-badge", "Available"));
+        mList.appendChild(li);
+      });
+    } else mSec.hidden = true;
+  }
+
   // other categories
   var nav = document.getElementById("cat-others");
+  if (nav) nav.textContent = "";
   if (nav) cats.forEach(function (c) {
     if (c.id === cat.id) return;
     var a = link(ROOT + c.slug + "/", c.id + " " + c.title + (c.status === "planned" ? " (planned)" : ""));
     nav.appendChild(a);
   });
 }
+} catch (err) { if (window.console && console.warn) console.warn("meta.js stopped:", err && err.message); }
 })();

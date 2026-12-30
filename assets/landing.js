@@ -3,10 +3,15 @@
    or in the hash: #concept=chaos. Changing a filter updates the URL without reloading. */
 (function () {
 "use strict";
+/* The cards and the full simulation list are pre-rendered by tools/build_static.js; this script only enhances
+   them (motifs, filters, search). Written in ES5 so older Android browsers keep the static content if it fails. */
+var V = "20261229b";
+try {
+if (!window.fetch || !window.Promise) throw new Error("fetch or Promise not supported");
 var ROOT = document.body.getAttribute("data-root") || "./";
 
 function getJSON(name) {
-  return fetch(ROOT + "data/" + name + ".json").then(function (r) { if (!r.ok) throw new Error(name + " " + r.status); return r.json(); });
+  return fetch(ROOT + "data/" + name + ".json?v=" + V).then(function (r) { if (!r.ok) throw new Error(name + " " + r.status); return r.json(); });
 }
 function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function catById(cats, id) { for (var i = 0; i < cats.length; i++) if (cats[i].id === id) return cats[i]; return null; }
@@ -17,9 +22,10 @@ function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
 Promise.all([getJSON("categories"), getJSON("simulations"), getJSON("concepts")]).then(function (d) {
   renderCategories(d[0], d[1]);
   initBrowser(d[0], d[1], d[2]);
+  var br = document.getElementById("browser");
+  if (br) br.className += " js-ready";
 }).catch(function (e) {
-  var box = document.getElementById("cat-cards");
-  if (box) box.appendChild(el("p", "muted", "The category list could not be loaded. The simulation pages are still available from the list below."));
+  // the pre-rendered cards and list stay in place
   if (window.console && console.warn) console.warn("Metadata not loaded:", e.message);
 });
 
@@ -205,4 +211,5 @@ function initBrowser(cats, sims, concepts) {
   // expose for tests
   window.CSLBrowser = { state: function () { return { category: state.category, concept: state.concept, q: state.q }; } };
 }
+} catch (err) { if (window.console && console.warn) console.warn("landing.js stopped:", err && err.message); }
 })();

@@ -92,3 +92,10 @@ a.chip:hover,a.chip:focus-visible{border-color:var(--accent)}
 .planned-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;background:var(--bg2);min-height:44px}
 .planned-badge{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;border:1px dashed var(--muted);border-radius:999px;padding:2px 8px;color:var(--muted);white-space:nowrap}
 .cross-badge{display:inline-block;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;border:1px dashed var(--accent);border-radius:999px;padding:2px 8px;color:var(--accent);margin-left:6px}
+
+/* Lab model list on category pages (C.02: models available in the Complex Systems Laboratory) */
+.model-list li{border-style:solid}
+.model-list a{font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.available-badge{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--accent);border-radius:999px;padding:2px 8px;color:var(--accent);white-space:nowrap}
+/* Without JavaScript (or before landing.js has loaded the data) the pre-rendered list is shown without the filter controls */
+#browser:not(.js-ready) .browser-search,#browser:not(.js-ready) .filter-group,#browser:not(.js-ready) .clear-btn{display:none}

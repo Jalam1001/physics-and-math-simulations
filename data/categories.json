@@ -12,21 +12,73 @@
     "title": "Complex Systems",
     "description": "How simple rules and interactions produce collective behaviour: emergence, chaos, criticality and stochastic dynamics.",
     "status": "active",
-    "comingNext": [
-      "Game of Life",
-      "Elementary cellular automata",
-      "Langton's ant",
-      "Sandpile model",
-      "Forest fire and percolation",
-      "Turing patterns",
-      "Boids",
-      "Kuramoto model",
-      "Schelling segregation",
-      "SIR epidemics on networks",
-      "Small-world and scale-free networks",
-      "Logistic map"
-    ],
-    "comingNextNote": "Coming next: twelve Complex Systems simulations, planned for the next project."
+    "labModels": {
+      "title": "Complex Systems Laboratory: 12 models",
+      "note": "All twelve models run in the Complex Systems Laboratory. Each link opens the laboratory with that model selected.",
+      "path": "complex-systems-lab/",
+      "items": [
+        {
+          "title": "Game of Life",
+          "slug": "game-of-life",
+          "path": "complex-systems-lab/game-of-life.html"
+        },
+        {
+          "title": "Elementary cellular automata",
+          "slug": "elementary-ca",
+          "path": "complex-systems-lab/?model=elementary-ca"
+        },
+        {
+          "title": "Langton's ant",
+          "slug": "langtons-ant",
+          "path": "complex-systems-lab/?model=langtons-ant"
+        },
+        {
+          "title": "Sandpile model",
+          "slug": "sandpile",
+          "path": "complex-systems-lab/?model=sandpile"
+        },
+        {
+          "title": "Forest fire and percolation",
+          "slug": "forest-fire",
+          "path": "complex-systems-lab/?model=forest-fire"
+        },
+        {
+          "title": "Turing patterns",
+          "slug": "turing-patterns",
+          "path": "complex-systems-lab/?model=turing-patterns"
+        },
+        {
+          "title": "Boids",
+          "slug": "boids",
+          "path": "complex-systems-lab/?model=boids"
+        },
+        {
+          "title": "Kuramoto model",
+          "slug": "kuramoto",
+          "path": "complex-systems-lab/?model=kuramoto"
+        },
+        {
+          "title": "Schelling segregation",
+          "slug": "schelling",
+          "path": "complex-systems-lab/?model=schelling"
+        },
+        {
+          "title": "SIR epidemics on networks",
+          "slug": "sir-network",
+          "path": "complex-systems-lab/?model=sir-network"
+        },
+        {
+          "title": "Small-world and scale-free networks",
+          "slug": "networks",
+          "path": "complex-systems-lab/?model=networks"
+        },
+        {
+          "title": "Logistic map",
+          "slug": "logistic-map",
+          "path": "complex-systems-lab/?model=logistic-map"
+        }
+      ]
+    }
   },
   {
     "id": "C.03",

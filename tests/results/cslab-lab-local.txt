@@ -1,0 +1,186 @@
+PASS static pre-render in sync with data: static content up to date (18 pages, version 20261229b)
+PASS categories.json C.02 lists 12 lab models
+PASS model link resolves: complex-systems-lab/game-of-life.html
+PASS model link resolves: complex-systems-lab/?model=elementary-ca
+PASS model link resolves: complex-systems-lab/?model=langtons-ant
+PASS model link resolves: complex-systems-lab/?model=sandpile
+PASS model link resolves: complex-systems-lab/?model=forest-fire
+PASS model link resolves: complex-systems-lab/?model=turing-patterns
+PASS model link resolves: complex-systems-lab/?model=boids
+PASS model link resolves: complex-systems-lab/?model=kuramoto
+PASS model link resolves: complex-systems-lab/?model=schelling
+PASS model link resolves: complex-systems-lab/?model=sir-network
+PASS model link resolves: complex-systems-lab/?model=networks
+PASS model link resolves: complex-systems-lab/?model=logistic-map
+PASS HTTP 200 /
+PASS HTTP 200 complex-systems/
+PASS HTTP 200 complex-systems-lab/
+PASS HTTP 200 complex-systems-lab/game-of-life.html
+PASS dark 390px: theme applied
+PASS dark 390px: header brand links home
+PASS dark 390px: theme toggle present
+PASS dark 390px: breadcrumb Lab > C.02 Complex Systems > Complex Systems Laboratory
+PASS dark 390px: standard footer
+PASS dark 390px: 12 selector entries (12)
+PASS dark 390px: metadata References and Connections sections appended
+PASS dark 390px: lab panels follow theme (rgb(21, 32, 58))
+PASS dark 390px: 01 01 — Game of Life switches=True runs=True controls=True refs=8 overflow=False console-clean=True (gen 9, iframe 3914px, framed chrome hidden True)
+PASS dark 390px: 02 02 — Elementary Cellular Automata switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 1 sliders)
+PASS dark 390px: 03 03 — Langton's Ant switches=True runs=True controls=True refs=1 overflow=False console-clean=True (tick 11, 1 sliders)
+PASS dark 390px: 04 04 — Sandpile switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 1 sliders)
+PASS dark 390px: 05 05 — Forest Fire & Percolation switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 1 sliders)
+PASS dark 390px: 06 06 — Turing Patterns switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 2 sliders)
+PASS dark 390px: 07 07 — Boids Flocking switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 3 sliders)
+PASS dark 390px: 08 08 — Kuramoto Synchronization switches=True runs=True controls=True refs=1 overflow=False console-clean=True (tick 11, 1 sliders)
+PASS dark 390px: 09 09 — Schelling Segregation switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 1 sliders)
+PASS dark 390px: 10 10 — SIR Network Epidemic switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 3 sliders)
+PASS dark 390px: 11 11 — Small-World & Scale-Free Networks switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 2 sliders)
+PASS dark 390px: 12 12 — Logistic Map switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 2 sliders)
+PASS dark 390px: no console errors on lab page
+PASS dark 390px: deep link ?model=kuramoto preselects model 08
+PASS dark 390px: deep link #model=logistic-map preselects model 12
+PASS dark 390px: Life page has header and theme toggle
+PASS dark 390px: Life page breadcrumb and back link to lab
+PASS dark 390px: Life page background follows theme (rgb(16, 25, 35))
+PASS dark 390px: Life page no horizontal overflow
+PASS dark 390px: Life page runs standalone
+PASS dark 390px: Life back link opens the lab
+PASS dark 390px: category page lists 12 available models, no planned items
+PASS dark 390px: category page cards for Ising and the lab
+PASS dark 390px: category page no overflow
+PASS dark 390px: category model link opens lab with Sandpile selected
+PASS dark 390px: landing C.02 card count 2 matches metadata 2
+PASS dark 1280px: theme applied
+PASS dark 1280px: header brand links home
+PASS dark 1280px: theme toggle present
+PASS dark 1280px: breadcrumb Lab > C.02 Complex Systems > Complex Systems Laboratory
+PASS dark 1280px: standard footer
+PASS dark 1280px: 12 selector entries (12)
+PASS dark 1280px: metadata References and Connections sections appended
+PASS dark 1280px: lab panels follow theme (rgb(21, 32, 58))
+PASS dark 1280px: 01 01 — Game of Life switches=True runs=True controls=True refs=8 overflow=False console-clean=True (gen 9, iframe 2976px, framed chrome hidden True)
+PASS dark 1280px: 02 02 — Elementary Cellular Automata switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 1 sliders)
+PASS dark 1280px: 03 03 — Langton's Ant switches=True runs=True controls=True refs=1 overflow=False console-clean=True (tick 11, 1 sliders)
+PASS dark 1280px: 04 04 — Sandpile switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 1 sliders)
+PASS dark 1280px: 05 05 — Forest Fire & Percolation switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 1 sliders)
+PASS dark 1280px: 06 06 — Turing Patterns switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 2 sliders)
+PASS dark 1280px: 07 07 — Boids Flocking switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 3 sliders)
+PASS dark 1280px: 08 08 — Kuramoto Synchronization switches=True runs=True controls=True refs=1 overflow=False console-clean=True (tick 11, 1 sliders)
+PASS dark 1280px: 09 09 — Schelling Segregation switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 1 sliders)
+PASS dark 1280px: 10 10 — SIR Network Epidemic switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 3 sliders)
+PASS dark 1280px: 11 11 — Small-World & Scale-Free Networks switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 2 sliders)
+PASS dark 1280px: 12 12 — Logistic Map switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 2 sliders)
+PASS dark 1280px: no console errors on lab page
+PASS dark 1280px: deep link ?model=kuramoto preselects model 08
+PASS dark 1280px: deep link #model=logistic-map preselects model 12
+PASS dark 1280px: Life page has header and theme toggle
+PASS dark 1280px: Life page breadcrumb and back link to lab
+PASS dark 1280px: Life page background follows theme (rgb(16, 25, 35))
+PASS dark 1280px: Life page no horizontal overflow
+PASS dark 1280px: Life page runs standalone
+PASS dark 1280px: Life back link opens the lab
+PASS dark 1280px: category page lists 12 available models, no planned items
+PASS dark 1280px: category page cards for Ising and the lab
+PASS dark 1280px: category page no overflow
+PASS dark 1280px: category model link opens lab with Sandpile selected
+PASS dark 1280px: landing C.02 card count 2 matches metadata 2
+PASS light 390px: theme applied
+PASS light 390px: header brand links home
+PASS light 390px: theme toggle present
+PASS light 390px: breadcrumb Lab > C.02 Complex Systems > Complex Systems Laboratory
+PASS light 390px: standard footer
+PASS light 390px: 12 selector entries (12)
+PASS light 390px: metadata References and Connections sections appended
+PASS light 390px: lab panels follow theme (rgb(255, 255, 255))
+PASS light 390px: 01 01 — Game of Life switches=True runs=True controls=True refs=8 overflow=False console-clean=True (gen 9, iframe 3914px, framed chrome hidden True)
+PASS light 390px: 02 02 — Elementary Cellular Automata switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 1 sliders)
+PASS light 390px: 03 03 — Langton's Ant switches=True runs=True controls=True refs=1 overflow=False console-clean=True (tick 11, 1 sliders)
+PASS light 390px: 04 04 — Sandpile switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 1 sliders)
+PASS light 390px: 05 05 — Forest Fire & Percolation switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 1 sliders)
+PASS light 390px: 06 06 — Turing Patterns switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 2 sliders)
+PASS light 390px: 07 07 — Boids Flocking switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 3 sliders)
+PASS light 390px: 08 08 — Kuramoto Synchronization switches=True runs=True controls=True refs=1 overflow=False console-clean=True (tick 11, 1 sliders)
+PASS light 390px: 09 09 — Schelling Segregation switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 1 sliders)
+PASS light 390px: 10 10 — SIR Network Epidemic switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 3 sliders)
+PASS light 390px: 11 11 — Small-World & Scale-Free Networks switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 2 sliders)
+PASS light 390px: 12 12 — Logistic Map switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 2 sliders)
+PASS light 390px: no console errors on lab page
+PASS light 390px: deep link ?model=kuramoto preselects model 08
+PASS light 390px: deep link #model=logistic-map preselects model 12
+PASS light 390px: Life page has header and theme toggle
+PASS light 390px: Life page breadcrumb and back link to lab
+PASS light 390px: Life page background follows theme (rgb(238, 244, 244))
+PASS light 390px: Life page no horizontal overflow
+PASS light 390px: Life page runs standalone
+PASS light 390px: Life back link opens the lab
+PASS light 390px: category page lists 12 available models, no planned items
+PASS light 390px: category page cards for Ising and the lab
+PASS light 390px: category page no overflow
+PASS light 390px: category model link opens lab with Sandpile selected
+PASS light 390px: landing C.02 card count 2 matches metadata 2
+PASS light 1280px: theme applied
+PASS light 1280px: header brand links home
+PASS light 1280px: theme toggle present
+PASS light 1280px: breadcrumb Lab > C.02 Complex Systems > Complex Systems Laboratory
+PASS light 1280px: standard footer
+PASS light 1280px: 12 selector entries (12)
+PASS light 1280px: metadata References and Connections sections appended
+PASS light 1280px: lab panels follow theme (rgb(255, 255, 255))
+PASS light 1280px: 01 01 — Game of Life switches=True runs=True controls=True refs=8 overflow=False console-clean=True (gen 9, iframe 2976px, framed chrome hidden True)
+PASS light 1280px: 02 02 — Elementary Cellular Automata switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 1 sliders)
+PASS light 1280px: 03 03 — Langton's Ant switches=True runs=True controls=True refs=1 overflow=False console-clean=True (tick 11, 1 sliders)
+PASS light 1280px: 04 04 — Sandpile switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 1 sliders)
+PASS light 1280px: 05 05 — Forest Fire & Percolation switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 1 sliders)
+PASS light 1280px: 06 06 — Turing Patterns switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 2 sliders)
+PASS light 1280px: 07 07 — Boids Flocking switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 3 sliders)
+PASS light 1280px: 08 08 — Kuramoto Synchronization switches=True runs=True controls=True refs=1 overflow=False console-clean=True (tick 11, 1 sliders)
+PASS light 1280px: 09 09 — Schelling Segregation switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 1 sliders)
+PASS light 1280px: 10 10 — SIR Network Epidemic switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 3 sliders)
+PASS light 1280px: 11 11 — Small-World & Scale-Free Networks switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 2 sliders)
+PASS light 1280px: 12 12 — Logistic Map switches=True runs=True controls=True refs=2 overflow=False console-clean=True (tick 11, 2 sliders)
+PASS light 1280px: no console errors on lab page
+PASS light 1280px: deep link ?model=kuramoto preselects model 08
+PASS light 1280px: deep link #model=logistic-map preselects model 12
+PASS light 1280px: Life page has header and theme toggle
+PASS light 1280px: Life page breadcrumb and back link to lab
+PASS light 1280px: Life page background follows theme (rgb(238, 244, 244))
+PASS light 1280px: Life page no horizontal overflow
+PASS light 1280px: Life page runs standalone
+PASS light 1280px: Life back link opens the lab
+PASS light 1280px: category page lists 12 available models, no planned items
+PASS light 1280px: category page cards for Ising and the lab
+PASS light 1280px: category page no overflow
+PASS light 1280px: category model link opens lab with Sandpile selected
+PASS light 1280px: landing C.02 card count 2 matches metadata 2
+PASS no-JS 390px: landing shows 5 category cards and 11/11 simulations (9 simulations, 2 simulations, 0 simulations, 0 simulations, 0 simulations)
+PASS no-JS 390px: landing cards include motifs
+PASS no-JS 390px: inert filter controls hidden
+PASS no-JS 390px: physics-mathematics page shows 9 simulation cards, 4 other-category links, 2867 chars of text
+PASS no-JS 390px: complex-systems page shows 2 simulation cards, 12 lab models, 5 cross-linked, 4 other-category links, 2811 chars of text
+PASS no-JS 390px: game-theory page shows 0 simulation cards, 4 other-category links, 458 chars of text
+PASS no-JS 390px: information-theory page shows 0 simulation cards, 4 other-category links, 695 chars of text
+PASS no-JS 390px: reinforcement-learning page shows 0 simulation cards, 4 other-category links, 703 chars of text
+PASS no-JS 1280px: landing shows 5 category cards and 11/11 simulations (9 simulations, 2 simulations, 0 simulations, 0 simulations, 0 simulations)
+PASS no-JS 1280px: landing cards include motifs
+PASS no-JS 1280px: inert filter controls hidden
+PASS no-JS 1280px: physics-mathematics page shows 9 simulation cards, 4 other-category links, 2867 chars of text
+PASS no-JS 1280px: complex-systems page shows 2 simulation cards, 12 lab models, 5 cross-linked, 4 other-category links, 2811 chars of text
+PASS no-JS 1280px: game-theory page shows 0 simulation cards, 4 other-category links, 458 chars of text
+PASS no-JS 1280px: information-theory page shows 0 simulation cards, 4 other-category links, 695 chars of text
+PASS no-JS 1280px: reinforcement-learning page shows 0 simulation cards, 4 other-category links, 703 chars of text
+
+Per-model summary:
+  01 — Game of Life                        PASS (4/4 runs)
+  02 — Elementary Cellular Automata        PASS (4/4 runs)
+  03 — Langton's Ant                       PASS (4/4 runs)
+  04 — Sandpile                            PASS (4/4 runs)
+  05 — Forest Fire & Percolation           PASS (4/4 runs)
+  06 — Turing Patterns                     PASS (4/4 runs)
+  07 — Boids Flocking                      PASS (4/4 runs)
+  08 — Kuramoto Synchronization            PASS (4/4 runs)
+  09 — Schelling Segregation               PASS (4/4 runs)
+  10 — SIR Network Epidemic                PASS (4/4 runs)
+  11 — Small-World & Scale-Free Networks   PASS (4/4 runs)
+  12 — Logistic Map                        PASS (4/4 runs)
+
+0 failure(s)

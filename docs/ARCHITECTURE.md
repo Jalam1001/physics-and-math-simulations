@@ -9,6 +9,7 @@ The Computational Science Laboratory is plain HTML, CSS and JavaScript served by
 ├── index.html                     Landing page: five category cards and the All simulations browser
 ├── physics-mathematics/           C.01 category page
 ├── complex-systems/               C.02 category page
+├── complex-systems-lab/           Complex Systems Laboratory (12 models) and its Game of Life page
 ├── game-theory/                   C.03 category page (planned)
 ├── information-theory/            C.04 category page (planned)
 ├── reinforcement-learning/        C.05 category page (planned)
@@ -26,6 +27,7 @@ The Computational Science Laboratory is plain HTML, CSS and JavaScript served by
 │   ├── meta.js                    Breadcrumbs, Experiment, References, Connections, category pages
 │   ├── landing.js                 Landing page: category cards and the All simulations browser
 │   └── motifs.js                  SVG motifs for category cards and category pages
+├── tools/build_static.js          Static pre-render of landing and category pages; cache-busting version
 ├── tests/                         Regression harness, comparison, landing and navigation checks, baseline, results
 ├── docs/                          Architecture, audits (docs/audit/) and the regression report
 ├── LICENSE                        MIT License, copyright (c) 2026 Javed Alam
@@ -54,6 +56,14 @@ The old hub script `assets/hub.js` was removed in Phase D; nothing referenced it
 | `assets/landing.js`, `assets/motifs.js`, `assets/landing.css` | Landing page rendering and filtering, SVG motifs, and their styles. |
 | KaTeX 0.16.11 (jsDelivr) | Math rendering, with Subresource Integrity (`integrity` sha384) and `crossorigin="anonymous"`. |
 
+## Complex Systems Laboratory
+
+`complex-systems-lab/index.html` holds twelve models behind a model selector and one Canvas interface. Model 01, Game of Life, is the separate page `complex-systems-lab/game-of-life.html`, shown inside the lab in an iframe that is sized to its content. Inside the iframe the Life page hides its own header, breadcrumb and footer, and opens links in the top window. The engines are kept as supplied. The integration added the site header, theme toggle, breadcrumb and footer, scoped the lab's CSS to `.cslab` and mapped it to the theme variables, and added deep links: `?model=<slug>` or `#model=<slug>` preselects a model, and the URL follows the selector. The lab is one entry in `data/simulations.json` (`complex-systems-lab`), so it is counted once. The twelve models are listed on the C.02 page from `labModels` in `data/categories.json`. The model canvases keep their dark background in both themes.
+
+## Static pre-render and cache busting
+
+Category pages and the landing page's cards and All simulations list are written into the HTML by `node tools/build_static.js` from `data/*.json`, between `<!-- static:… -->` markers, so these pages are complete without JavaScript or if a script or fetch fails. `meta.js` and `landing.js` then replace that content with the same markup and add the interactive parts (filters, search). Both scripts are ES5, wrapped in `try/catch`, and leave the static content alone if `fetch` fails. The landing page hides the filter controls until `landing.js` has loaded the data. The script also stamps `?v=<VERSION>` on every shared CSS/JS reference and on the data fetches, so a phone never combines a cached old script with a new page. Bump `VERSION` and rerun it whenever `assets/` or `data/` change. `node tools/build_static.js --check` (run by `tests/complex_lab.py`) fails if any page is out of date.
+
 ## Metadata schema
 
 `data/categories.json` — array of:
@@ -62,7 +72,7 @@ The old hub script `assets/hub.js` was removed in Phase D; nothing referenced it
  "comingNext": ["Game of Life", "Elementary cellular automata", "…"],
  "comingNextNote": "Coming next: twelve Complex Systems simulations, planned for the next project."}
 ~~~
-`status` is `"active"` or `"planned"`. `comingNext` and `comingNextNote` are optional. Items in `comingNext` are shown as planned and are not links.
+`status` is `"active"` or `"planned"`. `comingNext` and `comingNextNote` are optional. `labModels` (`{title, note, path, items: [{title, slug, path}]}`, used by C.02) lists models that are available inside a laboratory page; they are shown as linked, *Available* items. Items in `comingNext` are shown as planned and are not links.
 
 `data/concepts.json` — array of:
 ~~~json
